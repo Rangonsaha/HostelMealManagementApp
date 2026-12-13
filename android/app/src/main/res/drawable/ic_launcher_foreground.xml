@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Meal Khata mark: a khata (ledger) page with a margin rule, a bowl of rice and two entries.
+     Same geometry as KhataGlyph in lib/core/widgets/brand.dart, inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M39,32H69A4,4 0 0,1 73,36V72A4,4 0 0,1 69,76H39A4,4 0 0,1 35,72V36A4,4 0 0,1 39,32Z"/>
+    <path android:fillColor="#146C5A"
+        android:pathData="M42,32H44V76H42Z
+            M52.5,46A6.5,6.5 0 0,1 65.5,46Z
+            M49.5,48A9.5,9.5 0 0,0 68.5,48Z
+            M49.25,61.75H68.75A1.25,1.25 0 0,1 68.75,64.25H49.25A1.25,1.25 0 0,1 49.25,61.75Z
+            M49.25,67.75H61.75A1.25,1.25 0 0,1 61.75,70.25H49.25A1.25,1.25 0 0,1 49.25,67.75Z"/>
+</vector>

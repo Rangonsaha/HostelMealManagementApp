@@ -1,0 +1,879 @@
+{
+  "@@locale": "en",
+  "appName": "Meal Khata",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "tomorrow": "Tomorrow",
+  "tabHome": "Home",
+  "tabMeals": "Meals",
+  "tabMoney": "Money",
+  "tabReports": "Reports",
+  "tabMore": "More",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "save": "Save",
+  "noConnection": "No connection",
+  "couldNotLoad": "Could not load this",
+  "genericError": "Something went wrong. Please try again.",
+  "loading": "Loading",
+  "working": "Working",
+  "otherDate": "Other date",
+  "amount": "Amount",
+  "quantity": "Quantity",
+  "less": "Less",
+  "moreStep": "More",
+  "moneyIn": "Money in",
+  "moneyOut": "Money out",
+  "thisMonth": "This month",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "showingMonth": "Showing {month}",
+  "@showingMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "dayAndDate": "{day}, {date}",
+  "@dayAndDate": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "statusPending": "Pending",
+  "statusApproved": "Approved",
+  "statusRejected": "Rejected",
+  "statusCancelled": "Cancelled",
+  "codeActive": "Active",
+  "codeUsedUp": "Used up",
+  "codeExpired": "Expired",
+  "codeRevoked": "Revoked",
+  "vEnterAmount": "Enter an amount",
+  "vTwoDecimals": "Use a number with at most 2 decimals",
+  "vAtLeastCent": "Must be at least 0.01",
+  "vAmountTooLarge": "Amount is too large",
+  "vEnterQuantity": "Enter a quantity",
+  "vQuantityMax": "At most 99.99",
+  "vMaxChars": "At most {max} characters",
+  "@vMaxChars": {
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "errValidation": "Please check the form and try again.",
+  "errUnauthorized": "Your session has expired. Please log in again.",
+  "errForbidden": "You don't have permission to do that.",
+  "errNotFound": "Not found.",
+  "errConflict": "That conflicts with the current data.",
+  "errRateLimited": "Too many attempts. Please try again in a minute.",
+  "errUnavailable": "The service is temporarily unavailable. Please try again later.",
+  "errServer": "Something went wrong on the server. Please try again.",
+  "errNetwork": "Cannot reach the server. Check your connection and try again.",
+  "sessionExpired": "Your session expired. Please log in again.",
+  "logIn": "Log in",
+  "loginIntro": "Use the email or phone number on your account.",
+  "emailOrPhone": "Email or phone",
+  "enterEmailOrPhone": "Enter your email or phone",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "enterPassword": "Enter your password",
+  "noAccountRegister": "Don't have an account? Register",
+  "createAccount": "Create account",
+  "registerIntro": "You can join or create your hostel after registering.",
+  "fullName": "Full name",
+  "enterYourName": "Enter your name",
+  "email": "Email",
+  "enterYourEmail": "Enter your email",
+  "atLeast8": "At least 8 characters",
+  "confirmPassword": "Confirm password",
+  "passwordsDontMatch": "Passwords do not match",
+  "haveAccountLogIn": "Already have an account? Log in",
+  "cantReachServer": "Can't reach the server",
+  "logOut": "Log out",
+  "joinYourHostel": "Join your hostel",
+  "signedInAs": "Signed in as {name}",
+  "@signedInAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noHostelMessage": "You are not in a hostel yet. Ask your hostel admin for a joining code, or create the hostel and invite the others.",
+  "joinWithCode": "Join with a code",
+  "createAHostel": "Create a hostel",
+  "youJoined": "You joined {hostel}.",
+  "@youJoined": {
+    "placeholders": {
+      "hostel": {
+        "type": "String"
+      }
+    }
+  },
+  "joinInvalidCode": "That code is invalid, expired or already used. Ask your admin for a new one.",
+  "joinAlreadyMember": "You are already a member of this hostel.",
+  "joinDeactivated": "Your membership in this hostel was deactivated. Ask an admin to reactivate you.",
+  "joinUnavailable": "Joining codes are not available on the server yet.",
+  "joinAHostel": "Join a hostel",
+  "joinIntro": "Enter the joining code your hostel admin gave you. Dashes and spaces don't matter.",
+  "joiningCode": "Joining code",
+  "enterFullCode": "Enter the full code",
+  "joinHostel": "Join hostel",
+  "hostelCreated": "{hostel} created. You are its admin.",
+  "@hostelCreated": {
+    "placeholders": {
+      "hostel": {
+        "type": "String"
+      }
+    }
+  },
+  "createHostelIntro": "You will become its first admin and can invite members with joining codes.",
+  "hostelName": "Hostel name",
+  "enterHostelName": "Enter the hostel name",
+  "addressOptional": "Address (optional)",
+  "phoneOptional": "Phone (optional)",
+  "createHostel": "Create hostel",
+  "addExpense": "Add expense",
+  "recordPayment": "Record payment",
+  "yourMeals": "Your meals",
+  "request": "Add",
+  "hostelThisMonth": "Hostel this month",
+  "hostelInMonth": "Hostel in {month}",
+  "@hostelInMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "recentActivity": "Recent activity",
+  "seeAll": "See all",
+  "noBillFor": "No bill for {month}",
+  "@noBillFor": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingRecordedMonth": "Nothing has been recorded for this month.",
+  "noBillForYou": "No bill for you in {month}",
+  "@noBillForYou": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "noMealsOrPaymentsMonth": "You have no meals or payments recorded this month.",
+  "dueSoFarIn": "Due so far in {month}",
+  "@dueSoFarIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "dueFor": "Due for {month}",
+  "@dueFor": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "paidAdvanceFor": "Paid in advance for {month}",
+  "@paidAdvanceFor": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "advanceFor": "Advance for {month}",
+  "@advanceFor": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "settledFor": "Settled for {month}",
+  "@settledFor": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "mealsRateNotSet": "{meals} meals, rate not set yet",
+  "@mealsRateNotSet": {
+    "placeholders": {
+      "meals": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedCosts": "Shared costs",
+  "splitWays": "Split {count} ways",
+  "@splitWays": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "youPaid": "You paid",
+  "loadingBalance": "Loading balance",
+  "noMealsTodayTomorrow": "No meals booked for today or tomorrow.",
+  "fixedPlus": "{fixed} fixed + {extra}",
+  "@fixedPlus": {
+    "placeholders": {
+      "fixed": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedOnly": "fixed",
+  "pendingQty": "{qty} pending",
+  "@pendingQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "noFiguresMonth": "No figures for this month yet.",
+  "expenses": "Expenses",
+  "foodAndOther": "Food {food}, other {other}",
+  "@foodAndOther": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "meals": "Meals",
+  "mealRate": "Meal rate",
+  "setOnceMealsRecorded": "Set once meals are recorded",
+  "foodExpensesPerMeal": "Food expenses ÷ meals",
+  "depositsReceived": "Deposits received",
+  "addedBy": "Added by {name}",
+  "@addedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yourPayment": "Your payment",
+  "receivedBy": "Received by {name}",
+  "@receivedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noActivityIn": "No expenses or payments in {month}.",
+  "@noActivityIn": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "hostel": "Hostel",
+  "notMemberTitle": "You are not a member of this hostel",
+  "notMemberMessage": "You may have left it, or an admin deactivated your membership.",
+  "continueLabel": "Continue",
+  "actions": "Actions",
+  "changeQuantity": "Change quantity",
+  "cancelMeal": "Cancel meal",
+  "cancelMealQ": "Cancel meal?",
+  "mealOnDate": "{meal} on {date}",
+  "@mealOnDate": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "mealOnDateFor": "{meal} on {date} for {name}",
+  "@mealOnDateFor": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mealCancelled": "Meal cancelled.",
+  "quantityUpdated": "Quantity updated.",
+  "approve": "Approve",
+  "reject": "Reject",
+  "approveMealQ": "Approve this meal?",
+  "rejectMealQ": "Reject this meal?",
+  "mealApproved": "Meal approved.",
+  "mealRejected": "Meal rejected.",
+  "approvals": "Approvals",
+  "allCaughtUp": "All caught up",
+  "noMealsWaiting": "No meals are waiting for approval.",
+  "mealSentForApproval": "Meal added. It will count once an admin approves it.",
+  "requestMeal": "Add meal",
+  "myRequests": "My meals",
+  "dailyMeals": "Daily meals",
+  "noMealRequestsMonth": "No meals added this month",
+  "tapRequestMeal": "Tap \"Add meal\" to add one.",
+  "requestsWaiting": "{count, plural, =1{1 meal is waiting for approval} other{{count} meals are waiting for approval}}",
+  "@requestsWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "noMealsBookedMonth": "No meals booked this month",
+  "approvedAndFixedAppear": "Approved meals and fixed meals appear here.",
+  "totalMealsEveryone": "Total meals (everyone)",
+  "myTotalMeals": "My total meals",
+  "fixedCommaRequested": "{fixed} fixed, {requested} added",
+  "@fixedCommaRequested": {
+    "placeholders": {
+      "fixed": {
+        "type": "String"
+      },
+      "requested": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedPlusRequested": "{fixed} fixed + {requested} added",
+  "@fixedPlusRequested": {
+    "placeholders": {
+      "fixed": {
+        "type": "String"
+      },
+      "requested": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedCap": "Fixed",
+  "mealBooked": "Meal added.",
+  "alreadyBooked": "You have already added this meal for that day.",
+  "noMealTypes": "No meal types are available. Ask your admin to set them up.",
+  "meal": "Meal",
+  "chooseMeal": "Choose a meal",
+  "date": "Date",
+  "sendRequest": "Add meal",
+  "sendAndAddAnother": "Save and add another",
+  "forMember": "For member",
+  "loadingMembers": "Loading members…",
+  "nameMe": "{name} (me)",
+  "@nameMe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "expense": "Expense",
+  "payment": "Payment",
+  "expenseUpdated": "Expense updated.",
+  "expenseAdded": "Expense added.",
+  "deleteExpenseQ": "Delete expense?",
+  "deleteExpenseMessage": "{category}, {amount} on {date}. This cannot be undone.",
+  "@deleteExpenseMessage": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "expenseDeleted": "Expense deleted.",
+  "editExpense": "Edit expense",
+  "category": "Category",
+  "inactive": "inactive",
+  "chooseCategory": "Choose a category",
+  "noteOptional": "Note (optional)",
+  "expenseNoteHint": "What was bought, from where",
+  "saveChanges": "Save changes",
+  "deleteExpense": "Delete expense",
+  "payments": "Payments",
+  "myPayments": "My payments",
+  "entries": "{count, plural, =1{1 entry} other{{count} entries}}",
+  "@entries": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "all": "All",
+  "noExpensesMonth": "No expenses this month",
+  "tapAddExpense": "Tap \"Add expense\" to record one.",
+  "totalExpenses": "Total expenses",
+  "categoryTotal": "{category} total",
+  "@categoryTotal": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "noPaymentsMonth": "No payments this month",
+  "tapRecordPayment": "Tap \"Record payment\" when a member pays.",
+  "paidBy": "Paid by {name}",
+  "@paidBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "totalReceived": "Total received",
+  "totalPaid": "Total paid",
+  "paymentUpdated": "Payment updated.",
+  "paymentRecorded": "Payment recorded.",
+  "deletePaymentQ": "Delete payment?",
+  "deletePaymentMessage": "{name}, {amount} on {date}. This cannot be undone.",
+  "@deletePaymentMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentDeleted": "Payment deleted.",
+  "editPayment": "Edit payment",
+  "member": "Member",
+  "payerCantChange": "The payer cannot be changed",
+  "nameFormer": "{name} (former)",
+  "@nameFormer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseWhoPaid": "Choose who paid",
+  "paymentNoteHint": "e.g. bKash, cash",
+  "deletePayment": "Delete payment",
+  "monthlyBill": "Monthly bill",
+  "myBill": "My bill",
+  "noBillThisMonth": "No bill for this month",
+  "howRateIsSet": "How the meal rate is set",
+  "members": "Members",
+  "youStillOweFor": "You still owe for {month}",
+  "@youStillOweFor": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "youPaidAheadFor": "You paid ahead for {month}",
+  "@youPaidAheadFor": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingDueFor": "Nothing due for {month}",
+  "@nothingDueFor": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "due": "Due",
+  "advance": "Advance",
+  "settled": "Settled",
+  "dueAmount": "Due {amount}",
+  "@dueAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "advanceAmount": "Advance {amount}",
+  "@advanceAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "myMeals": "My meals",
+  "foodCost": "Food cost",
+  "sharedNonFoodCost": "Shared (non-food) cost",
+  "notShared": "Not shared",
+  "payable": "Payable",
+  "paid": "Paid",
+  "foodExpenses": "Food expenses",
+  "totalMeals": "Total meals",
+  "noMealsYetDash": "— (no meals yet)",
+  "nonFoodExpenses": "Non-food expenses",
+  "sharedBetween": "Shared between",
+  "countMembers": "{count, plural, =1{1 member} other{{count} members}}",
+  "@countMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "nonFoodShareEach": "Non-food share each",
+  "stillToCollectFrom": "{count, plural, =1{{amount} still to collect from 1 member} other{{amount} still to collect from {count} members}}",
+  "@stillToCollectFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "mealsPayable": "{meals} meals, payable {amount}",
+  "@mealsPayable": {
+    "placeholders": {
+      "meals": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "nonFoodShare": "Non-food share",
+  "howBillCalculated": "How this bill is calculated",
+  "billExplanation": "Meal rate = food expenses ÷ total meals. Your food cost = your meals × meal rate. Non-food expenses are split equally between sharing members.",
+  "foodCategories": "Food categories: {list}",
+  "@foodCategories": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "expensesByCategory": "Expenses by category",
+  "noExpensesThisMonth": "No expenses this month.",
+  "total": "Total",
+  "mealsByMember": "Meals by member",
+  "noMealsThisMonth": "No meals this month.",
+  "paymentsByMember": "Payments by member",
+  "noPaymentsThisMonth": "No payments this month.",
+  "showFormerMembers": "Show former members",
+  "noMembers": "No members",
+  "stillToCollectThisMonth": "Still to collect this month",
+  "fromMembers": "{count, plural, =1{From 1 member} other{From {count} members}}",
+  "@fromMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "mealsCount": "{meals} meals",
+  "@mealsCount": {
+    "placeholders": {
+      "meals": {
+        "type": "String"
+      }
+    }
+  },
+  "fixedPerDay": "fixed {qty}/day",
+  "@fixedPerDay": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "admin": "Admin",
+  "former": "Former",
+  "changeOwnAccessQ": "Change your own access?",
+  "changeOwnAccessMessage": "You are changing your own role or status. You may lose admin access to this hostel.",
+  "nameUpdated": "{name} updated.",
+  "@nameUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinedOn": "Joined {date}",
+  "@joinedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "role": "Role",
+  "activeMember": "Active member",
+  "canUseHostel": "Can use the hostel",
+  "formerCanOnlySee": "Former member: can only see their own past records",
+  "fixedMeal": "Fixed meal",
+  "fixedMealType": "Fixed meal type",
+  "noneOff": "None (off)",
+  "perDay": "Per day",
+  "logOutQ": "Log out?",
+  "logOutMessage": "You will need to log in again.",
+  "leaveHostelQ": "Leave {hostel}?",
+  "@leaveHostelQ": {
+    "placeholders": {
+      "hostel": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveMessage": "You will become a former member. You can still see your own past bills and payments, but to come back you need a new joining code.",
+  "leave": "Leave",
+  "youLeft": "You left {hostel}.",
+  "@youLeft": {
+    "placeholders": {
+      "hostel": {
+        "type": "String"
+      }
+    }
+  },
+  "roleOf": "{role} of {hostel}",
+  "@roleOf": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "hostel": {
+        "type": "String"
+      }
+    }
+  },
+  "membersSubtitle": "Balances, roles, status and fixed meals",
+  "joiningCodes": "Joining codes",
+  "inviteNewMembers": "Invite new members",
+  "generateFixedMeals": "Generate fixed meals",
+  "generateFixedMealsSubtitle": "Book every member's fixed meal for a day",
+  "hostelSettings": "Hostel settings",
+  "hostelSettingsSubtitle": "Name, address, fixed meals",
+  "account": "Account",
+  "profile": "Profile",
+  "changePassword": "Change password",
+  "leaveHostel": "Leave {hostel}",
+  "@leaveHostel": {
+    "placeholders": {
+      "hostel": {
+        "type": "String"
+      }
+    }
+  },
+  "language": "Language",
+  "languageSystem": "Phone's language",
+  "languageSystemCaption": "Currently {language}",
+  "@languageSystemCaption": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "profileUpdated": "Profile updated.",
+  "phoneInUse": "That phone number is already used by another account.",
+  "emailCantChange": "Your email can't be changed here",
+  "phoneLoginHelper": "You can also log in with your phone number",
+  "passwordChanged": "Password changed.",
+  "showPasswords": "Show passwords",
+  "hidePasswords": "Hide passwords",
+  "currentPassword": "Current password",
+  "enterCurrentPassword": "Enter your current password",
+  "newPassword": "New password",
+  "chooseDifferentPassword": "Choose a different password",
+  "confirmNewPassword": "Confirm new password",
+  "revokeCodeQ": "Revoke code?",
+  "revokeCodeMessage": "Nobody will be able to join with {code} any more.",
+  "@revokeCodeMessage": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "thisCode": "this code",
+  "revoke": "Revoke",
+  "codeRevokedSnack": "Code revoked.",
+  "newCode": "New code",
+  "noJoiningCodes": "No joining codes yet",
+  "noJoiningCodesMessage": "Create a code and share it with a new member so they can join.",
+  "codeGroupActive": "Active",
+  "codeGroupPast": "Used, expired or revoked",
+  "codeNumber": "Code #{id}",
+  "@codeNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "codeUsageExpires": "Used {used} of {max}, expires {time}",
+  "@codeUsageExpires": {
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeUsageExpired": "Used {used} of {max}, expired {time}",
+  "@codeUsageExpired": {
+    "placeholders": {
+      "used": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newJoiningCode": "New joining code",
+  "codeCanBeUsed": "{count, plural, =1{Can be used 1 time, until {time}.} other{Can be used {count} times, until {time}.}}",
+  "@codeCanBeUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeShownOnce": "This code is shown only once. Copy it now and send it to the new member.",
+  "codeCopied": "Code copied.",
+  "copy": "Copy",
+  "done": "Done",
+  "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "labelOptional": "Label (optional)",
+  "labelHint": "e.g. Room 204",
+  "numberOfUses": "Number of uses",
+  "fewerUses": "Fewer uses",
+  "moreUses": "More uses",
+  "validFor": "Valid for",
+  "create": "Create",
+  "generateFixedMealsQ": "Generate fixed meals?",
+  "generateFixedMealsMessage": "Books every member's fixed meal for {date}. Running it again for the same day is safe: it does not double-book.",
+  "@generateFixedMealsMessage": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "generate": "Generate",
+  "fixedMealsOff": "Fixed meals are turned off for this hostel. Turn them on in Hostel settings first.",
+  "fixedMeals": "Fixed meals",
+  "fixedMealsIntro": "Fixed meals are booked only when you generate them here. Each member's fixed meal type and quantity are set in Members.",
+  "day": "Day",
+  "fixedRowsFor": "{count, plural, =1{1 fixed meal row for {date}} other{{count} fixed meal rows for {date}}}",
+  "@fixedRowsFor": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noMealsBookedDay": "No meals were booked for this day.",
+  "fixedRowCaption": "{meal}: fixed {fixed} + added {requested}",
+  "@fixedRowCaption": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      },
+      "fixed": {
+        "type": "String"
+      },
+      "requested": {
+        "type": "String"
+      }
+    }
+  },
+  "hostelUpdated": "Hostel updated.",
+  "address": "Address",
+  "phone": "Phone",
+  "useFixedMeals": "Use fixed meals",
+  "useFixedMealsSubtitle": "Book a set number of meals for members when an admin generates them",
+  "fixedMealsPerDay": "Fixed meals per day"
+}

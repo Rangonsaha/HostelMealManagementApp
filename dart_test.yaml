@@ -1,0 +1,9 @@
+tags:
+  # Design screenshots (test/preview). Skipped in normal runs; regenerate with:
+  # flutter test test/preview --run-skipped --update-goldens
+  preview:
+    skip: "Design preview screenshots"
+  # App icon generator (test/tool). Writes the platform icon files; run with:
+  # flutter test test/tool --run-skipped
+  tool:
+    skip: "Writes app icon files"

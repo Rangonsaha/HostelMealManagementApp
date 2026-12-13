@@ -1,0 +1,56 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/api/api_exception.dart';
+import '../../../core/enums.dart';
+import '../../../core/widgets/async_views.dart';
+import '../data/hostels_repository.dart';
+import '../../../core/l10n.dart';
+
+/// Wraps every tab of one hostel. If the caller is no longer a member (404/403)
+/// it offers a way back to the hostel list.
+class HostelShell extends ConsumerWidget {
+  const HostelShell({super.key, required this.hostelId, required this.location, required this.child});
+
+  final int hostelId;
+  final String location;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final detail = ref.watch(hostelDetailProvider(hostelId));
+    final tab = HostelTab.fromLocation(location);
+
+    final error = detail.asError?.error;
+    if (error is ApiException && (error.kind == ApiErrorKind.notFound || error.kind == ApiErrorKind.forbidden)) {
+      return Scaffold(
+        appBar: AppBar(title: Text(context.l10n.hostel)),
+        body: EmptyView(
+          icon: Icons.no_accounts_outlined,
+          title: context.l10n.notMemberTitle,
+          message: context.l10n.notMemberMessage,
+          action: FilledButton(onPressed: () => context.go('/hostels'), child: Text(context.l10n.continueLabel)),
+        ),
+      );
+    }
+
+    return Scaffold(
+      body: child,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Divider(),
+          NavigationBar(
+            selectedIndex: tab.index,
+            onDestinationSelected: (i) => context.go('/h/$hostelId/${HostelTab.values[i].segment}'),
+            destinations: [
+              for (final t in HostelTab.values)
+                NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selectedIcon), label: t.label),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

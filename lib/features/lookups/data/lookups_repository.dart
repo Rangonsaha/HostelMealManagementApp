@@ -1,0 +1,46 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/api/api_client.dart';
+import '../../../core/api/api_endpoint.dart';
+import '../../../core/json.dart';
+import '../../auth/presentation/auth_controller.dart';
+
+/// A meal type or an expense category (global reference data, shared by all hostels).
+class LookupItem {
+  const LookupItem({required this.id, required this.name, required this.isActive});
+
+  final int id;
+  final String name;
+  final bool isActive;
+
+  factory LookupItem.fromJson(Json json) => LookupItem(
+    id: readInt(json['id']),
+    name: readString(json['name']),
+    isActive: readBool(json['isActive'], fallback: true),
+  );
+}
+
+class LookupsRepository {
+  LookupsRepository(this._api);
+
+  final ApiClient _api;
+
+  Future<List<LookupItem>> mealTypes() async => readList(await _api.get(ApiEndpoint.mealTypes), LookupItem.fromJson);
+
+  Future<List<LookupItem>> expenseCategories() async =>
+      readList(await _api.get(ApiEndpoint.expenseCategories), LookupItem.fromJson);
+}
+
+final lookupsRepositoryProvider = Provider<LookupsRepository>((ref) => LookupsRepository(ref.watch(apiClientProvider)));
+
+/// All meal types, including inactive ones (needed to label old records).
+final mealTypesProvider = FutureProvider<List<LookupItem>>((ref) async {
+  ref.watch(currentUserIdProvider);
+  return ref.watch(lookupsRepositoryProvider).mealTypes();
+});
+
+/// All expense categories, including inactive ones.
+final expenseCategoriesProvider = FutureProvider<List<LookupItem>>((ref) async {
+  ref.watch(currentUserIdProvider);
+  return ref.watch(lookupsRepositoryProvider).expenseCategories();
+});
