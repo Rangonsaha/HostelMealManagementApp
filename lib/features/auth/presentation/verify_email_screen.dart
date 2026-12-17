@@ -120,7 +120,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                     key: const Key('verify.code'),
                     controller: _code,
                     keyboardType: TextInputType.number,
-                    maxLength: 6,
+                    maxLength: 12, // room for a pasted "123 456"; the server strips separators
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => _verify(),
                     decoration: InputDecoration(labelText: context.l10n.verificationCode, counterText: ''),
