@@ -897,5 +897,21 @@
     }
   },
   "codeSent": "A new code is on its way.",
-  "wrongEmailSignOut": "Wrong email? Sign out"
+  "wrongEmailSignOut": "Wrong email? Sign out",
+  "resendCodeAfter": "Resend code in {time}",
+  "@resendCodeAfter": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "errEmailNotVerified": "Please verify your email address first.",
+  "errVerificationCodeInvalid": "That code is not correct.",
+  "errVerificationCodeExpired": "This code has expired. Tap Resend code for a new one.",
+  "errVerificationResendTooSoon": "Please wait a moment before requesting a new code.",
+  "errVerificationDailyLimit": "You've reached today's limit of codes. Please try again later.",
+  "errEmailAlreadyVerified": "Your email address is already verified.",
+  "errEmailSendFailed": "We couldn't send the email. Try again in a minute.",
+  "errEmailVerificationUnavailable": "Email verification isn't available right now."
 }

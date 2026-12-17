@@ -2290,6 +2290,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wrong email? Sign out'**
   String get wrongEmailSignOut;
+
+  /// No description provided for @resendCodeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {time}'**
+  String resendCodeAfter(String time);
+
+  /// No description provided for @errEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Please verify your email address first.'**
+  String get errEmailNotVerified;
+
+  /// No description provided for @errVerificationCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not correct.'**
+  String get errVerificationCodeInvalid;
+
+  /// No description provided for @errVerificationCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Tap Resend code for a new one.'**
+  String get errVerificationCodeExpired;
+
+  /// No description provided for @errVerificationResendTooSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait a moment before requesting a new code.'**
+  String get errVerificationResendTooSoon;
+
+  /// No description provided for @errVerificationDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve reached today\'s limit of codes. Please try again later.'**
+  String get errVerificationDailyLimit;
+
+  /// No description provided for @errEmailAlreadyVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email address is already verified.'**
+  String get errEmailAlreadyVerified;
+
+  /// No description provided for @errEmailSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send the email. Try again in a minute.'**
+  String get errEmailSendFailed;
+
+  /// No description provided for @errEmailVerificationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verification isn\'t available right now.'**
+  String get errEmailVerificationUnavailable;
 }
 
 class _AppLocalizationsDelegate

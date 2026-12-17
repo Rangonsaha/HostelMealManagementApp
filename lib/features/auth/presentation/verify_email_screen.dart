@@ -13,6 +13,17 @@ import 'auth_controller.dart';
 
 const _defaultCooldown = 60;
 
+/// Upper bound for a server-sent wait: the per-day send cap can ask for up to 24 hours.
+const _maxWaitSeconds = 24 * 60 * 60;
+
+/// `m:ss`, or `h:mm:ss` once the wait is an hour or more.
+String formatWait(int seconds) {
+  final h = seconds ~/ 3600;
+  final m = (seconds % 3600) ~/ 60;
+  final s = (seconds % 60).toString().padLeft(2, '0');
+  return h > 0 ? '$h:${m.toString().padLeft(2, '0')}:$s' : '$m:$s';
+}
+
 class VerifyEmailScreen extends ConsumerStatefulWidget {
   const VerifyEmailScreen({super.key});
 
@@ -43,7 +54,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
 
   void _startCountdown(int seconds) {
     _timer?.cancel();
-    _secondsLeft = seconds.clamp(1, 300);
+    _secondsLeft = seconds.clamp(1, _maxWaitSeconds);
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) return;
       setState(() => _secondsLeft--);
@@ -136,7 +147,13 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
                   TextButton(
                     key: const Key('verify.resend'),
                     onPressed: canResend ? _resend : null,
-                    child: Text(_secondsLeft > 0 ? context.l10n.resendCodeIn(_secondsLeft) : context.l10n.resendCode),
+                    child: Text(
+                      _secondsLeft <= 0
+                          ? context.l10n.resendCode
+                          : _secondsLeft <= _defaultCooldown
+                          ? context.l10n.resendCodeIn(_secondsLeft)
+                          : context.l10n.resendCodeAfter(formatWait(_secondsLeft)),
+                    ),
                   ),
                   TextButton(
                     key: const Key('verify.signout'),

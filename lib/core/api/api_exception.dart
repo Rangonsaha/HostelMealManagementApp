@@ -52,8 +52,37 @@ class ApiException implements Exception {
     return null;
   }
 
+  /// The resend cooldown is 60 seconds; a longer wait means the per-day send cap was reached.
+  static const int resendCooldownSeconds = 60;
+
+  /// True when a resend was refused because the per-day email cap was reached (not the 60 s cooldown).
+  bool get isDailySendCap => code == 'verification_resend_too_soon' && (retryAfterSeconds ?? 0) > resendCooldownSeconds;
+
+  /// A translated message for the server's stable error codes, so they follow the app language.
+  String? _forCode(AppLocalizations l) {
+    switch (code) {
+      case 'email_not_verified':
+        return l.errEmailNotVerified;
+      case 'verification_code_invalid':
+        return l.errVerificationCodeInvalid;
+      case 'verification_code_expired':
+        return l.errVerificationCodeExpired;
+      case 'verification_resend_too_soon':
+        return isDailySendCap ? l.errVerificationDailyLimit : l.errVerificationResendTooSoon;
+      case 'email_already_verified':
+        return l.errEmailAlreadyVerified;
+      case 'email_send_failed':
+        return l.errEmailSendFailed;
+      case 'email_verification_unavailable':
+        return l.errEmailVerificationUnavailable;
+    }
+    return null;
+  }
+
   String get userMessage {
     final l = currentL10n();
+    final translated = _forCode(l);
+    if (translated != null) return translated;
     switch (kind) {
       case ApiErrorKind.validation:
         if (fieldErrors.isNotEmpty) return fieldErrors.values.expand((e) => e).first;

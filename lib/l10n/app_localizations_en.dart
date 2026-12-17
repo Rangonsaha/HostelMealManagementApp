@@ -1375,4 +1375,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wrongEmailSignOut => 'Wrong email? Sign out';
+
+  @override
+  String resendCodeAfter(String time) {
+    return 'Resend code in $time';
+  }
+
+  @override
+  String get errEmailNotVerified => 'Please verify your email address first.';
+
+  @override
+  String get errVerificationCodeInvalid => 'That code is not correct.';
+
+  @override
+  String get errVerificationCodeExpired =>
+      'This code has expired. Tap Resend code for a new one.';
+
+  @override
+  String get errVerificationResendTooSoon =>
+      'Please wait a moment before requesting a new code.';
+
+  @override
+  String get errVerificationDailyLimit =>
+      'You\'ve reached today\'s limit of codes. Please try again later.';
+
+  @override
+  String get errEmailAlreadyVerified =>
+      'Your email address is already verified.';
+
+  @override
+  String get errEmailSendFailed =>
+      'We couldn\'t send the email. Try again in a minute.';
+
+  @override
+  String get errEmailVerificationUnavailable =>
+      'Email verification isn\'t available right now.';
 }

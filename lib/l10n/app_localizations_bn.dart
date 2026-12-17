@@ -1322,4 +1322,38 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get wrongEmailSignOut => 'ভুল ইমেইল? সাইন আউট করুন';
+
+  @override
+  String resendCodeAfter(String time) {
+    return '$time পর আবার পাঠানো যাবে';
+  }
+
+  @override
+  String get errEmailNotVerified => 'আগে আপনার ইমেইল যাচাই করুন।';
+
+  @override
+  String get errVerificationCodeInvalid => 'কোডটি সঠিক নয়।';
+
+  @override
+  String get errVerificationCodeExpired =>
+      'কোডটির মেয়াদ শেষ। নতুন কোডের জন্য \"আবার কোড পাঠান\" চাপুন।';
+
+  @override
+  String get errVerificationResendTooSoon =>
+      'নতুন কোড চাওয়ার আগে একটু অপেক্ষা করুন।';
+
+  @override
+  String get errVerificationDailyLimit =>
+      'আজকের কোড পাঠানোর সীমা শেষ। পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get errEmailAlreadyVerified => 'আপনার ইমেইল আগেই যাচাই করা হয়েছে।';
+
+  @override
+  String get errEmailSendFailed =>
+      'ইমেইল পাঠানো যায়নি। এক মিনিট পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get errEmailVerificationUnavailable =>
+      'এই মুহূর্তে ইমেইল যাচাই করা যাচ্ছে না।';
 }
