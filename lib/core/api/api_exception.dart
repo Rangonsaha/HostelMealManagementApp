@@ -75,6 +75,12 @@ class ApiException implements Exception {
         return l.errEmailSendFailed;
       case 'email_verification_unavailable':
         return l.errEmailVerificationUnavailable;
+      case 'reset_code_invalid':
+        return l.errResetCodeInvalid;
+      case 'reset_code_expired':
+        return l.errResetCodeExpired;
+      case 'password_reset_unavailable':
+        return l.errPasswordResetUnavailable;
     }
     return null;
   }

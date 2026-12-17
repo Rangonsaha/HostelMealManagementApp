@@ -2344,6 +2344,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Email verification isn\'t available right now.'**
   String get errEmailVerificationUnavailable;
+
+  /// No description provided for @forgotPasswordLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPasswordLink;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account email. We\'ll send you a 6-digit code.'**
+  String get forgotPasswordIntro;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @resetCodeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for {email}, we\'ve sent a code to it.'**
+  String resetCodeSentTo(String email);
+
+  /// No description provided for @resetPasswordButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Set new password'**
+  String get resetPasswordButton;
+
+  /// No description provided for @errResetCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not correct.'**
+  String get errResetCodeInvalid;
+
+  /// No description provided for @errResetCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Request a new one.'**
+  String get errResetCodeExpired;
+
+  /// No description provided for @errPasswordResetUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset isn\'t available right now. Ask your hostel admin for help.'**
+  String get errPasswordResetUnavailable;
 }
 
 class _AppLocalizationsDelegate

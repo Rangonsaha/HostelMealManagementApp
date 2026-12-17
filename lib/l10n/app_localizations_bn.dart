@@ -1356,4 +1356,35 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get errEmailVerificationUnavailable =>
       'এই মুহূর্তে ইমেইল যাচাই করা যাচ্ছে না।';
+
+  @override
+  String get forgotPasswordLink => 'পাসওয়ার্ড ভুলে গেছেন?';
+
+  @override
+  String get forgotPasswordTitle => 'পাসওয়ার্ড রিসেট করুন';
+
+  @override
+  String get forgotPasswordIntro =>
+      'আপনার অ্যাকাউন্টের ইমেইল দিন। আমরা ৬ অঙ্কের একটি কোড পাঠাব।';
+
+  @override
+  String get sendCode => 'কোড পাঠান';
+
+  @override
+  String resetCodeSentTo(String email) {
+    return '$email দিয়ে কোনো অ্যাকাউন্ট থাকলে সেখানে একটি কোড পাঠানো হয়েছে।';
+  }
+
+  @override
+  String get resetPasswordButton => 'নতুন পাসওয়ার্ড সেট করুন';
+
+  @override
+  String get errResetCodeInvalid => 'কোডটি সঠিক নয়।';
+
+  @override
+  String get errResetCodeExpired => 'কোডটির মেয়াদ শেষ। নতুন কোড চান।';
+
+  @override
+  String get errPasswordResetUnavailable =>
+      'এই মুহূর্তে পাসওয়ার্ড রিসেট করা যাচ্ছে না। হোস্টেল অ্যাডমিনের সাহায্য নিন।';
 }

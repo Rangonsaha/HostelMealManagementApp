@@ -374,5 +374,14 @@
   "errVerificationDailyLimit": "আজকের কোড পাঠানোর সীমা শেষ। পরে আবার চেষ্টা করুন।",
   "errEmailAlreadyVerified": "আপনার ইমেইল আগেই যাচাই করা হয়েছে।",
   "errEmailSendFailed": "ইমেইল পাঠানো যায়নি। এক মিনিট পরে আবার চেষ্টা করুন।",
-  "errEmailVerificationUnavailable": "এই মুহূর্তে ইমেইল যাচাই করা যাচ্ছে না।"
+  "errEmailVerificationUnavailable": "এই মুহূর্তে ইমেইল যাচাই করা যাচ্ছে না।",
+  "forgotPasswordLink": "পাসওয়ার্ড ভুলে গেছেন?",
+  "forgotPasswordTitle": "পাসওয়ার্ড রিসেট করুন",
+  "forgotPasswordIntro": "আপনার অ্যাকাউন্টের ইমেইল দিন। আমরা ৬ অঙ্কের একটি কোড পাঠাব।",
+  "sendCode": "কোড পাঠান",
+  "resetCodeSentTo": "{email} দিয়ে কোনো অ্যাকাউন্ট থাকলে সেখানে একটি কোড পাঠানো হয়েছে।",
+  "resetPasswordButton": "নতুন পাসওয়ার্ড সেট করুন",
+  "errResetCodeInvalid": "কোডটি সঠিক নয়।",
+  "errResetCodeExpired": "কোডটির মেয়াদ শেষ। নতুন কোড চান।",
+  "errPasswordResetUnavailable": "এই মুহূর্তে পাসওয়ার্ড রিসেট করা যাচ্ছে না। হোস্টেল অ্যাডমিনের সাহায্য নিন।"
 }

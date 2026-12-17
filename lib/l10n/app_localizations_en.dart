@@ -1410,4 +1410,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errEmailVerificationUnavailable =>
       'Email verification isn\'t available right now.';
+
+  @override
+  String get forgotPasswordLink => 'Forgot password?';
+
+  @override
+  String get forgotPasswordTitle => 'Reset your password';
+
+  @override
+  String get forgotPasswordIntro =>
+      'Enter your account email. We\'ll send you a 6-digit code.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String resetCodeSentTo(String email) {
+    return 'If an account exists for $email, we\'ve sent a code to it.';
+  }
+
+  @override
+  String get resetPasswordButton => 'Set new password';
+
+  @override
+  String get errResetCodeInvalid => 'That code is not correct.';
+
+  @override
+  String get errResetCodeExpired => 'This code has expired. Request a new one.';
+
+  @override
+  String get errPasswordResetUnavailable =>
+      'Password reset isn\'t available right now. Ask your hostel admin for help.';
 }

@@ -8,6 +8,8 @@ class ApiEndpoint {
   static const String verifyEmail = '/api/auth/verify-email';
   static const String resendVerification = '/api/auth/verify-email/resend';
   static const String changePassword = '/api/auth/me/password';
+  static const String forgotPassword = '/api/auth/forgot-password';
+  static const String resetPassword = '/api/auth/reset-password';
 
   // Lookups
   static const String mealTypes = '/api/meal-types';

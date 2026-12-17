@@ -94,6 +94,12 @@ class AuthController extends Notifier<AuthState> {
     await _accept(auth);
   }
 
+  /// Forgot password, step 2. Throws [ApiException] on failure; on success the user is signed in.
+  Future<void> resetPassword({required String email, required String code, required String newPassword}) async {
+    final auth = await _repo.resetPassword(email: email, code: code, newPassword: newPassword);
+    await _accept(auth);
+  }
+
   /// Throws [ApiException] on failure. On success the profile becomes verified and the router moves on.
   Future<void> verifyEmail(String code) async {
     final profile = await _repo.verifyEmail(code);

@@ -124,4 +124,21 @@ void emailVerificationTests() {
     }, retryAfterSeconds: 7200);
     expect(cap.userMessage, 'আজকের কোড পাঠানোর সীমা শেষ। পরে আবার চেষ্টা করুন।');
   });
+
+  test('password reset error codes are translated', () {
+    ApiException e(int status, String code) => ApiException.fromResponse(status, {'title': 'Server English.', 'code': code});
+    expect(e(400, 'reset_code_invalid').userMessage, 'That code is not correct.');
+    expect(e(400, 'reset_code_expired').userMessage, 'This code has expired. Request a new one.');
+    expect(
+      e(503, 'password_reset_unavailable').userMessage,
+      "Password reset isn't available right now. Ask your hostel admin for help.",
+    );
+  });
+
+  test('password reset error codes follow the app language (Bangla)', () {
+    final previous = Intl.defaultLocale;
+    Intl.defaultLocale = 'bn';
+    addTearDown(() => Intl.defaultLocale = previous);
+    expect(ApiException.fromResponse(400, {'title': 'x', 'code': 'reset_code_expired'}).userMessage, 'কোডটির মেয়াদ শেষ। নতুন কোড চান।');
+  });
 }
