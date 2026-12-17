@@ -15,12 +15,26 @@ class AuthRepository {
     return AuthResponse.fromJson(data as Json);
   }
 
-  Future<AuthResponse> register({required String name, required String email, required String password}) async {
+  Future<AuthResponse> register({
+    required String name,
+    required String email,
+    required String password,
+    String? language,
+  }) async {
     final data = await _api.post(
       ApiEndpoint.register,
-      body: {'name': name.trim(), 'email': email.trim(), 'password': password},
+      body: {'name': name.trim(), 'email': email.trim(), 'password': password, 'language': ?language},
     );
     return AuthResponse.fromJson(data as Json);
+  }
+
+  Future<UserProfile> verifyEmail(String code) async {
+    final data = await _api.post(ApiEndpoint.verifyEmail, body: {'code': code});
+    return UserProfile.fromJson(data as Json);
+  }
+
+  Future<void> resendVerification({String? language}) async {
+    await _api.post(ApiEndpoint.resendVerification, body: {'language': ?language});
   }
 
   Future<Me> me() async => Me.fromJson(await _api.get(ApiEndpoint.me) as Json);

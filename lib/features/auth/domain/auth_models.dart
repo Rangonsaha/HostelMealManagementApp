@@ -1,7 +1,14 @@
 import '../../../core/json.dart';
 
 class UserProfile {
-  const UserProfile({required this.id, required this.name, this.email, this.phone, required this.createdAt});
+  const UserProfile({
+    required this.id,
+    required this.name,
+    this.email,
+    this.phone,
+    required this.createdAt,
+    this.emailVerified = true,
+  });
 
   final int id;
   final String name;
@@ -9,12 +16,16 @@ class UserProfile {
   final String? phone;
   final DateTime createdAt;
 
+  /// A missing value (older server) counts as verified.
+  final bool emailVerified;
+
   factory UserProfile.fromJson(Json json) => UserProfile(
     id: readInt(json['id']),
     name: readString(json['name']),
     email: readStringOrNull(json['email']),
     phone: readStringOrNull(json['phone']),
     createdAt: readTimestamp(json['createdAt']),
+    emailVerified: readBool(json['emailVerified'], fallback: true),
   );
 }
 

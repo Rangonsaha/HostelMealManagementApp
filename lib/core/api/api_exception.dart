@@ -5,13 +5,26 @@ import '../l10n.dart';
 
 /// One error type for every failed API call, built from RFC 7807 problem+json.
 class ApiException implements Exception {
-  ApiException({required this.kind, this.statusCode, this.title, this.detail, Map<String, List<String>>? fieldErrors})
-    : fieldErrors = fieldErrors ?? const {};
+  ApiException({
+    required this.kind,
+    this.statusCode,
+    this.title,
+    this.detail,
+    Map<String, List<String>>? fieldErrors,
+    this.code,
+    this.retryAfterSeconds,
+  }) : fieldErrors = fieldErrors ?? const {};
 
   final ApiErrorKind kind;
   final int? statusCode;
   final String? title;
   final String? detail;
+
+  /// Machine-readable problem+json `code` extension (e.g. `email_not_verified`).
+  final String? code;
+
+  /// Seconds from the `Retry-After` header, when the server sent one.
+  final int? retryAfterSeconds;
 
   /// Validation messages keyed by lower-cased field name (the API sends `Name`, `Email`…).
   final Map<String, List<String>> fieldErrors;
@@ -88,13 +101,15 @@ class ApiException implements Exception {
   }
 
   /// Builds an [ApiException] from a status code and a (possibly problem+json) body.
-  factory ApiException.fromResponse(int? status, Object? body) {
+  factory ApiException.fromResponse(int? status, Object? body, {int? retryAfterSeconds}) {
     String? title;
+    String? code;
     String? detail;
     final fields = <String, List<String>>{};
     if (body is Map) {
       title = body['title']?.toString();
       detail = body['detail']?.toString();
+      code = body['code']?.toString();
       final errors = body['errors'];
       if (errors is Map) {
         errors.forEach((key, value) {
@@ -109,12 +124,20 @@ class ApiException implements Exception {
       title: title,
       detail: detail,
       fieldErrors: fields,
+      code: code,
+      retryAfterSeconds: retryAfterSeconds,
     );
   }
 
   factory ApiException.fromDio(DioException e) {
     final response = e.response;
-    if (response != null) return ApiException.fromResponse(response.statusCode, response.data);
+    if (response != null) {
+      return ApiException.fromResponse(
+        response.statusCode,
+        response.data,
+        retryAfterSeconds: int.tryParse(response.headers.value('retry-after')?.trim() ?? ''),
+      );
+    }
     switch (e.type) {
       case DioExceptionType.connectionError:
       case DioExceptionType.connectionTimeout:
