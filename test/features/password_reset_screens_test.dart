@@ -77,10 +77,11 @@ void main() {
     when(() => repo.forgotPassword(email: any(named: 'email'), language: any(named: 'language'))).thenAnswer((_) async {});
     final c = await container(tester);
     final router = GoRouter(
-      initialLocation: '/forgot-password',
+      initialLocation: '/login',
       routes: [
+        GoRoute(path: '/login', builder: (_, _) => const Text('login screen')),
         GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
-        GoRoute(path: '/reset-password', builder: (_, _) => const Text('reset screen')),
+        GoRoute(path: '/reset-password', builder: (_, state) => Text('reset for ${state.uri.queryParameters['email']}')),
       ],
     );
     await tester.pumpWidget(
@@ -94,11 +95,19 @@ void main() {
       ),
     );
     await tester.pump();
+    router.push('/forgot-password'); // as the login screen's link does
+    await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('forgot.email')), ' a@b.com ');
     await tester.tap(find.byKey(const Key('forgot.submit')));
     await tester.pumpAndSettle();
     verify(() => repo.forgotPassword(email: 'a@b.com', language: 'en')).called(1);
-    expect(router.routerDelegate.currentConfiguration.uri.toString(), '/reset-password?email=a%40b.com');
+    expect(find.text('reset for a@b.com'), findsOneWidget);
+    expect(find.byType(ForgotPasswordScreen), findsNothing); // replaced, not stacked
+    // Back (the Android gesture) returns to login instead of closing the app.
+    expect(router.canPop(), isTrue);
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.text('login screen'), findsOneWidget);
   });
 
   testWidgets('forgot screen rejects an invalid email without calling the API', (tester) async {
@@ -156,7 +165,7 @@ void main() {
         .thenThrow(ApiException.fromResponse(400, {'title': 'Server English text.', 'status': 400, 'code': 'reset_code_invalid'}));
     await pumpReset(tester);
     await fillReset(tester);
-    expect(find.text('That code is not correct.'), findsOneWidget);
+    expect(find.text('That code is wrong or has expired. Request a new one.'), findsOneWidget);
     expect(find.text('Server English text.'), findsNothing);
   });
 

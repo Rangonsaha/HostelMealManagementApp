@@ -1379,10 +1379,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get resetPasswordButton => 'নতুন পাসওয়ার্ড সেট করুন';
 
   @override
-  String get errResetCodeInvalid => 'কোডটি সঠিক নয়।';
-
-  @override
-  String get errResetCodeExpired => 'কোডটির মেয়াদ শেষ। নতুন কোড চান।';
+  String get errResetCodeInvalid => 'কোডটি ভুল অথবা মেয়াদ শেষ। নতুন কোড চান।';
 
   @override
   String get errPasswordResetUnavailable =>

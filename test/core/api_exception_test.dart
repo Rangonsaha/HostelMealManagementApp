@@ -127,8 +127,7 @@ void emailVerificationTests() {
 
   test('password reset error codes are translated', () {
     ApiException e(int status, String code) => ApiException.fromResponse(status, {'title': 'Server English.', 'code': code});
-    expect(e(400, 'reset_code_invalid').userMessage, 'That code is not correct.');
-    expect(e(400, 'reset_code_expired').userMessage, 'This code has expired. Request a new one.');
+    expect(e(400, 'reset_code_invalid').userMessage, 'That code is wrong or has expired. Request a new one.');
     expect(
       e(503, 'password_reset_unavailable').userMessage,
       "Password reset isn't available right now. Ask your hostel admin for help.",
@@ -139,6 +138,6 @@ void emailVerificationTests() {
     final previous = Intl.defaultLocale;
     Intl.defaultLocale = 'bn';
     addTearDown(() => Intl.defaultLocale = previous);
-    expect(ApiException.fromResponse(400, {'title': 'x', 'code': 'reset_code_expired'}).userMessage, 'কোডটির মেয়াদ শেষ। নতুন কোড চান।');
+    expect(ApiException.fromResponse(400, {'title': 'x', 'code': 'reset_code_invalid'}).userMessage, 'কোডটি ভুল অথবা মেয়াদ শেষ। নতুন কোড চান।');
   });
 }

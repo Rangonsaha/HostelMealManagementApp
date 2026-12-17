@@ -1433,10 +1433,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetPasswordButton => 'Set new password';
 
   @override
-  String get errResetCodeInvalid => 'That code is not correct.';
-
-  @override
-  String get errResetCodeExpired => 'This code has expired. Request a new one.';
+  String get errResetCodeInvalid =>
+      'That code is wrong or has expired. Request a new one.';
 
   @override
   String get errPasswordResetUnavailable =>

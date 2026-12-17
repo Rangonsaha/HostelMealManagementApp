@@ -43,7 +43,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     });
     try {
       await ref.read(authRepositoryProvider).forgotPassword(email: email, language: _language);
-      if (mounted) context.go(Uri(path: '/reset-password', queryParameters: {'email': email}).toString());
+      // Replace this screen but keep login underneath, so Back returns to login instead of closing the app.
+      if (mounted) context.pushReplacement(Uri(path: '/reset-password', queryParameters: {'email': email}).toString());
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.userMessage);
     } finally {

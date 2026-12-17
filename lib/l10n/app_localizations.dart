@@ -2384,14 +2384,8 @@ abstract class AppLocalizations {
   /// No description provided for @errResetCodeInvalid.
   ///
   /// In en, this message translates to:
-  /// **'That code is not correct.'**
+  /// **'That code is wrong or has expired. Request a new one.'**
   String get errResetCodeInvalid;
-
-  /// No description provided for @errResetCodeExpired.
-  ///
-  /// In en, this message translates to:
-  /// **'This code has expired. Request a new one.'**
-  String get errResetCodeExpired;
 
   /// No description provided for @errPasswordResetUnavailable.
   ///
