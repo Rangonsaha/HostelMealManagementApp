@@ -2398,6 +2398,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password reset isn\'t available right now. Ask your hostel admin for help.'**
   String get errPasswordResetUnavailable;
+
+  /// No description provided for @enterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get enterValidEmail;
+
+  /// No description provided for @resetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset code'**
+  String get resetCode;
+
+  /// No description provided for @backToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get backToLogin;
+
+  /// No description provided for @enterResetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code from the email'**
+  String get enterResetCode;
 }
 
 class _AppLocalizationsDelegate

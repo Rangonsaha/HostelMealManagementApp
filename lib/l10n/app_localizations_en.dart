@@ -1441,4 +1441,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errPasswordResetUnavailable =>
       'Password reset isn\'t available right now. Ask your hostel admin for help.';
+
+  @override
+  String get enterValidEmail => 'Enter a valid email';
+
+  @override
+  String get resetCode => 'Reset code';
+
+  @override
+  String get backToLogin => 'Back to log in';
+
+  @override
+  String get enterResetCode => 'Enter the code from the email';
 }

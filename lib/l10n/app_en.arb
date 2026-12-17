@@ -929,5 +929,9 @@
   "resetPasswordButton": "Set new password",
   "errResetCodeInvalid": "That code is not correct.",
   "errResetCodeExpired": "This code has expired. Request a new one.",
-  "errPasswordResetUnavailable": "Password reset isn't available right now. Ask your hostel admin for help."
+  "errPasswordResetUnavailable": "Password reset isn't available right now. Ask your hostel admin for help.",
+  "enterValidEmail": "Enter a valid email",
+  "resetCode": "Reset code",
+  "backToLogin": "Back to log in",
+  "enterResetCode": "Enter the code from the email"
 }

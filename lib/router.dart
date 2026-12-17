@@ -7,8 +7,10 @@ import 'features/admin/presentation/fixed_meals_screen.dart';
 import 'features/admin/presentation/hostel_settings_screen.dart';
 import 'features/admin/presentation/join_codes_screen.dart';
 import 'features/auth/presentation/auth_controller.dart';
+import 'features/auth/presentation/forgot_password_screen.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/auth/presentation/register_screen.dart';
+import 'features/auth/presentation/reset_password_screen.dart';
 import 'features/auth/presentation/splash_screen.dart';
 import 'features/auth/presentation/verify_email_screen.dart';
 import 'features/home/presentation/home_screen.dart';
@@ -25,7 +27,7 @@ import 'features/money/presentation/payment_form_screen.dart';
 import 'features/more/presentation/more_screen.dart';
 import 'features/reports/presentation/reports_screen.dart';
 
-const _publicRoutes = {'/login', '/register'};
+const _publicRoutes = {'/login', '/register', '/forgot-password', '/reset-password'};
 
 /// Where to send the user for a given auth state and location. Null means "stay".
 /// Kept pure so it can be unit-tested.
@@ -66,6 +68,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+      GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
+      GoRoute(
+        path: '/reset-password',
+        builder: (_, state) => ResetPasswordScreen(email: state.uri.queryParameters['email'] ?? ''),
+      ),
       GoRoute(path: '/verify-email', builder: (_, _) => const VerifyEmailScreen()),
       GoRoute(
         path: '/hostels',

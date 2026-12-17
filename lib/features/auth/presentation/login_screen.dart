@@ -102,6 +102,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         validator: (v) => (v == null || v.isEmpty) ? context.l10n.enterPassword : null,
                       ),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: TextButton(
+                          key: const Key('login.forgot'),
+                          onPressed: _busy ? null : () => context.push('/forgot-password'),
+                          child: Text(context.l10n.forgotPasswordLink),
+                        ),
+                      ),
                       const FieldGap(large: true),
                       PrimaryButton(
                         key: const Key('login.submit'),

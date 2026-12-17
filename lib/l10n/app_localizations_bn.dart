@@ -1387,4 +1387,16 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get errPasswordResetUnavailable =>
       'এই মুহূর্তে পাসওয়ার্ড রিসেট করা যাচ্ছে না। হোস্টেল অ্যাডমিনের সাহায্য নিন।';
+
+  @override
+  String get enterValidEmail => 'সঠিক ইমেইল দিন';
+
+  @override
+  String get resetCode => 'রিসেট কোড';
+
+  @override
+  String get backToLogin => 'লগ ইনে ফিরে যান';
+
+  @override
+  String get enterResetCode => 'ইমেইলে পাওয়া কোডটি দিন';
 }

@@ -36,6 +36,16 @@ void main() {
       expect(authRedirect(const AuthSignedOut(), '/register'), isNull);
     });
 
+    test('signed out may open forgot and reset password', () {
+      expect(authRedirect(const AuthSignedOut(), '/forgot-password'), isNull);
+      expect(authRedirect(const AuthSignedOut(), '/reset-password?email=x%40y.com'), isNull);
+    });
+
+    test('signed in leaves forgot and reset password for the hostel list', () {
+      expect(authRedirect(signedIn, '/forgot-password'), '/hostels');
+      expect(authRedirect(signedIn, '/reset-password?email=x%40y.com'), '/hostels');
+    });
+
     test('signed in leaves auth screens for the hostel list', () {
       expect(authRedirect(signedIn, '/login'), '/hostels');
       expect(authRedirect(signedIn, '/splash'), '/hostels');
