@@ -1294,4 +1294,32 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get fixedMealsPerDay => 'দৈনিক নির্ধারিত মিল';
+
+  @override
+  String get verifyEmailTitle => 'ইমেইল যাচাই করুন';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return '$email ঠিকানায় ৬ সংখ্যার একটি কোড পাঠানো হয়েছে। নিচে কোডটি লিখুন।';
+  }
+
+  @override
+  String get verificationCode => 'যাচাই কোড';
+
+  @override
+  String get verify => 'যাচাই করুন';
+
+  @override
+  String get resendCode => 'আবার কোড পাঠান';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return '$seconds সেকেন্ড পর আবার পাঠানো যাবে';
+  }
+
+  @override
+  String get codeSent => 'নতুন কোড পাঠানো হয়েছে।';
+
+  @override
+  String get wrongEmailSignOut => 'ভুল ইমেইল? সাইন আউট করুন';
 }

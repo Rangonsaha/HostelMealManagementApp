@@ -84,10 +84,24 @@ class AuthController extends Notifier<AuthState> {
   }
 
   /// Throws [ApiException] on failure so the form can show field errors.
-  Future<void> register({required String name, required String email, required String password}) async {
-    final auth = await _repo.register(name: name, email: email, password: password);
+  Future<void> register({
+    required String name,
+    required String email,
+    required String password,
+    String? language,
+  }) async {
+    final auth = await _repo.register(name: name, email: email, password: password, language: language);
     await _accept(auth);
   }
+
+  /// Throws [ApiException] on failure. On success the profile becomes verified and the router moves on.
+  Future<void> verifyEmail(String code) async {
+    final profile = await _repo.verifyEmail(code);
+    updateUser(profile);
+  }
+
+  /// Throws [ApiException] on failure.
+  Future<void> resendVerification({String? language}) => _repo.resendVerification(language: language);
 
   /// Updates the profile shown in the app after `PUT /api/auth/me`.
   void updateUser(UserProfile user) {

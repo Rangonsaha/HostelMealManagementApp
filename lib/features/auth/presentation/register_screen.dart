@@ -43,7 +43,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     try {
       await ref
           .read(authControllerProvider.notifier)
-          .register(name: _name.text, email: _email.text, password: _password.text);
+          .register(
+            name: _name.text,
+            email: _email.text,
+            password: _password.text,
+            language: Localizations.localeOf(context).languageCode == 'bn' ? 'bn' : 'en',
+          );
     } on ApiException catch (e) {
       if (mounted) {
         setState(() => _error = e);

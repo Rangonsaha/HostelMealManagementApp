@@ -875,5 +875,27 @@
   "phone": "Phone",
   "useFixedMeals": "Use fixed meals",
   "useFixedMealsSubtitle": "Book a set number of meals for members when an admin generates them",
-  "fixedMealsPerDay": "Fixed meals per day"
+  "fixedMealsPerDay": "Fixed meals per day",
+  "verifyEmailTitle": "Verify your email",
+  "verifyEmailMessage": "We sent a 6-digit code to {email}. Enter it below.",
+  "@verifyEmailMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verificationCode": "Verification code",
+  "verify": "Verify",
+  "resendCode": "Resend code",
+  "resendCodeIn": "Resend code in {seconds}s",
+  "@resendCodeIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "codeSent": "A new code is on its way.",
+  "wrongEmailSignOut": "Wrong email? Sign out"
 }

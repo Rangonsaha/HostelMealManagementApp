@@ -357,5 +357,13 @@
   "phone": "ফোন",
   "useFixedMeals": "নির্ধারিত মিল চালু রাখুন",
   "useFixedMealsSubtitle": "অ্যাডমিন তৈরি করলে সদস্যদের জন্য নির্দিষ্ট সংখ্যক মিল বুক হবে",
-  "fixedMealsPerDay": "দৈনিক নির্ধারিত মিল"
+  "fixedMealsPerDay": "দৈনিক নির্ধারিত মিল",
+  "verifyEmailTitle": "ইমেইল যাচাই করুন",
+  "verifyEmailMessage": "{email} ঠিকানায় ৬ সংখ্যার একটি কোড পাঠানো হয়েছে। নিচে কোডটি লিখুন।",
+  "verificationCode": "যাচাই কোড",
+  "verify": "যাচাই করুন",
+  "resendCode": "আবার কোড পাঠান",
+  "resendCodeIn": "{seconds} সেকেন্ড পর আবার পাঠানো যাবে",
+  "codeSent": "নতুন কোড পাঠানো হয়েছে।",
+  "wrongEmailSignOut": "ভুল ইমেইল? সাইন আউট করুন"
 }

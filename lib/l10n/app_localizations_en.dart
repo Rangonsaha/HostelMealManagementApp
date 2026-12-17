@@ -1347,4 +1347,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fixedMealsPerDay => 'Fixed meals per day';
+
+  @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String verifyEmailMessage(String email) {
+    return 'We sent a 6-digit code to $email. Enter it below.';
+  }
+
+  @override
+  String get verificationCode => 'Verification code';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String resendCodeIn(int seconds) {
+    return 'Resend code in ${seconds}s';
+  }
+
+  @override
+  String get codeSent => 'A new code is on its way.';
+
+  @override
+  String get wrongEmailSignOut => 'Wrong email? Sign out';
 }

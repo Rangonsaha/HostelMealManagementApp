@@ -10,6 +10,7 @@ import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/auth/presentation/register_screen.dart';
 import 'features/auth/presentation/splash_screen.dart';
+import 'features/auth/presentation/verify_email_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 import 'features/hostels/presentation/create_hostel_screen.dart';
 import 'features/hostels/presentation/hostel_list_screen.dart';
@@ -36,7 +37,9 @@ String? authRedirect(AuthState auth, String location) {
       return path == '/splash' ? null : '/splash';
     case AuthSignedOut():
       return _publicRoutes.contains(path) ? null : '/login';
-    case AuthSignedIn():
+    case AuthSignedIn(:final user):
+      if (!user.emailVerified) return path == '/verify-email' ? null : '/verify-email';
+      if (path == '/verify-email') return '/hostels';
       if (path == '/splash' || path == '/' || _publicRoutes.contains(path)) return '/hostels';
       return null;
   }
@@ -63,6 +66,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
       GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
+      GoRoute(path: '/verify-email', builder: (_, _) => const VerifyEmailScreen()),
       GoRoute(
         path: '/hostels',
         builder: (_, state) => HostelListScreen(key: ValueKey(state.uri.toString())),
