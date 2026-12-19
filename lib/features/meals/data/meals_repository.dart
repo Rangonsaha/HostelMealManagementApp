@@ -97,12 +97,5 @@ final dailyMealsProvider = FutureProvider.autoDispose.family<List<DailyMeal>, Da
   return list;
 });
 
-/// Admin: every member's meal waiting for approval, from a month back to two months ahead
-/// (the API allows 92 days). Not tied to the month selector, so nothing waiting is missed.
-MealRequestQuery approvalsQuery(int hostelId, DateTime today) => (
-  hostelId: hostelId,
-  from: today.subtract(const Duration(days: 31)),
-  to: today.add(const Duration(days: 60)),
-  userId: null,
-  status: MealRequestStatus.pending,
-);
+/// Maximum advance booking offered by the request form.
+const requestHorizonDays = 90;

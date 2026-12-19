@@ -19,14 +19,15 @@ import '../../../core/l10n.dart';
 
 /// Record ([paymentId] null) or edit a member's payment. Admins only.
 class PaymentFormScreen extends ConsumerWidget {
-  const PaymentFormScreen({super.key, required this.hostelId, this.paymentId});
+  const PaymentFormScreen({super.key, required this.hostelId, this.paymentId, this.initialDate});
 
   final int hostelId;
+  final DateTime? initialDate;
   final int? paymentId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (paymentId == null) return _PaymentForm(hostelId: hostelId);
+    if (paymentId == null) return _PaymentForm(hostelId: hostelId, initialDate: initialDate);
     final args = (hostelId: hostelId, id: paymentId!);
     return ref
         .watch(paymentProvider(args))
@@ -42,9 +43,10 @@ class PaymentFormScreen extends ConsumerWidget {
 }
 
 class _PaymentForm extends ConsumerStatefulWidget {
-  const _PaymentForm({required this.hostelId, this.existing});
+  const _PaymentForm({required this.hostelId, this.existing, this.initialDate});
 
   final int hostelId;
+  final DateTime? initialDate;
   final Payment? existing;
 
   @override
@@ -58,7 +60,7 @@ class _PaymentFormState extends ConsumerState<_PaymentForm> {
   );
   late final _description = TextEditingController(text: widget.existing?.description ?? '');
   late int? _userId = widget.existing?.userId;
-  late DateTime _date = widget.existing?.paymentDate ?? DhakaClock().today();
+  late DateTime _date = widget.existing?.paymentDate ?? widget.initialDate ?? DhakaClock().today();
   bool _busy = false;
   String? _error;
 

@@ -149,7 +149,7 @@
   "yourMeals": "Your meals",
   "request": "Add",
   "hostelThisMonth": "Hostel this month",
-  "hostelInMonth": "Hostel in {month}",
+  "hostelInMonth": "Hostel totals · {month}",
   "@hostelInMonth": {
     "placeholders": {
       "month": {
@@ -345,7 +345,27 @@
   "approvals": "Approvals",
   "allCaughtUp": "All caught up",
   "noMealsWaiting": "No meals are waiting for approval.",
-  "mealSentForApproval": "Meal added. It will count once an admin approves it.",
+  "mealSentForApproval": "Request sent. Your meal will count once an admin approves it.",
+  "askForMeal": "Request a meal",
+  "submitMealRequest": "Send request",
+  "tapToRequest": "Tap \"Request a meal\" to send a request.",
+  "addDeposit": "Add deposit",
+  "totalDeposits": "Total deposits",
+  "yourCost": "Your cost",
+  "cashBalance": "Net balance",
+  "costBreakdown": "Cost breakdown",
+  "mealNotifications": "Meal notifications",
+  "noMealNotifications": "No recent meal approvals.",
+  "newMealRequest": "{name} requested a meal",
+  "@newMealRequest": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "requestApproved": "Your meal was approved",
+  "mealsApproved": "{count} meals approved",
+  "@mealsApproved": {
+    "placeholders": { "count": { "type": "String" } }
+  },
+  "reviewRequests": "Review requests",
   "requestMeal": "Add meal",
   "myRequests": "My meals",
   "dailyMeals": "Daily meals",
@@ -932,5 +952,231 @@
   "enterValidEmail": "Enter a valid email",
   "resetCode": "Reset code",
   "backToLogin": "Back to log in",
-  "enterResetCode": "Enter the code from the email"
+  "enterResetCode": "Enter the code from the email",
+  "dailyMealEntry": "Daily meal entry",
+  "enterMeals": "Enter meals",
+  "mealBreakfast": "Breakfast",
+  "mealLunch": "Lunch",
+  "mealDinner": "Dinner",
+  "searchMemberHint": "Name, ID or last 4 phone digits",
+  "filterAll": "All {count}",
+  "@filterAll": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "filterNotEntered": "Not entered {count}",
+  "@filterNotEntered": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "filterPending": "Waiting {count}",
+  "@filterPending": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "filterChanged": "Changed {count}",
+  "@filterChanged": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "memberIdPhone": "ID {id} · ••{phone}",
+  "@memberIdPhone": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "memberIdOnly": "ID {id}",
+  "@memberIdOnly": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "slotNotEntered": "Not entered",
+  "slotChanged": "Changed",
+  "slotFixed": "Fixed {qty}",
+  "@slotFixed": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "requestedMeals": "Asked for {qty}",
+  "@requestedMeals": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "requestedAt": "Sent {time}",
+  "@requestedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "typeTotal": "{type}: {qty} meals",
+  "@typeTotal": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "membersWithMeals": "{count} of {total} have meals",
+  "@membersWithMeals": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "addedMealsColumn": "Added meals",
+  "discard": "Discard",
+  "reviewChanges": "Review changes ({count})",
+  "@reviewChanges": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "noChanges": "No changes",
+  "reviewTitle": "Check before saving",
+  "reviewSubtitle": "Match each name and number before you save.",
+  "changeCount": "{count} changes",
+  "@changeCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "plusFixed": "+ {qty} fixed",
+  "@plusFixed": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "editAgain": "Edit again",
+  "confirmAndSave": "Confirm and save",
+  "saving": "Saving…",
+  "mealsSaved": "Meal entries saved: {count}",
+  "@mealsSaved": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mealsPartlySaved": "{saved} saved, {failed} not saved. Check the red rows.",
+  "@mealsPartlySaved": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "failed": {
+        "type": "String"
+      }
+    }
+  },
+  "changesDiscarded": "Unsaved changes discarded",
+  "saveBeforeDateChange": "Save or discard your changes before changing the date",
+  "notTodayWarning": "Not today: you are editing {date}",
+  "@notTodayWarning": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "discardChangesTitle": "Discard unsaved changes?",
+  "discardChangesMessage": "{count} changes are not saved yet.",
+  "@discardChangesMessage": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "keepEditing": "Keep editing",
+  "mealApprovedFor": "{name}: {qty} approved",
+  "@mealApprovedFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "mealRejectedFor": "{name}: request rejected",
+  "@mealRejectedFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noMembersMatch": "No member matches this search",
+  "noActiveMembersYet": "No active members yet",
+  "decreaseMealFor": "{name}: one meal less",
+  "@decreaseMealFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "increaseMealFor": "{name}: one meal more",
+  "@increaseMealFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mealQuantityFor": "{name}, {type} meals",
+  "@mealQuantityFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  }
 }

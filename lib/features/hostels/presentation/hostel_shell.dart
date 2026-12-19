@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/enums.dart';
 import '../../../core/widgets/async_views.dart';
+import '../../meals/data/meal_notifications.dart';
+import '../../meals/presentation/meal_notifications.dart';
 import '../data/hostels_repository.dart';
 import '../../../core/l10n.dart';
 
@@ -35,8 +37,10 @@ class HostelShell extends ConsumerWidget {
       );
     }
 
+    final inbox = ref.watch(mealInboxProvider(hostelId));
+    final unread = inbox != null && ref.watch(unreadMealsProvider(inbox).select((items) => items.isNotEmpty));
     return Scaffold(
-      body: child,
+      body: inbox == null ? child : MealAlertMonitor(key: ValueKey(inbox), inbox: inbox, child: child),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -46,7 +50,13 @@ class HostelShell extends ConsumerWidget {
             onDestinationSelected: (i) => context.go('/h/$hostelId/${HostelTab.values[i].segment}'),
             destinations: [
               for (final t in HostelTab.values)
-                NavigationDestination(icon: Icon(t.icon), selectedIcon: Icon(t.selectedIcon), label: t.label),
+                NavigationDestination(
+                  icon: t == HostelTab.home && unread && tab != HostelTab.home
+                      ? Badge(child: Icon(t.icon))
+                      : Icon(t.icon),
+                  selectedIcon: Icon(t.selectedIcon),
+                  label: t.label,
+                ),
             ],
           ),
         ],

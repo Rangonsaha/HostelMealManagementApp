@@ -2,216 +2,157 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/api/api_exception.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/typography.dart';
-import '../../../core/enums.dart';
 import '../../../core/format.dart';
+import '../../../core/l10n.dart';
 import '../../../core/widgets/amount.dart';
 import '../../../core/widgets/ledger.dart';
 import '../../../core/widgets/rows.dart';
 import '../../../core/year_month.dart';
 import '../../lookups/data/lookups_repository.dart';
+import '../../meals/data/meal_notifications.dart';
+import '../../meals/data/meals_repository.dart';
 import '../../meals/domain/meal_models.dart';
+import '../../money/data/money_repository.dart';
 import '../../money/domain/money_models.dart';
-import '../../reports/domain/report_models.dart';
-import '../../../core/l10n.dart';
+import '../../reports/data/reports_repository.dart';
+import 'home_summary.dart';
 
-bool _isNotFound(Object? e) => e is ApiException && e.kind == ApiErrorKind.notFound;
+MoneyQuery _moneyQuery(int hostelId, YearMonth month) => (hostelId: hostelId, from: month.first, to: month.last);
 
-String _monthName(YearMonth m) => m.label.split(' ').first;
+/// Use the same full monthly ledgers as the Money tab, including expenses
+/// that haven't been assigned a food/non-food billing category.
+class HostelMoney extends ConsumerWidget {
+  const HostelMoney({super.key, required this.hostelId, required this.month});
 
-// ───────────────────────────── Balance statement ─────────────────────────────
-
-class StatementAction {
-  const StatementAction({required this.label, required this.onPressed});
-
-  final String label;
-  final VoidCallback onPressed;
-}
-
-/// The member's balance for the month, with the lines it is made of, so the figure
-/// can be checked at a glance: meals × rate + shared costs − paid.
-class BalanceStatement extends StatelessWidget {
-  const BalanceStatement({
-    super.key,
-    required this.month,
-    required this.value,
-    required this.userId,
-    required this.onRetry,
-    this.actions = const [],
-  });
-
+  final int hostelId;
   final YearMonth month;
-  final AsyncValue<MonthlyBilling> value;
-  final int? userId;
-  final VoidCallback onRetry;
-  final List<StatementAction> actions;
 
   @override
-  Widget build(BuildContext context) {
-    final bill = value.value;
-    final Widget body;
-    if (bill != null) {
-      body = _StatementBody(bill: bill, month: month, userId: userId);
-    } else if (value.hasError && _isNotFound(value.error)) {
-      body = _StatementMessage(
-        title: context.l10n.noBillFor(_monthName(month)),
-        message: context.l10n.nothingRecordedMonth,
-      );
-    } else if (value.hasError) {
-      body = InlineError(error: value.error!, onRetry: onRetry);
-    } else {
-      body = const _StatementSkeleton();
-    }
-
-    return Panel(
-      padding: const EdgeInsets.fromLTRB(Space.x5, Space.x5, Space.x5, Space.x4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AnimatedSwitcher(
-            duration: Motion.of(context, Motion.medium),
-            switchInCurve: Motion.curve,
-            layoutBuilder: (current, previous) =>
-                Stack(alignment: Alignment.topLeft, children: [...previous, ?current]),
-            child: KeyedSubtree(key: ValueKey('${month}_${bill != null}_${value.hasError}'), child: body),
-          ),
-          if (actions.isNotEmpty) ...[
-            const SizedBox(height: Space.x4),
-            Row(
-              children: [
-                for (var i = 0; i < actions.length; i++) ...[
-                  if (i > 0) const SizedBox(width: Space.x2),
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: actions[i].onPressed,
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: Space.x2, vertical: Space.x2),
-                      ),
-                      child: Text(actions[i].label, maxLines: 2, textAlign: TextAlign.center),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _StatementBody extends StatelessWidget {
-  const _StatementBody({required this.bill, required this.month, required this.userId});
-
-  final MonthlyBilling bill;
-  final YearMonth month;
-  final int? userId;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
     final p = context.palette;
-    final mine = bill.members.where((m) => m.userId == userId).firstOrNull;
-    final name = _monthName(month);
-    final running = month == YearMonth.current();
-
-    if (mine == null) {
-      return _StatementMessage(title: context.l10n.noBillForYou(name), message: context.l10n.noMealsOrPaymentsMonth);
-    }
-
-    final (label, color) = mine.owes
-        ? (running ? context.l10n.dueSoFarIn(name) : context.l10n.dueFor(name), p.error)
-        : mine.hasCredit
-        ? (running ? context.l10n.paidAdvanceFor(name) : context.l10n.advanceFor(name), p.success)
-        : (context.l10n.settledFor(name), p.textSecondary);
-
-    final rate = bill.totals.mealRate;
-    final rows = <Widget>[
-      LedgerRow(
-        label: context.l10n.yourMeals,
-        caption: rate == null
-            ? context.l10n.mealsRateNotSet(formatQuantity(mine.meals))
-            : '${formatQuantity(mine.meals)} × ${formatMoney(rate)}',
-        value: Amount(mine.foodCost),
-        padding: const EdgeInsets.symmetric(vertical: Space.x2),
-      ),
-      if (mine.sharesNonFood || mine.nonFoodShare > 0)
-        LedgerRow(
-          label: context.l10n.sharedCosts,
-          caption: bill.totals.nonFoodSharerCount > 1 ? context.l10n.splitWays(bill.totals.nonFoodSharerCount) : null,
-          value: Amount(mine.nonFoodShare),
-          padding: const EdgeInsets.symmetric(vertical: Space.x2),
-        ),
-      LedgerRow(
-        label: context.l10n.youPaid,
-        value: Amount(mine.paid > 0 ? -mine.paid : 0, signed: mine.paid > 0),
-        padding: const EdgeInsets.symmetric(vertical: Space.x2),
-      ),
-    ];
-
+    final query = _moneyQuery(hostelId, month);
+    final payments = ref.watch(paymentsProvider(query));
+    final expenses = ref.watch(expensesProvider(query));
+    final paid = payments.value?.fold<double>(0, (sum, x) => sum + x.amount);
+    final spent = expenses.value?.fold<double>(0, (sum, x) => sum + x.amount);
+    final balance = paid == null || spent == null ? null : paid - spent;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          label,
-          style: AppType.label.copyWith(color: color, fontSize: 14, fontWeight: FontWeight.w600),
+        SectionHeader(l.hostelInMonth(month.label), top: Space.x3),
+        Panel(
+          child: Column(
+            children: [
+              MoneyPair(firstLabel: l.totalDeposits, first: paid, secondLabel: l.totalExpenses, second: spent),
+              const SizedBox(height: Space.x4),
+              const Divider(),
+              if (payments.hasError || expenses.hasError)
+                InlineError(
+                  error: (payments.error ?? expenses.error)!,
+                  onRetry: () {
+                    ref.invalidate(paymentsProvider(query));
+                    ref.invalidate(expensesProvider(query));
+                  },
+                )
+              else
+                LedgerRow(
+                  label: l.cashBalance,
+                  padding: const EdgeInsets.only(top: Space.x3),
+                  value: balance == null
+                      ? const Skeleton(width: 72)
+                      : Amount(balance, signed: balance < 0, color: balance < -.004 ? p.error : p.primary),
+                ),
+            ],
+          ),
         ),
-        const SizedBox(height: Space.x1),
-        HeroAmount(mine.balance.abs()),
-        const SizedBox(height: Space.x3),
-        const Divider(),
-        const SizedBox(height: Space.x1),
-        ...rows,
       ],
     );
   }
 }
 
-class _StatementMessage extends StatelessWidget {
-  const _StatementMessage({required this.title, required this.message});
+class MemberCosts extends ConsumerWidget {
+  const MemberCosts({super.key, required this.inbox, required this.month});
 
-  final String title;
-  final String message;
+  final MealInbox inbox;
+  final YearMonth month;
 
   @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bill = ref.watch(billingProvider((hostelId: inbox.hostelId, month: month))).value;
+    final mine = bill?.members.where((m) => m.userId == inbox.userId).firstOrNull;
+    if (mine == null || bill == null) return const SizedBox.shrink();
+    final l = context.l10n;
+    final rate = bill.totals.mealRate;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(title, style: AppType.heading.copyWith(color: p.textPrimary)),
-        const SizedBox(height: Space.x1),
-        Text(message, style: AppType.secondary.copyWith(color: p.textSecondary)),
+        SectionHeader(l.costBreakdown, top: Space.x4),
+        LedgerGroup(
+          children: [
+            LedgerRow(
+              label: l.foodCost,
+              caption: rate == null
+                  ? l.mealsRateNotSet(formatQuantity(mine.meals))
+                  : '${l.mealsCount(formatQuantity(mine.meals))} × ${formatMoney(rate)}',
+              value: Amount(mine.foodCost),
+            ),
+            if (mine.sharesNonFood || mine.nonFoodShare > 0)
+              LedgerRow(
+                label: l.sharedCosts,
+                caption: bill.totals.nonFoodSharerCount > 1 ? l.splitWays(bill.totals.nonFoodSharerCount) : null,
+                value: Amount(mine.nonFoodShare),
+              ),
+          ],
+        ),
       ],
     );
   }
 }
 
-class _StatementSkeleton extends StatelessWidget {
-  const _StatementSkeleton();
+class MemberMeals extends ConsumerWidget {
+  const MemberMeals({super.key, required this.inbox, required this.today});
+
+  final MealInbox inbox;
+  final DateTime today;
 
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: context.l10n.loadingBalance,
-      child: const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Skeleton(width: 140),
-          SizedBox(height: Space.x3),
-          Skeleton(width: 190, height: 34, radius: 8),
-          SizedBox(height: Space.x5),
-          Skeleton(height: 12),
-          SizedBox(height: Space.x3),
-          Skeleton(width: 220, height: 12),
-        ],
-      ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tomorrow = DateTime(today.year, today.month, today.day + 1);
+    final booked = (hostelId: inbox.hostelId, from: today, to: tomorrow, userId: inbox.userId);
+    final pending = inbox.upcomingPending(today);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionHeader(
+          context.l10n.yourMeals,
+          top: Space.x3,
+          action: TextButton(
+            onPressed: () => context.go('/h/${inbox.hostelId}/meals'),
+            child: Text(context.l10n.seeAll),
+          ),
+        ),
+        MealsAhead(
+          today: today,
+          booked: ref
+              .watch(dailyMealsProvider(booked))
+              .whenData((list) => list.where((m) => m.userId == inbox.userId).toList()),
+          pending: ref
+              .watch(mealRequestsProvider(pending))
+              .whenData((list) => list.where((r) => r.userId == inbox.userId && r.isPending).toList()),
+          mealTypes: ref.watch(mealTypesProvider),
+          onRetry: () {
+            ref.invalidate(dailyMealsProvider(booked));
+            ref.invalidate(mealRequestsProvider(pending));
+            ref.invalidate(mealTypesProvider);
+          },
+        ),
+      ],
     );
   }
 }
-
-// ───────────────────────────── Meals: today and tomorrow ─────────────────────────────
 
 /// A small table: one row per meal type, one column per day. Booked quantities,
 /// requests still waiting for approval, and how much of a booking is the fixed meal.
@@ -240,8 +181,10 @@ class MealsAhead extends StatelessWidget {
     if (meals == null) {
       return booked.hasError ? InlineError(error: booked.error!, onRetry: onRetry) : const SkeletonRows(count: 3);
     }
+    final error = pending.error ?? mealTypes.error;
+    if (error != null) return InlineError(error: error, onRetry: onRetry);
     final waiting = pending.value ?? const <MealRequest>[];
-    final tomorrow = today.add(const Duration(days: 1));
+    final tomorrow = DateTime(today.year, today.month, today.day + 1);
 
     // Every active meal type, plus any type that appears in the data (e.g. a retired one).
     final types = <int, String>{
@@ -297,7 +240,7 @@ class MealsAhead extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                      child: Text(types[id]!, style: AppType.body.copyWith(color: p.textPrimary)),
+                      child: Text(mealName(context, types[id]!), style: AppType.body.copyWith(color: p.textPrimary)),
                     ),
                     SizedBox(width: _col, child: cell(id, today)),
                     SizedBox(width: _col, child: cell(id, tomorrow)),
@@ -347,59 +290,6 @@ class _Cell extends StatelessWidget {
   }
 }
 
-// ───────────────────────────── Hostel totals ─────────────────────────────
-
-/// Hostel-wide figures for the month, with the meal rate's derivation spelled out.
-class HostelTotals extends StatelessWidget {
-  const HostelTotals({super.key, required this.value, required this.onRetry, this.payments});
-
-  final AsyncValue<MonthlyBilling> value;
-  final VoidCallback onRetry;
-
-  /// Admins only: every member's payments, summed as context.l10n.depositsReceived.
-  final AsyncValue<List<Payment>>? payments;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    final bill = value.value;
-    if (bill == null) {
-      if (value.hasError && _isNotFound(value.error)) {
-        return InlineEmpty(context.l10n.noFiguresMonth);
-      }
-      return value.hasError ? InlineError(error: value.error!, onRetry: onRetry) : const SkeletonRows(count: 4);
-    }
-    final t = bill.totals;
-    final deposits = payments;
-    return LedgerGroup(
-      children: [
-        LedgerRow(
-          label: context.l10n.expenses,
-          caption: context.l10n.foodAndOther(formatMoney(t.foodExpense), formatMoney(t.nonFoodExpense)),
-          value: Amount(t.foodExpense + t.nonFoodExpense),
-        ),
-        LedgerRow(label: context.l10n.meals, value: LedgerValue(formatQuantity(t.totalMeals))),
-        LedgerRow(
-          label: context.l10n.mealRate,
-          caption: t.mealRate == null ? context.l10n.setOnceMealsRecorded : context.l10n.foodExpensesPerMeal,
-          value: t.mealRate == null ? LedgerValue('—', color: p.textTertiary) : Amount(t.mealRate!),
-        ),
-        if (deposits != null)
-          LedgerRow(
-            label: context.l10n.depositsReceived,
-            value: switch (deposits) {
-              AsyncValue(:final value?) => Amount(value.fold<double>(0, (s, x) => s + x.amount)),
-              AsyncValue(hasError: true) => LedgerValue('—', color: p.textTertiary),
-              _ => const Skeleton(width: 72),
-            },
-          ),
-      ],
-    );
-  }
-}
-
-// ───────────────────────────── Recent activity ─────────────────────────────
-
 class _Entry {
   const _Entry({
     required this.date,
@@ -421,69 +311,68 @@ class _Entry {
 }
 
 /// The latest expenses and payments of the month, newest first, grouped by day.
-class RecentActivity extends StatelessWidget {
-  const RecentActivity({
-    super.key,
-    required this.hostelId,
-    required this.month,
-    required this.today,
-    required this.isAdmin,
-    required this.expenses,
-    required this.payments,
-    required this.onRetry,
-  });
-
-  final int hostelId;
+class RecentActivity extends ConsumerWidget {
+  const RecentActivity({super.key, required this.inbox, required this.month, required this.today});
+  final MealInbox inbox;
   final YearMonth month;
   final DateTime today;
-  final bool isAdmin;
-  final AsyncValue<List<Expense>> expenses;
-  final AsyncValue<List<Payment>> payments;
-  final VoidCallback onRetry;
 
   static const int _limit = 6;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hostelId = inbox.hostelId;
+    final isAdmin = inbox.isAdmin;
+    final query = _moneyQuery(hostelId, month);
+    final payments = ref.watch(paymentsProvider(query));
+    final expenses = isAdmin ? ref.watch(expensesProvider(query)) : const AsyncData(<Expense>[]);
     final ex = expenses.value;
     final pay = payments.value;
     if (ex == null || pay == null) {
       final error = expenses.error ?? payments.error;
-      return error != null ? InlineError(error: error, onRetry: onRetry) : const SkeletonRows(count: 3);
+      if (error == null) return const SkeletonRows(count: 3);
+      // An admin already has a retry action next to the totals.
+      return isAdmin
+          ? const SizedBox.shrink()
+          : InlineError(error: error, onRetry: () => ref.invalidate(paymentsProvider(query)));
     }
 
     final entries =
         <_Entry>[
-          for (final e in ex)
-            _Entry(
-              date: e.expenseDate,
-              createdAt: e.createdAt,
-              title: e.category,
-              subtitle: e.description ?? context.l10n.addedBy(e.createdByName),
-              amount: e.amount,
-              incoming: false,
-              route: '/h/$hostelId/expenses/${e.id}',
-            ),
+          if (isAdmin)
+            for (final e in ex)
+              _Entry(
+                date: e.expenseDate,
+                createdAt: e.createdAt,
+                title: e.category,
+                subtitle: e.description ?? context.l10n.addedBy(e.createdByName),
+                amount: e.amount,
+                incoming: false,
+                route: '/h/$hostelId/expenses/${e.id}',
+              ),
           for (final p in pay)
-            _Entry(
-              date: p.paymentDate,
-              createdAt: p.createdAt,
-              title: isAdmin ? p.userName : context.l10n.yourPayment,
-              subtitle: [
-                context.l10n.receivedBy(p.receivedByName),
-                if (p.description != null) p.description!,
-              ].join(', '),
-              amount: p.amount,
-              incoming: true,
-              route: '/h/$hostelId/payments/${p.id}',
-            ),
+            if (isAdmin || p.userId == inbox.userId)
+              _Entry(
+                date: p.paymentDate,
+                createdAt: p.createdAt,
+                title: isAdmin ? p.userName : context.l10n.yourPayment,
+                subtitle: [
+                  context.l10n.receivedBy(p.receivedByName),
+                  if (p.description != null) p.description!,
+                ].join(', '),
+                amount: p.amount,
+                incoming: true,
+                route: '/h/$hostelId/payments/${p.id}',
+              ),
         ]..sort((a, b) {
           final d = b.date.compareTo(a.date);
           return d != 0 ? d : b.createdAt.compareTo(a.createdAt);
         });
 
     if (entries.isEmpty) {
-      return InlineEmpty(context.l10n.noActivityIn(_monthName(month)));
+      return InlineEmpty(
+        isAdmin ? context.l10n.noActivityIn(month.label.split(' ').first) : context.l10n.noPaymentsMonth,
+      );
     }
 
     final shown = entries.take(_limit).toList();

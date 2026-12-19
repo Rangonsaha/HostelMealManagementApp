@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/dhaka_clock.dart';
+import 'core/year_month.dart';
 import 'features/account/presentation/profile_screen.dart';
 import 'features/admin/presentation/fixed_meals_screen.dart';
 import 'features/admin/presentation/hostel_settings_screen.dart';
@@ -19,6 +21,7 @@ import 'features/hostels/presentation/hostel_list_screen.dart';
 import 'features/hostels/presentation/hostel_shell.dart';
 import 'features/hostels/presentation/join_hostel_screen.dart';
 import 'features/hostels/presentation/members_screen.dart';
+import 'features/meals/presentation/meal_entry_screen.dart';
 import 'features/meals/presentation/meals_screen.dart';
 import 'features/meals/presentation/request_meal_screen.dart';
 import 'features/money/presentation/expense_form_screen.dart';
@@ -54,6 +57,17 @@ class _AuthRefresh extends ChangeNotifier {
 
 int _hostelId(GoRouterState state) => int.tryParse(state.pathParameters['hostelId'] ?? '') ?? 0;
 
+DateTime? _entryDate(GoRouterState state) {
+  final date = DateTime.tryParse(state.uri.queryParameters['date'] ?? '');
+  if (date == null || date.year < 2000 || date.isAfter(DhakaClock().today())) return null;
+  return DateTime(date.year, date.month, date.day);
+}
+
+YearMonth? _month(GoRouterState state) {
+  final date = DateTime.tryParse(state.uri.queryParameters['date'] ?? '');
+  return date == null ? null : YearMonth(date.year, date.month);
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _AuthRefresh();
   ref.listen<AuthState>(authControllerProvider, (_, _) => refresh.ping());
@@ -88,6 +102,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => MembersScreen(hostelId: _hostelId(state)),
       ),
       GoRoute(
+        path: '/h/:hostelId/meals/entry',
+        builder: (_, state) => MealEntryScreen(hostelId: _hostelId(state), initialDate: _entryDate(state)),
+      ),
+      GoRoute(
         path: '/h/:hostelId/meals/new',
         builder: (_, state) => RequestMealScreen(hostelId: _hostelId(state)),
       ),
@@ -107,7 +125,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/account/password', builder: (_, _) => const ChangePasswordScreen()),
       GoRoute(
         path: '/h/:hostelId/expenses/new',
-        builder: (_, state) => ExpenseFormScreen(hostelId: _hostelId(state)),
+        builder: (_, state) => ExpenseFormScreen(hostelId: _hostelId(state), initialDate: _entryDate(state)),
       ),
       GoRoute(
         path: '/h/:hostelId/expenses/:expenseId',
@@ -116,7 +134,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/h/:hostelId/payments/new',
-        builder: (_, state) => PaymentFormScreen(hostelId: _hostelId(state)),
+        builder: (_, state) => PaymentFormScreen(hostelId: _hostelId(state), initialDate: _entryDate(state)),
       ),
       GoRoute(
         path: '/h/:hostelId/payments/:paymentId',
@@ -135,14 +153,23 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/h/:hostelId/meals',
             pageBuilder: (_, state) => NoTransitionPage(
               child: MealsScreen(
+                key: ValueKey(state.uri.toString()),
                 hostelId: _hostelId(state),
+                initialMonth: _month(state),
                 openApprovals: state.uri.queryParameters['tab'] == 'approvals',
               ),
             ),
           ),
           GoRoute(
             path: '/h/:hostelId/money',
-            pageBuilder: (_, state) => NoTransitionPage(child: MoneyScreen(hostelId: _hostelId(state))),
+            pageBuilder: (_, state) => NoTransitionPage(
+              child: MoneyScreen(
+                key: ValueKey(state.uri.toString()),
+                hostelId: _hostelId(state),
+                initialMonth: _month(state),
+                openPayments: state.uri.queryParameters['tab'] == 'payments',
+              ),
+            ),
           ),
           GoRoute(
             path: '/h/:hostelId/reports',

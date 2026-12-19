@@ -8,8 +8,9 @@ Mobile client for the **HostelMealManagement API** (`C:\HostelMealManagement`, .
 |---|---|---|
 | Account | Register, log in with email or phone, stay logged in (60-min token, then "session expired"), edit profile, change password | |
 | Hostels | Join with a code, create a hostel, switch between hostels, member list, leave a hostel | Member roles, activate or deactivate members, per-member fixed meal, hostel settings |
-| Home | Greeting, today's and tomorrow's booked meals, this month's meals, meal rate and amount due | Count of meal requests waiting |
-| Meals | Request a meal (today or later), change quantity, cancel, see daily meals | Approvals tab (swipe right to approve, left to reject), request for any member or date, generate fixed meals (±7 days) |
+| Home | Personal monthly cost, deposits, due or advance, meal request, today and tomorrow's bookings, cost breakdown and payments | Hostel meals by day and type, monthly deposits, expenses and net balance. Shortcuts open daily meal entry and both money forms on the selected date |
+| Meals | Request a meal (today or later), change quantity, cancel, see daily meals | Approvals tab with a quick approve button and a menu for other actions, daily entry for all members, generate fixed meals (±7 days) |
+| Notifications | Own approved meals | Pending meal requests from all members |
 | Money | See expenses, see own payments | Add, edit and delete expenses; record, edit and delete payments |
 | Reports | My bill (meals, rate, food cost, shared cost, payable, paid, due or advance), expense, meal and payment summaries, month by month | Every member's bill and hostel totals |
 | Joining codes | | Create (the code is shown **once**, with Copy), list with status, revoke |
@@ -73,6 +74,8 @@ Models are plain Dart classes with defensive `fromJson` (no code generation).
 - Roles are per hostel and always re-read from the API; the server still enforces every rule.
 - "Today" is today in Asia/Dhaka, whatever the phone's time zone.
 - A billing balance is `payable − paid`: positive means the member still owes, negative means they paid in advance.
+- The daily count uses booked quantities, including fixed meals. Pending requests count only after approval. An admin's monthly net is deposits minus recorded expenses.
+- Meal notifications are in-app. The active hostel checks for changes every 30 seconds in the foreground and on resume. Two API date ranges cover meal dates from 31 days ago through 90 days ahead. The bell remembers the last read event time on this device per user, hostel and role. There is no background push service.
 
 ## Tests
 

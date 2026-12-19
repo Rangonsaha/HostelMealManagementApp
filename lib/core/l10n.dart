@@ -25,6 +25,14 @@ AppLocalizations currentL10n() {
 /// True while the app is shown in Bangla.
 bool get isBangla => Intl.defaultLocale?.startsWith('bn') ?? false;
 
+/// Localize the standard API names, preserving custom hostel meal types.
+String mealName(BuildContext context, String name) => switch (name.trim().toLowerCase()) {
+  'breakfast' => context.l10n.mealBreakfast,
+  'lunch' => context.l10n.mealLunch,
+  'dinner' => context.l10n.mealDinner,
+  _ => name,
+};
+
 /// Turns Bangla digits (০–৯) into ASCII digits, so values typed on a Bangla keyboard parse.
 String asciiDigits(String input) {
   final b = StringBuffer();

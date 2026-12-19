@@ -346,7 +346,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String hostelInMonth(String month) {
-    return '$month মাসে হোস্টেলের হিসাব';
+    return 'হোস্টেলের হিসাব · $month';
   }
 
   @override
@@ -550,7 +550,53 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mealSentForApproval =>
-      'মিল যোগ হয়েছে। অ্যাডমিন অনুমোদন করলে হিসাবে আসবে।';
+      'অনুরোধ পাঠানো হয়েছে। অ্যাডমিন অনুমোদন করলে মিলটি হিসাবে আসবে।';
+
+  @override
+  String get askForMeal => 'মিলের অনুরোধ করুন';
+
+  @override
+  String get submitMealRequest => 'অনুরোধ পাঠান';
+
+  @override
+  String get tapToRequest => 'নতুন মিলের জন্য \"মিলের অনুরোধ করুন\" চাপুন।';
+
+  @override
+  String get addDeposit => 'জমা যোগ করুন';
+
+  @override
+  String get totalDeposits => 'মোট জমা';
+
+  @override
+  String get yourCost => 'আপনার খরচ';
+
+  @override
+  String get cashBalance => 'জমা − খরচ';
+
+  @override
+  String get costBreakdown => 'খরচের হিসাব';
+
+  @override
+  String get mealNotifications => 'মিলের নোটিফিকেশন';
+
+  @override
+  String get noMealNotifications => 'সম্প্রতি কোনো মিল অনুমোদন হয়নি।';
+
+  @override
+  String newMealRequest(String name) {
+    return '$name মিলের অনুরোধ করেছেন';
+  }
+
+  @override
+  String get requestApproved => 'আপনার মিল অনুমোদিত হয়েছে';
+
+  @override
+  String mealsApproved(String count) {
+    return 'আপনার $countটি মিল অনুমোদিত হয়েছে';
+  }
+
+  @override
+  String get reviewRequests => 'অনুরোধগুলো দেখুন';
 
   @override
   String get requestMeal => 'মিল যোগ করুন';
@@ -1396,4 +1442,193 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get enterResetCode => 'ইমেইলে পাওয়া কোডটি দিন';
+
+  @override
+  String get dailyMealEntry => 'দৈনিক মিল এন্ট্রি';
+
+  @override
+  String get enterMeals => 'মিল এন্ট্রি দিন';
+
+  @override
+  String get mealBreakfast => 'সকাল';
+
+  @override
+  String get mealLunch => 'দুপুর';
+
+  @override
+  String get mealDinner => 'রাত';
+
+  @override
+  String get searchMemberHint => 'নাম, আইডি বা ফোনের শেষ ৪ সংখ্যা';
+
+  @override
+  String filterAll(String count) {
+    return 'সবাই $count';
+  }
+
+  @override
+  String filterNotEntered(String count) {
+    return 'এন্ট্রি হয়নি $count';
+  }
+
+  @override
+  String filterPending(String count) {
+    return 'অপেক্ষমাণ $count';
+  }
+
+  @override
+  String filterChanged(String count) {
+    return 'পরিবর্তিত $count';
+  }
+
+  @override
+  String memberIdPhone(String id, String phone) {
+    return 'আইডি $id · ••$phone';
+  }
+
+  @override
+  String memberIdOnly(String id) {
+    return 'আইডি $id';
+  }
+
+  @override
+  String get slotNotEntered => 'এন্ট্রি হয়নি';
+
+  @override
+  String get slotChanged => 'পরিবর্তিত';
+
+  @override
+  String slotFixed(String qty) {
+    return 'নির্ধারিত $qty';
+  }
+
+  @override
+  String requestedMeals(String qty) {
+    return '$qtyটি মিল চেয়েছেন';
+  }
+
+  @override
+  String requestedAt(String time) {
+    return '$time-এ পাঠিয়েছেন';
+  }
+
+  @override
+  String typeTotal(String type, String qty) {
+    return '$type: মোট $qty মিল';
+  }
+
+  @override
+  String membersWithMeals(String count, String total) {
+    return '$total জনের $count জনের মিল আছে';
+  }
+
+  @override
+  String get addedMealsColumn => 'যোগ করা মিল';
+
+  @override
+  String get discard => 'বাতিল';
+
+  @override
+  String reviewChanges(String count) {
+    return 'পরিবর্তন যাচাই করুন ($count)';
+  }
+
+  @override
+  String get noChanges => 'কোনো পরিবর্তন নেই';
+
+  @override
+  String get reviewTitle => 'পরিবর্তনগুলো যাচাই করুন';
+
+  @override
+  String get reviewSubtitle =>
+      'সেভ করার আগে সদস্যের নাম আর সংখ্যা মিলিয়ে নিন।';
+
+  @override
+  String changeCount(String count) {
+    return '$countটি পরিবর্তন';
+  }
+
+  @override
+  String plusFixed(String qty) {
+    return '+ $qty নির্ধারিত';
+  }
+
+  @override
+  String get editAgain => 'আবার এডিট';
+
+  @override
+  String get confirmAndSave => 'নিশ্চিত করে সেভ';
+
+  @override
+  String get saving => 'সেভ হচ্ছে…';
+
+  @override
+  String mealsSaved(String count) {
+    return '$countটি মিল এন্ট্রি সেভ হয়েছে';
+  }
+
+  @override
+  String mealsPartlySaved(String saved, String failed) {
+    return '$savedটি সেভ হয়েছে, $failedটি হয়নি। লাল সারিগুলো দেখুন।';
+  }
+
+  @override
+  String get changesDiscarded => 'অসংরক্ষিত পরিবর্তন বাতিল করা হয়েছে';
+
+  @override
+  String get saveBeforeDateChange =>
+      'তারিখ বদলানোর আগে পরিবর্তন সেভ বা বাতিল করুন';
+
+  @override
+  String notTodayWarning(String date) {
+    return 'আজকের তারিখ নয়: $date-এর হিসাব এডিট করছেন';
+  }
+
+  @override
+  String get previousDay => 'আগের দিন';
+
+  @override
+  String get nextDay => 'পরের দিন';
+
+  @override
+  String get discardChangesTitle => 'অসংরক্ষিত পরিবর্তন বাতিল করবেন?';
+
+  @override
+  String discardChangesMessage(String count) {
+    return '$countটি পরিবর্তন এখনো সেভ হয়নি।';
+  }
+
+  @override
+  String get keepEditing => 'এডিট চালিয়ে যান';
+
+  @override
+  String mealApprovedFor(String name, String qty) {
+    return '$name-এর $qtyটি মিল অনুমোদিত হয়েছে';
+  }
+
+  @override
+  String mealRejectedFor(String name) {
+    return '$name-এর অনুরোধ বাতিল হয়েছে';
+  }
+
+  @override
+  String get noMembersMatch => 'এই খোঁজে কোনো সদস্য নেই';
+
+  @override
+  String get noActiveMembersYet => 'এখনো কোনো সক্রিয় সদস্য নেই';
+
+  @override
+  String decreaseMealFor(String name) {
+    return '$name: এক মিল কমান';
+  }
+
+  @override
+  String increaseMealFor(String name) {
+    return '$name: এক মিল বাড়ান';
+  }
+
+  @override
+  String mealQuantityFor(String name, String type) {
+    return '$name, $type মিলের সংখ্যা';
+  }
 }

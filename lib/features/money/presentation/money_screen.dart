@@ -18,17 +18,20 @@ import '../domain/money_models.dart';
 import '../../../core/l10n.dart';
 
 class MoneyScreen extends ConsumerStatefulWidget {
-  const MoneyScreen({super.key, required this.hostelId});
+  const MoneyScreen({super.key, required this.hostelId, this.initialMonth, this.openPayments = false});
 
   final int hostelId;
+  final YearMonth? initialMonth;
+  final bool openPayments;
 
   @override
   ConsumerState<MoneyScreen> createState() => _MoneyScreenState();
 }
 
 class _MoneyScreenState extends ConsumerState<MoneyScreen> with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 2, vsync: this)..addListener(() => setState(() {}));
-  YearMonth _month = YearMonth.current();
+  late final TabController _tabs = TabController(length: 2, vsync: this, initialIndex: widget.openPayments ? 1 : 0)
+    ..addListener(() => setState(() {}));
+  late YearMonth _month = widget.initialMonth ?? YearMonth.current();
 
   @override
   void dispose() {

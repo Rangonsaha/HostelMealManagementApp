@@ -349,7 +349,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hostelInMonth(String month) {
-    return 'Hostel in $month';
+    return 'Hostel totals · $month';
   }
 
   @override
@@ -554,7 +554,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mealSentForApproval =>
-      'Meal added. It will count once an admin approves it.';
+      'Request sent. Your meal will count once an admin approves it.';
+
+  @override
+  String get askForMeal => 'Request a meal';
+
+  @override
+  String get submitMealRequest => 'Send request';
+
+  @override
+  String get tapToRequest => 'Tap \"Request a meal\" to send a request.';
+
+  @override
+  String get addDeposit => 'Add deposit';
+
+  @override
+  String get totalDeposits => 'Total deposits';
+
+  @override
+  String get yourCost => 'Your cost';
+
+  @override
+  String get cashBalance => 'Net balance';
+
+  @override
+  String get costBreakdown => 'Cost breakdown';
+
+  @override
+  String get mealNotifications => 'Meal notifications';
+
+  @override
+  String get noMealNotifications => 'No recent meal approvals.';
+
+  @override
+  String newMealRequest(String name) {
+    return '$name requested a meal';
+  }
+
+  @override
+  String get requestApproved => 'Your meal was approved';
+
+  @override
+  String mealsApproved(String count) {
+    return '$count meals approved';
+  }
+
+  @override
+  String get reviewRequests => 'Review requests';
 
   @override
   String get requestMeal => 'Add meal';
@@ -1451,4 +1497,192 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enterResetCode => 'Enter the code from the email';
+
+  @override
+  String get dailyMealEntry => 'Daily meal entry';
+
+  @override
+  String get enterMeals => 'Enter meals';
+
+  @override
+  String get mealBreakfast => 'Breakfast';
+
+  @override
+  String get mealLunch => 'Lunch';
+
+  @override
+  String get mealDinner => 'Dinner';
+
+  @override
+  String get searchMemberHint => 'Name, ID or last 4 phone digits';
+
+  @override
+  String filterAll(String count) {
+    return 'All $count';
+  }
+
+  @override
+  String filterNotEntered(String count) {
+    return 'Not entered $count';
+  }
+
+  @override
+  String filterPending(String count) {
+    return 'Waiting $count';
+  }
+
+  @override
+  String filterChanged(String count) {
+    return 'Changed $count';
+  }
+
+  @override
+  String memberIdPhone(String id, String phone) {
+    return 'ID $id · ••$phone';
+  }
+
+  @override
+  String memberIdOnly(String id) {
+    return 'ID $id';
+  }
+
+  @override
+  String get slotNotEntered => 'Not entered';
+
+  @override
+  String get slotChanged => 'Changed';
+
+  @override
+  String slotFixed(String qty) {
+    return 'Fixed $qty';
+  }
+
+  @override
+  String requestedMeals(String qty) {
+    return 'Asked for $qty';
+  }
+
+  @override
+  String requestedAt(String time) {
+    return 'Sent $time';
+  }
+
+  @override
+  String typeTotal(String type, String qty) {
+    return '$type: $qty meals';
+  }
+
+  @override
+  String membersWithMeals(String count, String total) {
+    return '$count of $total have meals';
+  }
+
+  @override
+  String get addedMealsColumn => 'Added meals';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String reviewChanges(String count) {
+    return 'Review changes ($count)';
+  }
+
+  @override
+  String get noChanges => 'No changes';
+
+  @override
+  String get reviewTitle => 'Check before saving';
+
+  @override
+  String get reviewSubtitle => 'Match each name and number before you save.';
+
+  @override
+  String changeCount(String count) {
+    return '$count changes';
+  }
+
+  @override
+  String plusFixed(String qty) {
+    return '+ $qty fixed';
+  }
+
+  @override
+  String get editAgain => 'Edit again';
+
+  @override
+  String get confirmAndSave => 'Confirm and save';
+
+  @override
+  String get saving => 'Saving…';
+
+  @override
+  String mealsSaved(String count) {
+    return 'Meal entries saved: $count';
+  }
+
+  @override
+  String mealsPartlySaved(String saved, String failed) {
+    return '$saved saved, $failed not saved. Check the red rows.';
+  }
+
+  @override
+  String get changesDiscarded => 'Unsaved changes discarded';
+
+  @override
+  String get saveBeforeDateChange =>
+      'Save or discard your changes before changing the date';
+
+  @override
+  String notTodayWarning(String date) {
+    return 'Not today: you are editing $date';
+  }
+
+  @override
+  String get previousDay => 'Previous day';
+
+  @override
+  String get nextDay => 'Next day';
+
+  @override
+  String get discardChangesTitle => 'Discard unsaved changes?';
+
+  @override
+  String discardChangesMessage(String count) {
+    return '$count changes are not saved yet.';
+  }
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String mealApprovedFor(String name, String qty) {
+    return '$name: $qty approved';
+  }
+
+  @override
+  String mealRejectedFor(String name) {
+    return '$name: request rejected';
+  }
+
+  @override
+  String get noMembersMatch => 'No member matches this search';
+
+  @override
+  String get noActiveMembersYet => 'No active members yet';
+
+  @override
+  String decreaseMealFor(String name) {
+    return '$name: one meal less';
+  }
+
+  @override
+  String increaseMealFor(String name) {
+    return '$name: one meal more';
+  }
+
+  @override
+  String mealQuantityFor(String name, String type) {
+    return '$name, $type meals';
+  }
 }

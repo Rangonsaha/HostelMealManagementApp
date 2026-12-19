@@ -58,7 +58,7 @@ class MealRequestTile extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    showName ? r.userName : r.mealType,
+                    showName ? r.userName : mealName(context, r.mealType),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppType.body.copyWith(
@@ -74,7 +74,7 @@ class MealRequestTile extends ConsumerWidget {
                         const SizedBox(width: Space.x2),
                         Flexible(
                           child: Text(
-                            r.mealType,
+                            mealName(context, r.mealType),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppType.caption.copyWith(color: p.textSecondary),
@@ -94,6 +94,12 @@ class MealRequestTile extends ConsumerWidget {
                 decoration: inactive ? TextDecoration.lineThrough : null,
               ),
             ),
+            if (showName && perms.canDecide)
+              IconButton(
+                tooltip: context.l10n.approve,
+                icon: Icon(Icons.check_circle_outline_rounded, color: p.success),
+                onPressed: () => runMealAction(context, ref, hostelId, r, 'approve'),
+              ),
             if (perms.any)
               IconButton(
                 tooltip: context.l10n.actions,
@@ -122,7 +128,7 @@ class MealRequestTile extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  '${r.mealType}, ${formatQuantity(r.quantity)}',
+                  '${mealName(context, r.mealType)}, ${formatQuantity(r.quantity)}',
                   style: AppType.heading.copyWith(color: p.textPrimary),
                 ),
                 const SizedBox(height: 2),
@@ -174,9 +180,10 @@ class MealRequestTile extends ConsumerWidget {
 /// Runs approve / reject / edit / cancel with confirmation and feedback.
 Future<void> runMealAction(BuildContext context, WidgetRef ref, int hostelId, MealRequest r, String action) async {
   final repo = ref.read(mealsRepositoryProvider);
+  final meal = '${mealName(context, r.mealType)} × ${formatQuantity(r.quantity)}';
   final what = r.userName.isEmpty
-      ? context.l10n.mealOnDate(r.mealType, formatDate(r.mealDate))
-      : context.l10n.mealOnDateFor(r.mealType, formatDate(r.mealDate), r.userName);
+      ? context.l10n.mealOnDate(meal, formatDate(r.mealDate))
+      : context.l10n.mealOnDateFor(meal, formatDate(r.mealDate), r.userName);
   try {
     switch (action) {
       case 'approve':
@@ -220,10 +227,10 @@ Future<void> runMealAction(BuildContext context, WidgetRef ref, int hostelId, Me
         await repo.updateQuantity(hostelId, r.id, q);
         if (context.mounted) showSnack(context, context.l10n.quantityUpdated);
     }
-    refreshAfterWrite(ref);
+    if (context.mounted) refreshAfterWrite(ref);
   } on ApiException catch (e) {
     if (context.mounted) showSnack(context, e.userMessage, error: true);
-    refreshAfterWrite(ref);
+    if (context.mounted) refreshAfterWrite(ref);
   }
 }
 
@@ -256,17 +263,17 @@ Future<double?> askQuantity(BuildContext context, {required double initial}) {
   );
 }
 
-/// Floating context.l10n.requestMeal button.
 class RequestMealFab extends StatelessWidget {
-  const RequestMealFab({super.key, required this.hostelId});
+  const RequestMealFab({super.key, required this.hostelId, required this.isAdmin});
 
   final int hostelId;
+  final bool isAdmin;
 
   @override
   Widget build(BuildContext context) => FloatingActionButton.extended(
     heroTag: 'request-meal',
     onPressed: () => context.push('/h/$hostelId/meals/new'),
     icon: const Icon(Icons.add_rounded),
-    label: Text(context.l10n.requestMeal),
+    label: Text(isAdmin ? context.l10n.requestMeal : context.l10n.askForMeal),
   );
 }

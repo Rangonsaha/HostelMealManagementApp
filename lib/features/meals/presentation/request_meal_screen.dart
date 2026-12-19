@@ -88,7 +88,7 @@ class _RequestMealScreenState extends ConsumerState<RequestMealScreen> {
     final today = DhakaClock().today();
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.requestMeal)),
+      appBar: AppBar(title: Text(isAdmin ? context.l10n.requestMeal : context.l10n.askForMeal)),
       body: AsyncValueView(
         value: mealTypes,
         onRetry: () => ref.invalidate(mealTypesProvider),
@@ -114,7 +114,7 @@ class _RequestMealScreenState extends ConsumerState<RequestMealScreen> {
                 else
                   ChoiceField<int>(
                     label: context.l10n.meal,
-                    options: [for (final t in active) Choice(t.id, t.name)],
+                    options: [for (final t in active) Choice(t.id, mealName(context, t.name))],
                     value: _mealTypeId,
                     onChanged: (v) => setState(() => _mealTypeId = v),
                     validator: (v) => v == null ? context.l10n.chooseMeal : null,
@@ -126,14 +126,14 @@ class _RequestMealScreenState extends ConsumerState<RequestMealScreen> {
                   anchor: today,
                   before: isAdmin ? 1 : 0,
                   firstDate: isAdmin ? today.subtract(const Duration(days: 365)) : today,
-                  lastDate: today.add(const Duration(days: 90)),
+                  lastDate: today.add(const Duration(days: requestHorizonDays)),
                   onChanged: (d) => setState(() => _date = d),
                 ),
                 const FieldGap(large: true),
                 QuantityField(controller: _quantity),
                 const SizedBox(height: Space.x8),
                 PrimaryButton(
-                  label: context.l10n.sendRequest,
+                  label: isAdmin ? context.l10n.sendRequest : context.l10n.submitMealRequest,
                   busy: _busy,
                   onPressed: _mealTypeId == null ? null : () => _submit(),
                 ),

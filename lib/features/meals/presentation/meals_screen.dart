@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/design/tokens.dart';
@@ -12,15 +13,17 @@ import '../../../core/widgets/rows.dart';
 import '../../../core/year_month.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../hostels/data/hostels_repository.dart';
+import '../data/meal_notifications.dart';
 import '../data/meals_repository.dart';
 import '../domain/meal_models.dart';
 import 'meal_widgets.dart';
 import '../../../core/l10n.dart';
 
 class MealsScreen extends ConsumerStatefulWidget {
-  const MealsScreen({super.key, required this.hostelId, this.openApprovals = false});
+  const MealsScreen({super.key, required this.hostelId, this.openApprovals = false, this.initialMonth});
 
   final int hostelId;
+  final YearMonth? initialMonth;
 
   /// Start on the admin's Approvals tab (from the home screen's "waiting" row).
   final bool openApprovals;
@@ -30,7 +33,7 @@ class MealsScreen extends ConsumerStatefulWidget {
 }
 
 class _MealsScreenState extends ConsumerState<MealsScreen> {
-  YearMonth _month = YearMonth.current();
+  late YearMonth _month = widget.initialMonth ?? YearMonth.current();
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +43,16 @@ class _MealsScreenState extends ConsumerState<MealsScreen> {
       if (isAdmin) Tab(text: context.l10n.approvals),
       Tab(text: context.l10n.dailyMeals),
     ];
-    final max = YearMonth.current().next.next;
+    final today = ref.watch(todayProvider);
+    final last = DateTime(today.year, today.month, today.day + requestHorizonDays);
+    final max = YearMonth(last.year, last.month);
+    Widget monthTab(Widget child) => Column(
+      children: [
+        const SizedBox(height: Space.x1),
+        MonthSelector(value: _month, onChanged: (m) => setState(() => _month = m), max: max),
+        Expanded(child: child),
+      ],
+    );
     return DefaultTabController(
       key: ValueKey((isAdmin, widget.openApprovals)),
       length: tabs.length,
@@ -48,22 +60,25 @@ class _MealsScreenState extends ConsumerState<MealsScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(context.l10n.meals),
+          actions: [
+            if (isAdmin)
+              Padding(
+                padding: const EdgeInsets.only(right: Space.x2),
+                child: TextButton.icon(
+                  onPressed: () => context.push('/h/${widget.hostelId}/meals/entry'),
+                  icon: const Icon(Icons.edit_note_rounded),
+                  label: Text(context.l10n.enterMeals),
+                ),
+              ),
+          ],
           bottom: TabBar(tabs: tabs),
         ),
-        floatingActionButton: RequestMealFab(hostelId: widget.hostelId),
-        body: Column(
+        floatingActionButton: RequestMealFab(hostelId: widget.hostelId, isAdmin: isAdmin),
+        body: TabBarView(
           children: [
-            const SizedBox(height: Space.x1),
-            MonthSelector(value: _month, onChanged: (m) => setState(() => _month = m), max: max),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  _MyRequests(hostelId: widget.hostelId, month: _month),
-                  if (isAdmin) _Approvals(hostelId: widget.hostelId),
-                  _DailyMeals(hostelId: widget.hostelId, isAdmin: isAdmin, month: _month),
-                ],
-              ),
-            ),
+            monthTab(_MyRequests(hostelId: widget.hostelId, month: _month)),
+            if (isAdmin) _Approvals(hostelId: widget.hostelId),
+            monthTab(_DailyMeals(hostelId: widget.hostelId, isAdmin: isAdmin, month: _month)),
           ],
         ),
       ),
@@ -91,6 +106,7 @@ class _MyRequests extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final userId = ref.watch(currentUserIdProvider);
+    final isAdmin = ref.watch(isHostelAdminProvider(hostelId));
     final query = (hostelId: hostelId, from: month.first, to: month.last, userId: userId, status: null);
     final requests = ref.watch(mealRequestsProvider(query));
     final today = DhakaClock().today();
@@ -109,7 +125,7 @@ class _MyRequests extends ConsumerWidget {
               child: EmptyView(
                 icon: Icons.no_meals_outlined,
                 title: context.l10n.noMealRequestsMonth,
-                message: context.l10n.tapRequestMeal,
+                message: isAdmin ? context.l10n.tapRequestMeal : context.l10n.tapToRequest,
               ),
             );
           }
@@ -147,14 +163,18 @@ class _Approvals extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final today = DhakaClock().today();
-    final query = approvalsQuery(hostelId, today);
-    final requests = ref.watch(mealRequestsProvider(query));
+    final today = ref.watch(todayProvider);
+    final inbox = ref.watch(mealInboxProvider(hostelId));
+    if (inbox == null || !inbox.isAdmin) return const SizedBox.shrink();
+    final requests = ref.watch(mealAlertsProvider(inbox));
     return RefreshIndicator(
-      onRefresh: () => ref.refresh(mealRequestsProvider(query).future),
+      onRefresh: () async {
+        refreshMealAlerts(ref, inbox);
+        await ref.read(mealAlertsProvider(inbox).future).catchError((_) => <MealRequest>[]);
+      },
       child: AsyncValueView<List<MealRequest>>(
-        value: requests,
-        onRetry: () => ref.invalidate(mealRequestsProvider(query)),
+        value: requests.isLoading && requests.hasValue ? AsyncData(requests.requireValue) : requests,
+        onRetry: () => refreshMealAlerts(ref, inbox),
         loading: (_) => const Padding(
           padding: EdgeInsets.symmetric(horizontal: Space.page),
           child: SkeletonRows(count: 5),
@@ -256,7 +276,9 @@ class _DailyMeals extends ConsumerWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          typeIds.map((id) => '${byType[id]!.$1} ${formatQuantity(byType[id]!.$2)}').join(', '),
+                          typeIds
+                              .map((id) => '${mealName(context, byType[id]!.$1)} ${formatQuantity(byType[id]!.$2)}')
+                              .join(', '),
                           style: AppType.secondary.copyWith(color: p.textSecondary),
                         ),
                         if (fixed > 0)
@@ -311,7 +333,7 @@ class _DailyMealRow extends StatelessWidget {
               ? context.l10n.fixedPlusRequested(formatQuantity(m.fixedQuantity), formatQuantity(m.manualQuantity))
               : context.l10n.fixedCap)
         : null;
-    final caption = [if (showName) m.mealType, ?split].join(', ');
+    final caption = [if (showName) mealName(context, m.mealType), ?split].join(', ');
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Space.x3),
       child: Row(
@@ -321,7 +343,7 @@ class _DailyMealRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  showName ? m.userName : m.mealType,
+                  showName ? m.userName : mealName(context, m.mealType),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppType.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.w500),

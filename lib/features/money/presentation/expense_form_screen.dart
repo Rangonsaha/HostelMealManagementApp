@@ -19,14 +19,15 @@ import '../../../core/l10n.dart';
 
 /// Add ([expenseId] null) or edit an expense. Admins only.
 class ExpenseFormScreen extends ConsumerWidget {
-  const ExpenseFormScreen({super.key, required this.hostelId, this.expenseId});
+  const ExpenseFormScreen({super.key, required this.hostelId, this.expenseId, this.initialDate});
 
   final int hostelId;
+  final DateTime? initialDate;
   final int? expenseId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (expenseId == null) return _ExpenseForm(hostelId: hostelId);
+    if (expenseId == null) return _ExpenseForm(hostelId: hostelId, initialDate: initialDate);
     final args = (hostelId: hostelId, id: expenseId!);
     final existing = ref.watch(expenseProvider(args));
     return existing.when(
@@ -41,9 +42,10 @@ class ExpenseFormScreen extends ConsumerWidget {
 }
 
 class _ExpenseForm extends ConsumerStatefulWidget {
-  const _ExpenseForm({required this.hostelId, this.existing});
+  const _ExpenseForm({required this.hostelId, this.existing, this.initialDate});
 
   final int hostelId;
+  final DateTime? initialDate;
   final Expense? existing;
 
   @override
@@ -57,7 +59,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
   );
   late final _description = TextEditingController(text: widget.existing?.description ?? '');
   late int? _categoryId = widget.existing?.categoryId;
-  late DateTime _date = widget.existing?.expenseDate ?? DhakaClock().today();
+  late DateTime _date = widget.existing?.expenseDate ?? widget.initialDate ?? DhakaClock().today();
   bool _busy = false;
   String? _error;
 

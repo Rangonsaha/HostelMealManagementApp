@@ -716,7 +716,7 @@ abstract class AppLocalizations {
   /// No description provided for @hostelInMonth.
   ///
   /// In en, this message translates to:
-  /// **'Hostel in {month}'**
+  /// **'Hostel totals · {month}'**
   String hostelInMonth(String month);
 
   /// No description provided for @recentActivity.
@@ -1040,8 +1040,92 @@ abstract class AppLocalizations {
   /// No description provided for @mealSentForApproval.
   ///
   /// In en, this message translates to:
-  /// **'Meal added. It will count once an admin approves it.'**
+  /// **'Request sent. Your meal will count once an admin approves it.'**
   String get mealSentForApproval;
+
+  /// No description provided for @askForMeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a meal'**
+  String get askForMeal;
+
+  /// No description provided for @submitMealRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get submitMealRequest;
+
+  /// No description provided for @tapToRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Request a meal\" to send a request.'**
+  String get tapToRequest;
+
+  /// No description provided for @addDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add deposit'**
+  String get addDeposit;
+
+  /// No description provided for @totalDeposits.
+  ///
+  /// In en, this message translates to:
+  /// **'Total deposits'**
+  String get totalDeposits;
+
+  /// No description provided for @yourCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cost'**
+  String get yourCost;
+
+  /// No description provided for @cashBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Net balance'**
+  String get cashBalance;
+
+  /// No description provided for @costBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost breakdown'**
+  String get costBreakdown;
+
+  /// No description provided for @mealNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal notifications'**
+  String get mealNotifications;
+
+  /// No description provided for @noMealNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent meal approvals.'**
+  String get noMealNotifications;
+
+  /// No description provided for @newMealRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} requested a meal'**
+  String newMealRequest(String name);
+
+  /// No description provided for @requestApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meal was approved'**
+  String get requestApproved;
+
+  /// No description provided for @mealsApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} meals approved'**
+  String mealsApproved(String count);
+
+  /// No description provided for @reviewRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Review requests'**
+  String get reviewRequests;
 
   /// No description provided for @requestMeal.
   ///
@@ -2416,6 +2500,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the code from the email'**
   String get enterResetCode;
+
+  /// No description provided for @dailyMealEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily meal entry'**
+  String get dailyMealEntry;
+
+  /// No description provided for @enterMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter meals'**
+  String get enterMeals;
+
+  /// No description provided for @mealBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get mealBreakfast;
+
+  /// No description provided for @mealLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get mealLunch;
+
+  /// No description provided for @mealDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get mealDinner;
+
+  /// No description provided for @searchMemberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, ID or last 4 phone digits'**
+  String get searchMemberHint;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count}'**
+  String filterAll(String count);
+
+  /// No description provided for @filterNotEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not entered {count}'**
+  String filterNotEntered(String count);
+
+  /// No description provided for @filterPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting {count}'**
+  String filterPending(String count);
+
+  /// No description provided for @filterChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed {count}'**
+  String filterChanged(String count);
+
+  /// No description provided for @memberIdPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'ID {id} · ••{phone}'**
+  String memberIdPhone(String id, String phone);
+
+  /// No description provided for @memberIdOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'ID {id}'**
+  String memberIdOnly(String id);
+
+  /// No description provided for @slotNotEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not entered'**
+  String get slotNotEntered;
+
+  /// No description provided for @slotChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get slotChanged;
+
+  /// No description provided for @slotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed {qty}'**
+  String slotFixed(String qty);
+
+  /// No description provided for @requestedMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for {qty}'**
+  String requestedMeals(String qty);
+
+  /// No description provided for @requestedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {time}'**
+  String requestedAt(String time);
+
+  /// No description provided for @typeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}: {qty} meals'**
+  String typeTotal(String type, String qty);
+
+  /// No description provided for @membersWithMeals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total} have meals'**
+  String membersWithMeals(String count, String total);
+
+  /// No description provided for @addedMealsColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Added meals'**
+  String get addedMealsColumn;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @reviewChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Review changes ({count})'**
+  String reviewChanges(String count);
+
+  /// No description provided for @noChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes'**
+  String get noChanges;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before saving'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match each name and number before you save.'**
+  String get reviewSubtitle;
+
+  /// No description provided for @changeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} changes'**
+  String changeCount(String count);
+
+  /// No description provided for @plusFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {qty} fixed'**
+  String plusFixed(String qty);
+
+  /// No description provided for @editAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit again'**
+  String get editAgain;
+
+  /// No description provided for @confirmAndSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and save'**
+  String get confirmAndSave;
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get saving;
+
+  /// No description provided for @mealsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal entries saved: {count}'**
+  String mealsSaved(String count);
+
+  /// No description provided for @mealsPartlySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} saved, {failed} not saved. Check the red rows.'**
+  String mealsPartlySaved(String saved, String failed);
+
+  /// No description provided for @changesDiscarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes discarded'**
+  String get changesDiscarded;
+
+  /// No description provided for @saveBeforeDateChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or discard your changes before changing the date'**
+  String get saveBeforeDateChange;
+
+  /// No description provided for @notTodayWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Not today: you are editing {date}'**
+  String notTodayWarning(String date);
+
+  /// No description provided for @previousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get nextDay;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard unsaved changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardChangesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} changes are not saved yet.'**
+  String discardChangesMessage(String count);
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @mealApprovedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {qty} approved'**
+  String mealApprovedFor(String name, String qty);
+
+  /// No description provided for @mealRejectedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: request rejected'**
+  String mealRejectedFor(String name);
+
+  /// No description provided for @noMembersMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No member matches this search'**
+  String get noMembersMatch;
+
+  /// No description provided for @noActiveMembersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No active members yet'**
+  String get noActiveMembersYet;
+
+  /// No description provided for @decreaseMealFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: one meal less'**
+  String decreaseMealFor(String name);
+
+  /// No description provided for @increaseMealFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: one meal more'**
+  String increaseMealFor(String name);
+
+  /// No description provided for @mealQuantityFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {type} meals'**
+  String mealQuantityFor(String name, String type);
 }
 
 class _AppLocalizationsDelegate

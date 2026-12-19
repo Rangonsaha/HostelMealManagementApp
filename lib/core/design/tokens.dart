@@ -46,6 +46,16 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color pending;
   final Color pendingSoft;
 
+  /// White text and light illustrations on the home summary in both themes.
+  static const summaryGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF0B5147), Color(0xFF13745F)],
+  );
+  static const onSummary = Color(0xFFFFFFFF);
+  static const summaryTint = Color(0xFFBCECDD);
+  static const summarySun = Color(0xFFFFD586);
+
   static const light = AppPalette(
     primary: Color(0xFF146C5A),
     onPrimary: Color(0xFFFFFFFF),
