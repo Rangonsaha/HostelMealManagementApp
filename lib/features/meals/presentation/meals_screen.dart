@@ -18,6 +18,7 @@ import '../data/meals_repository.dart';
 import '../domain/meal_models.dart';
 import 'meal_widgets.dart';
 import '../../../core/l10n.dart';
+import '../../hostels/presentation/hostel_menu_button.dart';
 
 class MealsScreen extends ConsumerStatefulWidget {
   const MealsScreen({super.key, required this.hostelId, this.openApprovals = false, this.initialMonth});
@@ -59,6 +60,7 @@ class _MealsScreenState extends ConsumerState<MealsScreen> {
       initialIndex: isAdmin && widget.openApprovals ? 1 : 0,
       child: Scaffold(
         appBar: AppBar(
+          leading: hostelMenuButton(context),
           title: Text(context.l10n.meals),
           actions: [
             if (isAdmin)
@@ -333,7 +335,7 @@ class _DailyMealRow extends StatelessWidget {
               ? context.l10n.fixedPlusRequested(formatQuantity(m.fixedQuantity), formatQuantity(m.manualQuantity))
               : context.l10n.fixedCap)
         : null;
-    final caption = [if (showName) mealName(context, m.mealType), ?split].join(', ');
+    final caption = [if (showName) mealName(context, m.mealType), if (split != null) split].join(', ');
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Space.x3),
       child: Row(

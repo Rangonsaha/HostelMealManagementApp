@@ -11,7 +11,7 @@ Future<void> main() async {
     // Retries are off: a failed request shows an error with a Retry button instead of
     // silently hammering the API (which also has rate limits).
     ProviderScope(
-      retry: (_, _) => null,
+      retry: (_, __) => null,
       overrides: [initialLanguageProvider.overrideWithValue(language)],
       child: const HostelMealApp(),
     ),

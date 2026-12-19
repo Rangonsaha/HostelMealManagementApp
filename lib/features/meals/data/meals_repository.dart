@@ -35,7 +35,7 @@ class MealsRepository {
   }) async {
     final data = await _api.post(
       ApiEndpoint.mealRequests(hostelId),
-      body: {'mealTypeId': mealTypeId, 'mealDate': formatApiDate(mealDate), 'quantity': quantity, 'userId': ?userId},
+      body: {'mealTypeId': mealTypeId, 'mealDate': formatApiDate(mealDate), 'quantity': quantity, if (userId != null) 'userId': userId},
     );
     return MealRequest.fromJson(data as Json);
   }

@@ -8,6 +8,7 @@ import '../../../core/widgets/async_views.dart';
 import '../../meals/data/meal_notifications.dart';
 import '../../meals/presentation/meal_notifications.dart';
 import '../data/hostels_repository.dart';
+import 'hostel_drawer.dart';
 import '../../../core/l10n.dart';
 
 /// Wraps every tab of one hostel. If the caller is no longer a member (404/403)
@@ -40,6 +41,7 @@ class HostelShell extends ConsumerWidget {
     final inbox = ref.watch(mealInboxProvider(hostelId));
     final unread = inbox != null && ref.watch(unreadMealsProvider(inbox).select((items) => items.isNotEmpty));
     return Scaffold(
+      drawer: HostelDrawer(hostelId: hostelId),
       body: inbox == null ? child : MealAlertMonitor(key: ValueKey(inbox), inbox: inbox, child: child),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,

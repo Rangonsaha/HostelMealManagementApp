@@ -26,10 +26,12 @@ AppLocalizations currentL10n() {
 bool get isBangla => Intl.defaultLocale?.startsWith('bn') ?? false;
 
 /// Localize the standard API names, preserving custom hostel meal types.
-String mealName(BuildContext context, String name) => switch (name.trim().toLowerCase()) {
-  'breakfast' => context.l10n.mealBreakfast,
-  'lunch' => context.l10n.mealLunch,
-  'dinner' => context.l10n.mealDinner,
+String mealName(BuildContext context, String name) => localizedMealName(context.l10n, name);
+
+String localizedMealName(AppLocalizations l, String name) => switch (name.trim().toLowerCase()) {
+  'breakfast' => l.mealBreakfast,
+  'lunch' => l.mealLunch,
+  'dinner' => l.mealDinner,
   _ => name,
 };
 

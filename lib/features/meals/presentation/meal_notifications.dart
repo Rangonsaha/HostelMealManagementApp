@@ -247,7 +247,7 @@ Future<void> _showNotifications(BuildContext context, WidgetRef ref, MealInbox i
                       child: ListView.separated(
                         shrinkWrap: true,
                         itemCount: list.length,
-                        separatorBuilder: (_, _) => const Divider(),
+                        separatorBuilder: (_, __) => const Divider(),
                         itemBuilder: (context, i) {
                           final r = list[i];
                           return ListTile(

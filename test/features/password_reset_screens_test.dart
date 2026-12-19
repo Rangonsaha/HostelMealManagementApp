@@ -35,7 +35,7 @@ void main() {
 
   Future<ProviderContainer> container(WidgetTester tester) async {
     final c = ProviderContainer(
-      retry: (_, _) => null,
+      retry: (_, __) => null,
       overrides: [authRepositoryProvider.overrideWithValue(repo), tokenStorageProvider.overrideWithValue(storage)],
     );
     addTearDown(c.dispose);
@@ -79,8 +79,8 @@ void main() {
     final router = GoRouter(
       initialLocation: '/login',
       routes: [
-        GoRoute(path: '/login', builder: (_, _) => const Text('login screen')),
-        GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
+        GoRoute(path: '/login', builder: (_, __) => const Text('login screen')),
+        GoRoute(path: '/forgot-password', builder: (_, __) => const ForgotPasswordScreen()),
         GoRoute(path: '/reset-password', builder: (_, state) => Text('reset for ${state.uri.queryParameters['email']}')),
       ],
     );
@@ -158,6 +158,7 @@ void main() {
     await fillReset(tester, code: '১২৩৪৫৬');
     verify(() => repo.resetPassword(email: 'a@b.com', code: '১২৩৪৫৬', newPassword: 'New-Password-456')).called(1);
     expect(c.read(authControllerProvider), isA<AuthSignedIn>());
+    c.dispose();
   });
 
   testWidgets('reset screen shows the translated message for reset_code_invalid', (tester) async {

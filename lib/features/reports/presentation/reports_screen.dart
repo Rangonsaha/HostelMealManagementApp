@@ -1,3 +1,5 @@
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +9,7 @@ import '../../../core/design/typography.dart';
 import '../../../core/enums.dart';
 import '../../../core/format.dart';
 import '../../../core/widgets/amount.dart';
+import '../../../core/widgets/async_views.dart' show showSnack;
 import '../../../core/widgets/ledger.dart';
 import '../../../core/widgets/month_selector.dart';
 import '../../../core/widgets/primary_button.dart';
@@ -16,6 +19,8 @@ import '../../hostels/data/hostels_repository.dart';
 import '../data/reports_repository.dart';
 import '../domain/report_models.dart';
 import '../../../core/l10n.dart';
+import '../../hostels/presentation/hostel_menu_button.dart';
+import 'report_pdf.dart';
 
 class ReportsScreen extends ConsumerStatefulWidget {
   const ReportsScreen({super.key, required this.hostelId});
@@ -28,11 +33,69 @@ class ReportsScreen extends ConsumerStatefulWidget {
 
 class _ReportsScreenState extends ConsumerState<ReportsScreen> {
   YearMonth _month = YearMonth.current();
+  bool _saving = false;
+
+  Future<void> _download(ReportQuery q) async {
+    final l = context.l10n;
+    final hostel = ref.read(hostelDetailProvider(q.hostelId)).asData?.value;
+    final uid = ref.read(currentUserIdProvider);
+    final bill = ref.read(billingProvider(q));
+    final error = bill.asError?.error;
+    final missing = error is ApiException && error.kind == ApiErrorKind.notFound;
+    final expenses = ref.read(expenseSummaryProvider(q)).asData?.value;
+    final meals = ref.read(mealSummaryProvider(q)).asData?.value;
+    final payments = ref.read(paymentSummaryProvider(q)).asData?.value;
+    if (hostel == null ||
+        uid == null ||
+        (!missing && bill.asData == null) ||
+        expenses == null ||
+        meals == null ||
+        payments == null) {
+      showSnack(context, l.reportUnavailable, error: true);
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      final bytes = await buildReportPdf(
+        title: '${hostel.name}  /  ${q.month.label}',
+        sections: reportSections(l,
+            isAdmin: hostel.isAdmin,
+            userId: uid,
+            billing: bill.asData?.value,
+            expenses: expenses,
+            meals: meals,
+            payments: payments),
+      );
+      if (!mounted ||
+          uid != ref.read(currentUserIdProvider) ||
+          hostel.isAdmin != ref.read(isHostelAdminProvider(q.hostelId))) {
+        return;
+      }
+      final result = await FilePicker.saveFile(
+        fileName: 'meal-khata-${q.hostelId}-${q.month}.pdf',
+        bytes: bytes,
+        mimeType: 'application/pdf',
+        dialogTitle: l.downloadReport,
+      );
+      if (mounted && (result != null || kIsWeb)) showSnack(context, l.reportSaved);
+    } catch (e) {
+      if (mounted) showSnack(context, l.reportFailed, error: true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final isAdmin = ref.watch(isHostelAdminProvider(widget.hostelId));
     final q = (hostelId: widget.hostelId, month: _month);
+
+    // Keep all four providers alive even when a long bill pushes summaries off screen.
+    final billing = ref.watch(billingProvider(q));
+    final expenses = ref.watch(expenseSummaryProvider(q));
+    final meals = ref.watch(mealSummaryProvider(q));
+    final payments = ref.watch(paymentSummaryProvider(q));
+    final loading = billing.isLoading || expenses.isLoading || meals.isLoading || payments.isLoading;
 
     Future<void> refreshAll() async {
       ref.invalidate(billingProvider(q));
@@ -43,7 +106,19 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.tabReports)),
+      appBar: AppBar(
+        leading: hostelMenuButton(context),
+        title: Text(context.l10n.tabReports),
+        actions: [
+          IconButton(
+            tooltip: context.l10n.downloadReport,
+            onPressed: _saving || loading ? null : () => _download(q),
+            icon: _saving
+                ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                : const Icon(Icons.download_rounded),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           MonthSelector(value: _month, onChanged: (m) => setState(() => _month = m)),
@@ -81,11 +156,11 @@ final _emptyBilling = MonthlyBilling(
 
 /// Inline loading / error for a section (a section failing must not hide the others).
 Widget _sectionAsync<T>(AsyncValue<T> value, VoidCallback retry, Widget Function(T) data, {int rows = 3}) => value.when(
-  skipLoadingOnRefresh: true,
-  data: data,
-  loading: () => SkeletonRows(count: rows),
-  error: (e, _) => InlineError(error: e, onRetry: retry),
-);
+      skipLoadingOnRefresh: true,
+      data: data,
+      loading: () => SkeletonRows(count: rows),
+      error: (e, _) => InlineError(error: e, onRetry: retry),
+    );
 
 String balanceLabel(BillingMember m) {
   final l = currentL10n();

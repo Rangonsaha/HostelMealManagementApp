@@ -36,7 +36,7 @@ void main() {
 
   Future<ProviderContainer> pump(WidgetTester tester) async {
     final container = ProviderContainer(
-      retry: (_, _) => null,
+      retry: (_, __) => null,
       overrides: [authRepositoryProvider.overrideWithValue(repo), tokenStorageProvider.overrideWithValue(storage)],
     );
     addTearDown(container.dispose);

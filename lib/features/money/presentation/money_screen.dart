@@ -16,6 +16,7 @@ import '../../hostels/data/hostels_repository.dart';
 import '../data/money_repository.dart';
 import '../domain/money_models.dart';
 import '../../../core/l10n.dart';
+import '../../hostels/presentation/hostel_menu_button.dart';
 
 class MoneyScreen extends ConsumerStatefulWidget {
   const MoneyScreen({super.key, required this.hostelId, this.initialMonth, this.openPayments = false});
@@ -45,6 +46,7 @@ class _MoneyScreenState extends ConsumerState<MoneyScreen> with SingleTickerProv
     final query = (hostelId: widget.hostelId, from: _month.first, to: _month.last);
     return Scaffold(
       appBar: AppBar(
+        leading: hostelMenuButton(context),
         title: Text(context.l10n.tabMoney),
         bottom: TabBar(
           controller: _tabs,

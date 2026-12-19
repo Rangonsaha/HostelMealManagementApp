@@ -27,7 +27,6 @@ import 'features/meals/presentation/request_meal_screen.dart';
 import 'features/money/presentation/expense_form_screen.dart';
 import 'features/money/presentation/money_screen.dart';
 import 'features/money/presentation/payment_form_screen.dart';
-import 'features/more/presentation/more_screen.dart';
 import 'features/reports/presentation/reports_screen.dart';
 
 const _publicRoutes = {'/login', '/register', '/forgot-password', '/reset-password'};
@@ -70,7 +69,7 @@ YearMonth? _month(GoRouterState state) {
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _AuthRefresh();
-  ref.listen<AuthState>(authControllerProvider, (_, _) => refresh.ping());
+  ref.listen<AuthState>(authControllerProvider, (_, __) => refresh.ping());
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(
@@ -78,22 +77,22 @@ final routerProvider = Provider<GoRouter>((ref) {
     refreshListenable: refresh,
     redirect: (context, state) => authRedirect(ref.read(authControllerProvider), state.uri.toString()),
     routes: [
-      GoRoute(path: '/', redirect: (_, _) => '/hostels'),
-      GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
-      GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
-      GoRoute(path: '/register', builder: (_, _) => const RegisterScreen()),
-      GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
+      GoRoute(path: '/', redirect: (_, __) => '/hostels'),
+      GoRoute(path: '/splash', builder: (_, __) => const SplashScreen()),
+      GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+      GoRoute(path: '/register', builder: (_, __) => const RegisterScreen()),
+      GoRoute(path: '/forgot-password', builder: (_, __) => const ForgotPasswordScreen()),
       GoRoute(
         path: '/reset-password',
         builder: (_, state) => ResetPasswordScreen(email: state.uri.queryParameters['email'] ?? ''),
       ),
-      GoRoute(path: '/verify-email', builder: (_, _) => const VerifyEmailScreen()),
+      GoRoute(path: '/verify-email', builder: (_, __) => const VerifyEmailScreen()),
       GoRoute(
         path: '/hostels',
         builder: (_, state) => HostelListScreen(key: ValueKey(state.uri.toString())),
         routes: [
-          GoRoute(path: 'create', builder: (_, _) => const CreateHostelScreen()),
-          GoRoute(path: 'join', builder: (_, _) => const JoinHostelScreen()),
+          GoRoute(path: 'create', builder: (_, __) => const CreateHostelScreen()),
+          GoRoute(path: 'join', builder: (_, __) => const JoinHostelScreen()),
         ],
       ),
       GoRoute(path: '/h/:hostelId', redirect: (_, state) => '/h/${state.pathParameters['hostelId']}/home'),
@@ -121,8 +120,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/h/:hostelId/settings',
         builder: (_, state) => HostelSettingsScreen(hostelId: _hostelId(state)),
       ),
-      GoRoute(path: '/account/profile', builder: (_, _) => const ProfileScreen()),
-      GoRoute(path: '/account/password', builder: (_, _) => const ChangePasswordScreen()),
+      GoRoute(path: '/account/profile', builder: (_, __) => const ProfileScreen()),
+      GoRoute(path: '/account/password', builder: (_, __) => const ChangePasswordScreen()),
       GoRoute(
         path: '/h/:hostelId/expenses/new',
         builder: (_, state) => ExpenseFormScreen(hostelId: _hostelId(state), initialDate: _entryDate(state)),
@@ -177,7 +176,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/h/:hostelId/more',
-            pageBuilder: (_, state) => NoTransitionPage(child: MoreScreen(hostelId: _hostelId(state))),
+            redirect: (_, state) => '/h/${_hostelId(state)}/home',
           ),
         ],
       ),

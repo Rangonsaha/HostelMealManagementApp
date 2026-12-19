@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -34,7 +33,22 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tabReports => 'রিপোর্ট';
 
   @override
-  String get tabMore => 'আরও';
+  String get hostelManagement => 'হোস্টেল ব্যবস্থাপনা';
+
+  @override
+  String get switchHostel => 'হোস্টেল বদলান';
+
+  @override
+  String get downloadReport => 'মাসিক রিপোর্ট ডাউনলোড করুন (PDF)';
+
+  @override
+  String get reportSaved => 'রিপোর্ট সেভ হয়েছে';
+
+  @override
+  String get reportFailed => 'রিপোর্ট সেভ করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get reportUnavailable => 'ডাউনলোডের আগে রিপোর্ট রিফ্রেশ করুন।';
 
   @override
   String get retry => 'আবার চেষ্টা করুন';
@@ -147,9 +161,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String vMaxChars(int max) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat maxNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String maxString = maxNumberFormat.format(max);
 
     return 'সর্বোচ্চ $maxString অক্ষর';
@@ -1189,9 +1202,8 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String codeNumber(int id) {
-    final intl.NumberFormat idNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat idNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String idString = idNumberFormat.format(id);
 
     return 'কোড #$idString';
@@ -1199,13 +1211,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String codeUsageExpires(int used, int max, String time) {
-    final intl.NumberFormat usedNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat usedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String usedString = usedNumberFormat.format(used);
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat maxNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String maxString = maxNumberFormat.format(max);
 
     return '$maxString বারের মধ্যে $usedString বার ব্যবহৃত, মেয়াদ শেষ হবে $time';
@@ -1213,13 +1223,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String codeUsageExpired(int used, int max, String time) {
-    final intl.NumberFormat usedNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat usedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String usedString = usedNumberFormat.format(used);
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
+    final intl.NumberFormat maxNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
     final String maxString = maxNumberFormat.format(max);
 
     return '$maxString বারের মধ্যে $usedString বার ব্যবহৃত, মেয়াদ শেষ হয়েছে $time';

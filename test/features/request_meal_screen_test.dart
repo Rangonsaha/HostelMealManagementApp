@@ -23,7 +23,7 @@ void main() {
   Future<void> pump(WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        retry: (_, _) => null,
+        retry: (_, __) => null,
         overrides: [
           mealsRepositoryProvider.overrideWithValue(repo),
           currentUserIdProvider.overrideWithValue(2),

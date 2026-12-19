@@ -23,7 +23,7 @@ class AuthRepository {
   }) async {
     final data = await _api.post(
       ApiEndpoint.register,
-      body: {'name': name.trim(), 'email': email.trim(), 'password': password, 'language': ?language},
+      body: {'name': name.trim(), 'email': email.trim(), 'password': password, if (language != null) 'language': language},
     );
     return AuthResponse.fromJson(data as Json);
   }
@@ -34,12 +34,12 @@ class AuthRepository {
   }
 
   Future<void> resendVerification({String? language}) async {
-    await _api.post(ApiEndpoint.resendVerification, body: {'language': ?language});
+    await _api.post(ApiEndpoint.resendVerification, body: {if (language != null) 'language': language});
   }
 
   /// Always succeeds for a valid email (the server never reveals whether an account exists).
   Future<void> forgotPassword({required String email, String? language}) async {
-    await _api.post(ApiEndpoint.forgotPassword, body: {'email': email.trim(), 'language': ?language});
+    await _api.post(ApiEndpoint.forgotPassword, body: {'email': email.trim(), if (language != null) 'language': language});
   }
 
   Future<AuthResponse> resetPassword({required String email, required String code, required String newPassword}) async {

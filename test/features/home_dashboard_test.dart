@@ -73,7 +73,7 @@ void main() {
     final role = admin ? 'admin' : 'member';
     await t.pumpWidget(
       ProviderScope(
-        retry: (_, _) => null,
+        retry: (_, __) => null,
         overrides: [
           authControllerProvider.overrideWith(_SignedIn.new),
           myHostelsProvider.overrideWith((ref) async => [HostelSummary(id: 7, name: 'Hostel', role: role)]),
@@ -155,6 +155,9 @@ void main() {
               ),
             ],
           ),
+          expenseSummaryProvider.overrideWith((ref, q) async => const []),
+          mealSummaryProvider.overrideWith((ref, q) async => const []),
+          paymentSummaryProvider.overrideWith((ref, q) async => const []),
           billingProvider.overrideWith((ref, q) async {
             billLoads++;
             return MonthlyBilling(
@@ -206,6 +209,34 @@ void main() {
     );
     await t.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
+  }
+
+  testWidgets('Reports enables PDF export and opens the drawer with a swipe', (t) async {
+    await pump(t, admin: true);
+    await t.tap(find.text('Reports'));
+    await t.pumpAndSettle();
+    final download = find.byTooltip('Download monthly report (PDF)');
+    expect(download, findsOneWidget);
+    expect(t.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.download_rounded)).onPressed, isNotNull);
+    await t.dragFrom(const Offset(2, 300), const Offset(310, 0));
+    await t.pumpAndSettle();
+    expect(find.byType(Drawer), findsOneWidget);
+  });
+
+  for (final admin in [true, false]) {
+    testWidgets('four tabs and role-aware drawer (admin $admin)', (t) async {
+      await pump(t, admin: admin);
+      expect(find.byType(NavigationDestination), findsNWidgets(4));
+      expect(find.text('More'), findsNothing);
+      await t.tap(find.byIcon(Icons.menu_rounded));
+      await t.pumpAndSettle();
+      expect(find.text('Members'), findsOneWidget);
+      expect(find.text('Fixed meals'), admin ? findsOneWidget : findsNothing);
+      await t.tap(find.text('Rafi'));
+      await t.pumpAndSettle();
+      expect(find.byType(Drawer), findsNothing);
+      expect(find.byType(HomeScreen), findsNothing);
+    });
   }
 
   testWidgets('admin sees booked quantities, deposits, spending and net, and can backdate every shortcut', (t) async {

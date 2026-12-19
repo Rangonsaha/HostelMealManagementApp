@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/json.dart';
 import '../../../core/l10n.dart';
+import '../../hostels/presentation/hostel_menu_button.dart';
 import '../../../core/widgets/async_views.dart';
 import '../../../core/widgets/ledger.dart';
 import '../../../core/year_month.dart';
@@ -60,6 +61,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: hostelMenuButton(context),
         title: Text(detail.value?.name ?? '', maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
           if (inbox != null) MealBell(inbox: inbox),

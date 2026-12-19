@@ -20,8 +20,7 @@ enum HostelTab {
   home('home', Icons.home_outlined, Icons.home_outlined),
   meals('meals', Icons.restaurant_outlined, Icons.restaurant_outlined),
   money('money', Icons.account_balance_wallet_outlined, Icons.account_balance_wallet_outlined),
-  reports('reports', Icons.insert_chart_outlined_rounded, Icons.insert_chart_outlined_rounded),
-  more('more', Icons.more_horiz_rounded, Icons.more_horiz_rounded);
+  reports('reports', Icons.insert_chart_outlined_rounded, Icons.insert_chart_outlined_rounded);
 
   const HostelTab(this.segment, this.icon, this.selectedIcon);
 
@@ -34,7 +33,6 @@ enum HostelTab {
       HostelTab.meals => l.tabMeals,
       HostelTab.money => l.tabMoney,
       HostelTab.reports => l.tabReports,
-      HostelTab.more => l.tabMore,
     };
   }
 
