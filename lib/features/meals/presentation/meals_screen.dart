@@ -16,6 +16,8 @@ import '../../hostels/data/hostels_repository.dart';
 import '../data/meal_notifications.dart';
 import '../data/meals_repository.dart';
 import '../domain/meal_models.dart';
+import '../../lookups/data/lookups_repository.dart';
+import 'daily_meals_grid.dart';
 import 'meal_widgets.dart';
 import '../../../core/l10n.dart';
 import '../../hostels/presentation/hostel_menu_button.dart';
@@ -229,7 +231,7 @@ class _DailyMeals extends ConsumerWidget {
     final p = context.palette;
     final query = (hostelId: hostelId, from: month.first, to: month.last, userId: null);
     final meals = ref.watch(dailyMealsProvider(query));
-    final today = DhakaClock().today();
+    final served = ref.watch(hostelMealTypesProvider(hostelId)).value ?? const <LookupItem>[];
     return RefreshIndicator(
       onRefresh: () => ref.refresh(dailyMealsProvider(query).future),
       child: AsyncValueView<List<DailyMeal>>(
@@ -301,65 +303,12 @@ class _DailyMeals extends ConsumerWidget {
             ),
           ];
 
-          for (final (day, items) in _byDay(list, (m) => m.mealDate)) {
-            children.add(GroupLabel(formatRelativeDay(day, today), trailing: formatQuantity(sum(items))));
-            for (final m in items) {
-              children
-                ..add(const Divider())
-                ..add(_DailyMealRow(meal: m, showName: isAdmin));
-            }
-            children.add(const Divider());
-          }
+          children.add(DailyMealsGrid(meals: list, columns: dailyMealColumns(served, list), byMember: isAdmin));
           return ListView(
             padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.fabClearance),
             children: children,
           );
         },
-      ),
-    );
-  }
-}
-
-class _DailyMealRow extends StatelessWidget {
-  const _DailyMealRow({required this.meal, required this.showName});
-
-  final DailyMeal meal;
-  final bool showName;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    final m = meal;
-    final split = m.fixedQuantity > 0
-        ? (m.manualQuantity > 0
-              ? context.l10n.fixedPlusRequested(formatQuantity(m.fixedQuantity), formatQuantity(m.manualQuantity))
-              : context.l10n.fixedCap)
-        : null;
-    final caption = [if (showName) mealName(context, m.mealType), if (split != null) split].join(', ');
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Space.x3),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  showName ? m.userName : mealName(context, m.mealType),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppType.body.copyWith(color: p.textPrimary, fontWeight: FontWeight.w500),
-                ),
-                if (caption.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(caption, style: AppType.secondary.copyWith(color: p.textSecondary)),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(width: Space.x3),
-          Text(formatQuantity(m.quantity), style: AppType.bodyStrong.tabular.copyWith(color: p.textPrimary)),
-        ],
       ),
     );
   }
