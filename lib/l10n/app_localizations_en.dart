@@ -1563,6 +1563,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String oneMealMore(String name, String meal) {
+    return '$name, $meal: one meal more';
+  }
+
+  @override
+  String oneMealLess(String name, String meal) {
+    return '$name, $meal: one meal less';
+  }
+
+  @override
   String get slotNotEntered => 'Not entered';
 
   @override

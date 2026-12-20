@@ -368,7 +368,7 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
         ),
       ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(Space.page, Space.x3, Space.page, 0),
+        padding: const EdgeInsets.fromLTRB(Space.page, Space.x3, Space.page, Space.x2),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -377,28 +377,6 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
               l.membersWithMeals(formatCount(withMeals), formatCount(board.members.length)),
               style: AppType.secondary.copyWith(color: p.textSecondary),
             ),
-          ],
-        ),
-      ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(Space.page, Space.x3, Space.x3, Space.x2),
-        child: Row(
-          children: [
-            const Spacer(),
-            for (final t in types) ...[
-              const SizedBox(width: Space.x1),
-              SizedBox(
-                width: _boxWidth,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    mealTypeLabel(context, t),
-                    maxLines: 1,
-                    style: AppType.caption.copyWith(color: p.textSecondary, fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ),
-            ],
           ],
         ),
       ),
@@ -540,9 +518,7 @@ class _DateBar extends StatelessWidget {
   }
 }
 
-const double _boxWidth = 52;
-
-/// One member: name and ID, then a number box (or a waiting request) per meal.
+/// One member: name and ID, then per meal its name and − [number] + (or a waiting request).
 class _MemberRow extends StatelessWidget {
   const _MemberRow({
     super.key,
@@ -611,19 +587,37 @@ class _MemberRow extends StatelessWidget {
                       memberIdentity(context, member.userId, member.phone),
                       style: AppType.secondary.tabular.copyWith(color: p.textSecondary),
                     ),
-                    if (notEntered) ...[
-                      const SizedBox(height: Space.x1),
-                      _Tag(l.slotNotEntered, color: p.textSecondary),
-                    ],
                   ],
                 ),
               ),
+              if (notEntered) ...[
+                const SizedBox(width: Space.x2),
+                _Tag(l.slotNotEntered, color: p.textSecondary),
+              ],
+            ],
+          ),
+          const SizedBox(height: Space.x2),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               for (var i = 0; i < slots.length; i++) ...[
-                const SizedBox(width: Space.x1),
-                SizedBox(
-                  key: ValueKey('entry-${member.userId}-${slots[i].mealTypeId}'),
-                  width: _boxWidth,
-                  child: _slotBox(context, slots[i], labels[i]),
+                if (i > 0) const SizedBox(width: Space.x2),
+                Expanded(
+                  child: Column(
+                    key: ValueKey('entry-${member.userId}-${slots[i].mealTypeId}'),
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          labels[i],
+                          maxLines: 1,
+                          style: AppType.caption.copyWith(color: p.textSecondary, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      _slotBox(context, slots[i], labels[i]),
+                    ],
+                  ),
                 ),
               ],
             ],
@@ -648,18 +642,46 @@ class _MemberRow extends StatelessWidget {
         onTap: enabled ? () => onOpenWaiting(s, label) : null,
       );
     }
+    final value = valueOf(s);
+    // Off the focus path, so the keyboard's Next goes box to box.
+    Widget step(IconData icon, String tip, VoidCallback? onPressed) => ExcludeFocus(
+      child: IconButton(
+        onPressed: enabled ? onPressed : null,
+        tooltip: tip,
+        icon: Icon(icon, size: 20),
+        padding: EdgeInsets.zero,
+        visualDensity: VisualDensity.compact,
+        constraints: const BoxConstraints.tightFor(width: 32, height: kTouchTarget),
+      ),
+    );
     return Column(
       children: [
-        _QuantityField(
-          value: valueOf(s),
-          enabled: enabled,
-          highlight: failed.containsKey(s.key)
-              ? p.error
-              : isChanged(s)
-              ? p.success
-              : null,
-          semanticLabel: l.mealQuantityFor(s.member.name, label),
-          onChanged: (v) => onChanged(s, v),
+        Row(
+          children: [
+            step(
+              Icons.remove_rounded,
+              l.oneMealLess(s.member.name, label),
+              value > 0 ? () => onChanged(s, value >= 1 ? value - 1 : 0) : null,
+            ),
+            Expanded(
+              child: _QuantityField(
+                value: value,
+                enabled: enabled,
+                highlight: failed.containsKey(s.key)
+                    ? p.error
+                    : isChanged(s)
+                    ? p.success
+                    : null,
+                semanticLabel: l.mealQuantityFor(s.member.name, label),
+                onChanged: (v) => onChanged(s, v),
+              ),
+            ),
+            step(
+              Icons.add_rounded,
+              l.oneMealMore(s.member.name, label),
+              value + 1 <= maxMealQuantity ? () => onChanged(s, value + 1) : null,
+            ),
+          ],
         ),
         if (s.fixed > 0)
           Tooltip(
@@ -884,7 +906,7 @@ class _QuantityFieldState extends State<_QuantityField> {
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textInputAction: TextInputAction.next,
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9০-৯.]')), LengthLimitingTextInputFormatter(5)],
-        style: AppType.heading.tabular.copyWith(color: p.textPrimary, fontWeight: FontWeight.w800),
+        style: AppType.bodyStrong.tabular.copyWith(color: p.textPrimary, fontSize: 17, fontWeight: FontWeight.w800),
         decoration: InputDecoration(
           isDense: true,
           contentPadding: const EdgeInsets.symmetric(vertical: Space.x3),

@@ -1027,6 +1027,28 @@
       }
     }
   },
+  "oneMealMore": "{name}, {meal}: one meal more",
+  "@oneMealMore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "oneMealLess": "{name}, {meal}: one meal less",
+  "@oneMealLess": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
   "slotNotEntered": "Not entered",
   "slotChanged": "Changed",
   "slotFixed": "Fixed {qty}",

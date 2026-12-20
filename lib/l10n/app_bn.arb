@@ -420,6 +420,8 @@
   "memberIdOnly": "আইডি {id}",
   "waitingShort": "অপেক্ষায়",
   "pendingMealTitle": "{name} · {meal}",
+  "oneMealMore": "{name}, {meal}: এক মিল বাড়ান",
+  "oneMealLess": "{name}, {meal}: এক মিল কমান",
   "slotNotEntered": "এন্ট্রি হয়নি",
   "slotChanged": "পরিবর্তিত",
   "slotFixed": "নির্ধারিত {qty}",

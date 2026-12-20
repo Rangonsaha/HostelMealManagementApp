@@ -135,6 +135,9 @@ void main() {
   Finder box(int userId, int type) => find.byKey(ValueKey('entry-$userId-$type'));
   Finder field(int userId, int type) => find.descendant(of: box(userId, type), matching: find.byType(TextField));
 
+  Finder plus(String name, String meal) => find.byTooltip('$name, $meal: one meal more');
+  Finder minus(String name, String meal) => find.byTooltip('$name, $meal: one meal less');
+
   Future<void> type(WidgetTester tester, int userId, int mealType, String text) async {
     await tester.enterText(field(userId, mealType), text);
     await tester.pump();
@@ -143,8 +146,8 @@ void main() {
   testWidgets('one row per member with a box per meal; no meal switch', (tester) async {
     await pump(tester);
     expect(find.byType(SegmentedButton<int>), findsNothing);
-    expect(find.text('Breakfast'), findsOneWidget); // column header
-    expect(find.text('Lunch'), findsOneWidget);
+    expect(find.text('Breakfast'), findsNWidgets(3), reason: 'each row names its meals');
+    expect(find.text('Lunch'), findsNWidgets(3));
     expect(find.text('Rafi Hasan'), findsOneWidget);
     expect(find.text('ID 24 · ••4251'), findsOneWidget);
     expect(find.text('No changes'), findsOneWidget);
@@ -267,11 +270,33 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('+ adds a meal and − takes it back', (tester) async {
+    await pump(tester);
+    await tester.tap(plus('Sabbir Hossain', 'Breakfast'));
+    await tester.pump();
+    expect(find.text('Review changes (1)'), findsOneWidget);
+    await tester.tap(minus('Sabbir Hossain', 'Breakfast'));
+    await tester.pump();
+    expect(find.text('No changes'), findsOneWidget);
+  });
+
+  testWidgets('− is off at zero; + adds to a typed half meal', (tester) async {
+    await pump(tester);
+    final off = find.ancestor(of: minus('Sabbir Hossain', 'Breakfast'), matching: find.byType(IconButton));
+    expect(tester.widget<IconButton>(off).onPressed, isNull);
+    await type(tester, 37, 1, '০.৫');
+    await tester.tap(plus('Sabbir Hossain', 'Breakfast'));
+    await tester.pump();
+    await tester.tap(find.text('Review changes (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('1.5'), findsWidgets);
+  });
+
   testWidgets('a hostel serving two meals shows two columns', (tester) async {
     await pump(tester, types: threeTypes, served: [2, 3]);
     expect(find.text('Breakfast'), findsNothing);
-    expect(find.text('Lunch'), findsOneWidget);
-    expect(find.text('Dinner'), findsOneWidget);
+    expect(find.text('Lunch'), findsNWidgets(3));
+    expect(find.text('Dinner'), findsNWidgets(3));
     expect(field(37, 1), findsNothing);
     expect(field(37, 3), findsOneWidget);
   });
@@ -285,12 +310,16 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.tapAt(const Offset(8, 8)); // close the dialog
     await tester.pumpAndSettle();
+    final sabbirPlus = find.byTooltip('Sabbir Hossain, সকাল: এক মিল বাড়ান');
     await tester.scrollUntilVisible(
-      field(37, 3),
+      sabbirPlus,
       200,
       scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first,
     );
-    await type(tester, 37, 1, '1');
+    await tester.ensureVisible(sabbirPlus);
+    await tester.pumpAndSettle();
+    await tester.tap(sabbirPlus);
+    await tester.pump();
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('পরিবর্তন যাচাই করুন (১)'));
     await tester.pumpAndSettle();

@@ -2615,6 +2615,18 @@ abstract class AppLocalizations {
   /// **'{name} · {meal}'**
   String pendingMealTitle(String name, String meal);
 
+  /// No description provided for @oneMealMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {meal}: one meal more'**
+  String oneMealMore(String name, String meal);
+
+  /// No description provided for @oneMealLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {meal}: one meal less'**
+  String oneMealLess(String name, String meal);
+
   /// No description provided for @slotNotEntered.
   ///
   /// In en, this message translates to:

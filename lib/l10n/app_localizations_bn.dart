@@ -1508,6 +1508,16 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String oneMealMore(String name, String meal) {
+    return '$name, $meal: এক মিল বাড়ান';
+  }
+
+  @override
+  String oneMealLess(String name, String meal) {
+    return '$name, $meal: এক মিল কমান';
+  }
+
+  @override
   String get slotNotEntered => 'এন্ট্রি হয়নি';
 
   @override
