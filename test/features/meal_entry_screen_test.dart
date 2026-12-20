@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hostel_meal/core/api/api_exception.dart';
 import 'package:hostel_meal/core/dhaka_clock.dart';
@@ -238,6 +239,32 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.next);
     await tester.pump();
     expect(tester.widget<TextField>(field(37, 2)).focusNode!.hasFocus, isTrue);
+  });
+
+  testWidgets('typing keeps the keyboard on the box, then Next moves on', (tester) async {
+    await pump(tester);
+    await type(tester, 37, 1, '1');
+    expect(tester.widget<TextField>(field(37, 1)).focusNode!.hasFocus, isTrue, reason: 'first edit must not drop focus');
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pump();
+    expect(tester.widget<TextField>(field(37, 2)).focusNode!.hasFocus, isTrue);
+  });
+
+  testWidgets('under Not entered, a row stays while its meals are typed', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text('Not entered 1'));
+    await tester.pumpAndSettle();
+    await type(tester, 37, 1, '1');
+    expect(field(37, 2), findsOneWidget, reason: 'the member\'s Lunch box is still there to fill');
+    expect(tester.widget<TextField>(field(37, 1)).focusNode!.hasFocus, isTrue);
+  });
+
+  testWidgets('a screen reader can open a waiting request, and hears whose meal it is', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pump(tester);
+    final node = tester.getSemantics(find.bySemanticsLabel(RegExp(r'^Rafi Hasan, Lunch: Waiting')));
+    expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    handle.dispose();
   });
 
   testWidgets('a hostel serving two meals shows two columns', (tester) async {

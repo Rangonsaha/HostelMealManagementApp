@@ -297,7 +297,8 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
     }
     double valueOf(MealSlot s) => s.isPending ? 0 : (_edits[s.key] ?? s.added);
     bool isChanged(MealSlot s) => !s.isPending && _edits.containsKey(s.key) && _edits[s.key] != s.added;
-    bool slotEmpty(MealSlot s) => !s.isPending && !isChanged(s) && s.fixed == 0 && s.added == 0;
+    // Saved data only: a row stays under "Not entered" while its meals are typed, until saved.
+    bool slotEmpty(MealSlot s) => !s.isPending && s.fixed == 0 && s.added == 0;
 
     final rows = {for (final m in board.members) m.userId: board.forMember(m.userId)};
     bool notEntered(int userId) => rows[userId]!.every(slotEmpty);
@@ -587,7 +588,8 @@ class _MemberRow extends StatelessWidget {
         : null;
 
     return Container(
-      color: background,
+      // Never null: a null colour drops the ColoredBox, which rebuilds the boxes and loses focus.
+      color: background ?? Colors.transparent,
       padding: const EdgeInsets.fromLTRB(Space.page, Space.x3, Space.x3, Space.x3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -641,6 +643,7 @@ class _MemberRow extends StatelessWidget {
     if (s.isPending) {
       return _WaitingBox(
         slot: s,
+        mealLabel: label,
         deciding: deciding.contains(s.key),
         onTap: enabled ? () => onOpenWaiting(s, label) : null,
       );
@@ -686,18 +689,25 @@ class _MemberRow extends StatelessWidget {
 
 /// A member's request waiting for the admin, in its meal's column. Tap to approve or reject.
 class _WaitingBox extends StatelessWidget {
-  const _WaitingBox({required this.slot, required this.deciding, required this.onTap});
+  const _WaitingBox({required this.slot, required this.mealLabel, required this.deciding, required this.onTap});
 
   final MealSlot slot;
+  final String mealLabel;
   final bool deciding;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l = context.l10n;
+    final tap = deciding ? null : onTap;
     return Semantics(
+      container: true,
       button: true,
-      label: '${context.l10n.waitingShort}, ${context.l10n.requestedMeals(formatQuantity(slot.request!.quantity))}',
+      label:
+          '${slot.member.name}, $mealLabel: ${l.waitingShort}, '
+          '${l.requestedMeals(formatQuantity(slot.request!.quantity))}',
+      onTap: tap,
       excludeSemantics: true,
       child: Material(
         color: p.pendingSoft,
@@ -706,7 +716,7 @@ class _WaitingBox extends StatelessWidget {
           side: BorderSide(color: p.pending.withValues(alpha: 0.5), width: 1.5),
         ),
         child: InkWell(
-          onTap: deciding ? null : onTap,
+          onTap: tap,
           canRequestFocus: false,
           borderRadius: BorderRadius.circular(Radii.md),
           child: SizedBox(
