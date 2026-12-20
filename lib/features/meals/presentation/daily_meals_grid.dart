@@ -20,63 +20,59 @@ List<LookupItem> dailyMealColumns(List<LookupItem> served, List<DailyMeal> meals
 
 const double _cellWidth = 52;
 
-/// Booked meals laid out like the entry screen: a number per meal, side by side.
+/// Booked meals laid out like the entry screen, a number per meal side by side, as list rows
+/// for a lazy [ListView] (a month of a big hostel is over a thousand lines).
 ///
 /// [byMember] (admin): per day its total, then one line per member. Otherwise (a member looking
 /// at their own meals): one line per day.
-class DailyMealsGrid extends StatelessWidget {
-  const DailyMealsGrid({super.key, required this.meals, required this.columns, required this.byMember});
-
-  final List<DailyMeal> meals;
-  final List<LookupItem> columns;
-  final bool byMember;
-
-  @override
-  Widget build(BuildContext context) {
-    final today = DhakaClock().today();
-    final days = <DateTime, List<DailyMeal>>{};
-    for (final m in meals) {
-      days.putIfAbsent(DateTime(m.mealDate.year, m.mealDate.month, m.mealDate.day), () => []).add(m);
-    }
-    final order = days.keys.toList()..sort((a, b) => b.compareTo(a)); // newest first
-    double sum(Iterable<DailyMeal> l) => l.fold<double>(0, (s, m) => s + m.quantity);
-
-    final children = <Widget>[];
-    if (!byMember) children.add(_HeaderRow(columns: columns));
-    for (final day in order) {
-      final items = days[day]!;
-      if (byMember) {
-        children
-          ..add(GroupLabel(formatRelativeDay(day, today), trailing: formatQuantity(sum(items))))
-          ..add(_HeaderRow(columns: columns));
-        final people = <int, List<DailyMeal>>{};
-        for (final m in items) {
-          people.putIfAbsent(m.userId, () => []).add(m);
-        }
-        final ids = people.keys.toList()
-          ..sort((a, b) => people[a]!.first.userName.toLowerCase().compareTo(people[b]!.first.userName.toLowerCase()));
-        for (final id in ids) {
-          children
-            ..add(const Divider())
-            ..add(_Line(day: day, userId: id, label: people[id]!.first.userName, meals: people[id]!, columns: columns));
-        }
-        children.add(const Divider());
-      } else {
-        children
-          ..add(const Divider())
-          ..add(
-            _Line(
-              day: day,
-              userId: items.first.userId,
-              label: formatRelativeDay(day, today),
-              meals: items,
-              columns: columns,
-            ),
-          );
-      }
-    }
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+List<Widget> dailyMealsRows({
+  required List<DailyMeal> meals,
+  required List<LookupItem> columns,
+  required bool byMember,
+}) {
+  final today = DhakaClock().today();
+  final days = <DateTime, List<DailyMeal>>{};
+  for (final m in meals) {
+    days.putIfAbsent(DateTime(m.mealDate.year, m.mealDate.month, m.mealDate.day), () => []).add(m);
   }
+  final order = days.keys.toList()..sort((a, b) => b.compareTo(a)); // newest first
+  double sum(Iterable<DailyMeal> l) => l.fold<double>(0, (s, m) => s + m.quantity);
+
+  final rows = <Widget>[];
+  if (!byMember) rows.add(_HeaderRow(columns: columns));
+  for (final day in order) {
+    final items = days[day]!;
+    if (byMember) {
+      rows
+        ..add(GroupLabel(formatRelativeDay(day, today), trailing: formatQuantity(sum(items))))
+        ..add(_HeaderRow(columns: columns));
+      final people = <int, List<DailyMeal>>{};
+      for (final m in items) {
+        people.putIfAbsent(m.userId, () => []).add(m);
+      }
+      final ids = people.keys.toList()
+        ..sort((a, b) => people[a]!.first.userName.toLowerCase().compareTo(people[b]!.first.userName.toLowerCase()));
+      for (final id in ids) {
+        rows
+          ..add(const Divider())
+          ..add(_Line(day: day, userId: id, label: people[id]!.first.userName, meals: people[id]!, columns: columns));
+      }
+      rows.add(const Divider());
+    } else {
+      rows
+        ..add(const Divider())
+        ..add(
+          _Line(
+            day: day,
+            userId: items.first.userId,
+            label: formatRelativeDay(day, today),
+            meals: items,
+            columns: columns,
+          ),
+        );
+    }
+  }
+  return rows;
 }
 
 class _HeaderRow extends StatelessWidget {
@@ -177,3 +173,4 @@ class _Line extends StatelessWidget {
     );
   }
 }
+

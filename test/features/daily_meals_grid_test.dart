@@ -34,7 +34,7 @@ void main() {
     return find.byKey(ValueKey('daily-$ymd-$userId-$type'));
   }
 
-  Future<void> pump(WidgetTester tester, Widget grid, {bool smallBangla = false}) async {
+  Future<void> pump(WidgetTester tester, List<Widget> rows, {bool smallBangla = false}) async {
     tester.view.physicalSize = smallBangla ? const Size(360 * 3, 720 * 3) : const Size(390 * 3, 844 * 3);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -51,7 +51,7 @@ void main() {
           data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(smallBangla ? 1.3 : 1)),
           child: child!,
         ),
-        home: Scaffold(body: SingleChildScrollView(child: grid)),
+        home: Scaffold(body: ListView(children: rows)),
       ),
     );
     await tester.pumpAndSettle();
@@ -66,7 +66,7 @@ void main() {
   testWidgets('admin view: one line per member per day, a number per meal', (tester) async {
     await pump(
       tester,
-      DailyMealsGrid(
+      dailyMealsRows(
         meals: [_m(24, 'Rafi Hasan', 1, _d1, 1), _m(68, 'Naim Islam', 2, _d1, 2, fixed: 1)],
         columns: _three,
         byMember: true,
@@ -81,7 +81,7 @@ void main() {
   testWidgets('member view: one line per day, no names', (tester) async {
     await pump(
       tester,
-      DailyMealsGrid(
+      dailyMealsRows(
         meals: [_m(24, 'Rafi Hasan', 1, _d1, 1), _m(24, 'Rafi Hasan', 2, _d2, 1)],
         columns: _three,
         byMember: false,
@@ -92,10 +92,20 @@ void main() {
     expect(find.descendant(of: cell(_d2, 24, 2), matching: find.text('1')), findsOneWidget);
   });
 
+  testWidgets('a month of a big hostel is built as you scroll, not all at once', (tester) async {
+    final month = [
+      for (var day = 1; day <= 30; day++)
+        for (var id = 1; id <= 40; id++) _m(id, 'Member $id', 2, DateTime(2026, 11, day), 1),
+    ];
+    await pump(tester, dailyMealsRows(meals: month, columns: _three, byMember: true));
+    expect(cell(DateTime(2026, 11, 30), 1, 2), findsOneWidget, reason: 'newest day is on screen');
+    expect(cell(DateTime(2026, 11, 1), 40, 2), findsNothing, reason: 'oldest day is not built yet');
+  });
+
   testWidgets('fits 360 dp in Bangla at 1.3x with three meals and a long name', (tester) async {
     await pump(
       tester,
-      DailyMealsGrid(
+      dailyMealsRows(
         meals: [
           _m(24, 'Mohammad Abdur Rahman Chowdhury Siddiqui', 1, _d1, 12.5, fixed: 1),
           _m(24, 'Mohammad Abdur Rahman Chowdhury Siddiqui', 2, _d1, 2),

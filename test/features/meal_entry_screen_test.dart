@@ -292,6 +292,11 @@ void main() {
     expect(find.text('1.5'), findsWidgets);
   });
 
+  testWidgets('on a 360 dp phone with three meals a box is wide enough for a half meal', (tester) async {
+    await pump(tester, smallBangla: true, types: threeTypes);
+    expect(tester.getSize(field(68, 1)).width, greaterThanOrEqualTo(40));
+  });
+
   testWidgets('a hostel serving two meals shows two columns', (tester) async {
     await pump(tester, types: threeTypes, served: [2, 3]);
     expect(find.text('Breakfast'), findsNothing);

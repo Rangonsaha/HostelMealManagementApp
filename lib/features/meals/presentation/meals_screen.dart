@@ -303,7 +303,7 @@ class _DailyMeals extends ConsumerWidget {
             ),
           ];
 
-          children.add(DailyMealsGrid(meals: list, columns: dailyMealColumns(served, list), byMember: isAdmin));
+          children.addAll(dailyMealsRows(meals: list, columns: dailyMealColumns(served, list), byMember: isAdmin));
           return ListView(
             padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.fabClearance),
             children: children,

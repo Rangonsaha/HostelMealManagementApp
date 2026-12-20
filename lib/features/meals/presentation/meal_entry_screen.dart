@@ -71,7 +71,8 @@ enum _Filter { all, notEntered, pending, changed }
 /// Admin: enter every member's meals for one day in one pass, then review and save them together.
 ///
 /// Each member is one row with a number box per meal the hostel serves, so the whole day is
-/// entered on one screen. Edits stay here until the admin confirms them in the review sheet. Each saved change is one meal request call: add, change or cancel
+/// entered on one screen. Edits stay here until the admin confirms them in the review sheet.
+/// Each saved change is one meal request call: add, change or cancel
 /// the member's added meals. Fixed meals are shown but never changed here.
 class MealEntryScreen extends ConsumerStatefulWidget {
   const MealEntryScreen({super.key, required this.hostelId, this.initialDate});
@@ -650,7 +651,8 @@ class _MemberRow extends StatelessWidget {
         tooltip: tip,
         icon: Icon(icon, size: 20),
         padding: EdgeInsets.zero,
-        visualDensity: VisualDensity.compact,
+        // shrinkWrap: without it Material pads the button to 40 dp and squeezes the number box.
+        style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
         constraints: const BoxConstraints.tightFor(width: 32, height: kTouchTarget),
       ),
     );
