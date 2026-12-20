@@ -7,6 +7,7 @@ import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
 import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
 import 'package:hostel_meal/features/hostels/domain/hostel_models.dart';
 import 'package:hostel_meal/features/lookups/data/lookups_repository.dart';
+import 'package:hostel_meal/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _lock = "Another admin's role and access can't be changed here.";

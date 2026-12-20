@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hostel_meal/core/l10n.dart';
 import 'package:hostel_meal/features/lookups/data/lookups_repository.dart';
+import 'package:hostel_meal/l10n/app_localizations.dart';
 import 'package:hostel_meal/features/meals/domain/meal_models.dart';
 import 'package:hostel_meal/features/meals/presentation/daily_meals_grid.dart';
 import 'package:intl/intl.dart';
