@@ -13,6 +13,7 @@ import '../../../core/widgets/primary_button.dart';
 import '../../hostels/data/hostels_repository.dart';
 import '../../hostels/domain/hostel_models.dart';
 import '../../../core/l10n.dart';
+import '../../lookups/data/lookups_repository.dart';
 
 /// Admin: edit hostel details and the hostel-wide fixed-meal setting.
 class HostelSettingsScreen extends ConsumerWidget {
@@ -119,6 +120,15 @@ class _SettingsFormState extends ConsumerState<_SettingsForm> {
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(labelText: context.l10n.phone),
             ),
+            SectionHeader(context.l10n.mealsServed),
+            Text(
+              servedMealTypes(
+                ref.watch(mealTypesProvider).value ?? const [],
+                widget.hostel.mealTypeIds,
+              ).map((t) => mealName(context, t.name)).join(', '),
+            ),
+            const SizedBox(height: Space.x1),
+            Text(context.l10n.mealsCannotChange, style: Theme.of(context).textTheme.bodySmall),
             SectionHeader(context.l10n.fixedMeals),
             const Divider(),
             SwitchRow(

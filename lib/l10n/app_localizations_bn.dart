@@ -1639,4 +1639,26 @@ class AppLocalizationsBn extends AppLocalizations {
   String mealQuantityFor(String name, String type) {
     return '$name, $type মিলের সংখ্যা';
   }
+
+  @override
+  String get mealsServed => 'যে বেলার খাবার দেওয়া হয়';
+
+  @override
+  String get mealsServedHelp =>
+      'আপনার হোস্টেলে কোন কোন বেলার খাবার দেওয়া হয় বেছে নিন। পরে এটি বদলানো যাবে না।';
+
+  @override
+  String get chooseAtLeastOneMeal => 'অন্তত এক বেলার খাবার বেছে নিন';
+
+  @override
+  String get confirmMealsTitle => 'খাবারের বেলা পরে বদলানো যাবে না';
+
+  @override
+  String confirmMealsBody(String meals) {
+    return 'আপনার হোস্টেলে দেওয়া হবে: $meals। চালিয়ে যাবেন?';
+  }
+
+  @override
+  String get mealsCannotChange =>
+      'হোস্টেল তৈরির সময় ঠিক করা হয়েছে। বদলানো যাবে না।';
 }

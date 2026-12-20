@@ -1693,4 +1693,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String mealQuantityFor(String name, String type) {
     return '$name, $type meals';
   }
+
+  @override
+  String get mealsServed => 'Meals served';
+
+  @override
+  String get mealsServedHelp =>
+      'Choose the meals your hostel serves. This can\'t be changed later.';
+
+  @override
+  String get chooseAtLeastOneMeal => 'Choose at least one meal';
+
+  @override
+  String get confirmMealsTitle => 'Meals can\'t be changed later';
+
+  @override
+  String confirmMealsBody(String meals) {
+    return 'Your hostel will serve: $meals. Continue?';
+  }
+
+  @override
+  String get mealsCannotChange =>
+      'Set when the hostel was created. Can\'t be changed.';
 }

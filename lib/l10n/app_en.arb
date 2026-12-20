@@ -1183,5 +1183,18 @@
         "type": "String"
       }
     }
-  }
+  },
+  "mealsServed": "Meals served",
+  "mealsServedHelp": "Choose the meals your hostel serves. This can't be changed later.",
+  "chooseAtLeastOneMeal": "Choose at least one meal",
+  "confirmMealsTitle": "Meals can't be changed later",
+  "confirmMealsBody": "Your hostel will serve: {meals}. Continue?",
+  "@confirmMealsBody": {
+    "placeholders": {
+      "meals": {
+        "type": "String"
+      }
+    }
+  },
+  "mealsCannotChange": "Set when the hostel was created. Can't be changed."
 }

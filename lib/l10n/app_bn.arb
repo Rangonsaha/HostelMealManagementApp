@@ -452,5 +452,11 @@
   "noActiveMembersYet": "এখনো কোনো সক্রিয় সদস্য নেই",
   "decreaseMealFor": "{name}: এক মিল কমান",
   "increaseMealFor": "{name}: এক মিল বাড়ান",
-  "mealQuantityFor": "{name}, {type} মিলের সংখ্যা"
+  "mealQuantityFor": "{name}, {type} মিলের সংখ্যা",
+  "mealsServed": "যে বেলার খাবার দেওয়া হয়",
+  "mealsServedHelp": "আপনার হোস্টেলে কোন কোন বেলার খাবার দেওয়া হয় বেছে নিন। পরে এটি বদলানো যাবে না।",
+  "chooseAtLeastOneMeal": "অন্তত এক বেলার খাবার বেছে নিন",
+  "confirmMealsTitle": "খাবারের বেলা পরে বদলানো যাবে না",
+  "confirmMealsBody": "আপনার হোস্টেলে দেওয়া হবে: {meals}। চালিয়ে যাবেন?",
+  "mealsCannotChange": "হোস্টেল তৈরির সময় ঠিক করা হয়েছে। বদলানো যাবে না।"
 }

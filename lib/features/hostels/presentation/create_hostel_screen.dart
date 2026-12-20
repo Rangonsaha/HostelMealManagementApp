@@ -10,6 +10,8 @@ import '../../../core/widgets/forms.dart';
 import '../../../core/widgets/primary_button.dart';
 import '../data/hostels_repository.dart';
 import '../../../core/l10n.dart';
+import '../../../core/widgets/ledger.dart';
+import '../../lookups/data/lookups_repository.dart';
 
 class CreateHostelScreen extends ConsumerStatefulWidget {
   const CreateHostelScreen({super.key});
@@ -26,6 +28,10 @@ class _CreateHostelScreenState extends ConsumerState<CreateHostelScreen> {
   bool _busy = false;
   ApiException? _error;
 
+  /// Ticked meal type ids; null until the meal types load (then every active one is ticked).
+  Set<int>? _meals;
+  bool _noMealError = false;
+
   @override
   void dispose() {
     _name.dispose();
@@ -34,14 +40,29 @@ class _CreateHostelScreenState extends ConsumerState<CreateHostelScreen> {
     super.dispose();
   }
 
-  Future<void> _submit() async {
-    setState(() => _error = null);
-    if (!_formKey.currentState!.validate()) return;
+  Future<void> _submit(List<LookupItem> types) async {
+    final meals = _meals ?? const <int>{};
+    setState(() {
+      _error = null;
+      _noMealError = meals.isEmpty;
+    });
+    final formOk = _formKey.currentState!.validate();
+    if (!formOk || meals.isEmpty) return;
+
+    final names = [for (final t in types) if (meals.contains(t.id)) mealName(context, t.name)].join(', ');
+    final ok = await confirmDialog(
+      context,
+      title: context.l10n.confirmMealsTitle,
+      message: context.l10n.confirmMealsBody(names),
+      confirmLabel: context.l10n.continueLabel,
+    );
+    if (!ok || !mounted) return;
+
     setState(() => _busy = true);
     try {
       final hostel = await ref
           .read(hostelsRepositoryProvider)
-          .create(name: _name.text, address: _address.text, phone: _phone.text);
+          .create(name: _name.text, address: _address.text, phone: _phone.text, mealTypeIds: meals.toList()..sort());
       ref.invalidate(myHostelsProvider);
       if (!mounted) return;
       showSnack(context, context.l10n.hostelCreated(hostel.name));
@@ -64,6 +85,9 @@ class _CreateHostelScreenState extends ConsumerState<CreateHostelScreen> {
   @override
   Widget build(BuildContext context) {
     final banner = _error != null && _error!.fieldErrors.isEmpty ? _error!.userMessage : null;
+    final types = ref.watch(mealTypesProvider);
+    final active = (types.value ?? const <LookupItem>[]).where((t) => t.isActive).toList();
+    if (types.hasValue) _meals ??= {for (final t in active) t.id};
     return Scaffold(
       appBar: AppBar(),
       body: Form(
@@ -101,8 +125,42 @@ class _CreateHostelScreenState extends ConsumerState<CreateHostelScreen> {
               decoration: InputDecoration(labelText: context.l10n.phoneOptional),
               validator: (_) => _server('phone'),
             ),
+            SectionHeader(context.l10n.mealsServed),
+            Text(context.l10n.mealsServedHelp, style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: Space.x2),
+            if (types.hasError)
+              InlineError(error: types.error!, onRetry: () => ref.invalidate(mealTypesProvider))
+            else if (!types.hasValue)
+              const SkeletonRows(count: 3)
+            else
+              for (final t in active)
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(mealName(context, t.name)),
+                  value: _meals!.contains(t.id),
+                  onChanged: _busy
+                      ? null
+                      : (v) => setState(() {
+                          if (v ?? false) {
+                            _meals!.add(t.id);
+                            _noMealError = false;
+                          } else {
+                            _meals!.remove(t.id);
+                          }
+                        }),
+                ),
+            if (_noMealError)
+              Text(
+                context.l10n.chooseAtLeastOneMeal,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             const FieldGap(large: true),
-            PrimaryButton(label: context.l10n.createHostel, busy: _busy, onPressed: _submit),
+            PrimaryButton(
+              label: context.l10n.createHostel,
+              busy: _busy,
+              onPressed: types.hasValue ? () => _submit(active) : null,
+            ),
           ],
         ),
       ),
