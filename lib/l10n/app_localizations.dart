@@ -2603,6 +2603,18 @@ abstract class AppLocalizations {
   /// **'ID {id}'**
   String memberIdOnly(String id);
 
+  /// No description provided for @waitingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get waitingShort;
+
+  /// No description provided for @pendingMealTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {meal}'**
+  String pendingMealTitle(String name, String meal);
+
   /// No description provided for @slotNotEntered.
   ///
   /// In en, this message translates to:

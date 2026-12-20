@@ -1015,6 +1015,18 @@
       }
     }
   },
+  "waitingShort": "Waiting",
+  "pendingMealTitle": "{name} · {meal}",
+  "@pendingMealTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
   "slotNotEntered": "Not entered",
   "slotChanged": "Changed",
   "slotFixed": "Fixed {qty}",

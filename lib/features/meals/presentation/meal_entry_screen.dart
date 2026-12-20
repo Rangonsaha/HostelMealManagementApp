@@ -70,8 +70,8 @@ enum _Filter { all, notEntered, pending, changed }
 
 /// Admin: enter every member's meals for one day in one pass, then review and save them together.
 ///
-/// Edits stay on this screen until the admin confirms them in the review sheet. Switching the
-/// meal type keeps them. Each saved change is one meal request call: add, change or cancel
+/// Each member is one row with a number box per meal the hostel serves, so the whole day is
+/// entered on one screen. Edits stay here until the admin confirms them in the review sheet. Each saved change is one meal request call: add, change or cancel
 /// the member's added meals. Fixed meals are shown but never changed here.
 class MealEntryScreen extends ConsumerStatefulWidget {
   const MealEntryScreen({super.key, required this.hostelId, this.initialDate});
@@ -87,7 +87,6 @@ class MealEntryScreen extends ConsumerStatefulWidget {
 
 class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
   late DateTime _date = widget.initialDate ?? DhakaClock().today();
-  int? _typeId;
   final Map<SlotKey, double> _edits = {};
   Map<SlotKey, String> _failed = {};
   final Set<SlotKey> _deciding = {};
@@ -296,66 +295,44 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
         child: EmptyView(icon: Icons.group_outlined, title: l.noActiveMembersYet),
       );
     }
-    final typeId = types.any((t) => t.id == _typeId) ? _typeId! : types.first.id;
-    final type = types.firstWhere((t) => t.id == typeId);
-    final typeName = mealTypeLabel(context, type);
-    final slots = board.forType(typeId);
-
     double valueOf(MealSlot s) => s.isPending ? 0 : (_edits[s.key] ?? s.added);
     bool isChanged(MealSlot s) => !s.isPending && _edits.containsKey(s.key) && _edits[s.key] != s.added;
-    bool notEntered(MealSlot s) => !s.isPending && !isChanged(s) && s.fixed == 0 && s.added == 0;
+    bool slotEmpty(MealSlot s) => !s.isPending && !isChanged(s) && s.fixed == 0 && s.added == 0;
+
+    final rows = {for (final m in board.members) m.userId: board.forMember(m.userId)};
+    bool notEntered(int userId) => rows[userId]!.every(slotEmpty);
+    bool waiting(int userId) => rows[userId]!.any((s) => s.isPending);
+    bool changed(int userId) => rows[userId]!.any(isChanged);
 
     final counts = {
-      _Filter.all: slots.length,
-      _Filter.notEntered: slots.where(notEntered).length,
-      _Filter.pending: slots.where((s) => s.isPending).length,
-      _Filter.changed: slots.where(isChanged).length,
+      _Filter.all: board.members.length,
+      _Filter.notEntered: board.members.where((m) => notEntered(m.userId)).length,
+      _Filter.pending: board.members.where((m) => waiting(m.userId)).length,
+      _Filter.changed: board.members.where((m) => changed(m.userId)).length,
     };
     final q = asciiDigits(_search.trim().toLowerCase());
-    final visible = slots.where((s) {
+    final visible = board.members.where((m) {
       if (q.isNotEmpty) {
-        final phone = asciiDigits(s.member.phone ?? '');
-        final hit = s.member.name.toLowerCase().contains(q) || '${s.member.userId}'.contains(q) || phone.contains(q);
+        final phone = asciiDigits(m.phone ?? '');
+        final hit = m.name.toLowerCase().contains(q) || '${m.userId}'.contains(q) || phone.contains(q);
         if (!hit) return false;
       }
       return switch (_filter) {
         _Filter.all => true,
-        _Filter.notEntered => notEntered(s),
-        _Filter.pending => s.isPending,
-        _Filter.changed => isChanged(s),
+        _Filter.notEntered => notEntered(m.userId),
+        _Filter.pending => waiting(m.userId),
+        _Filter.changed => changed(m.userId),
       };
     }).toList();
-    final total = slots.fold<double>(0, (sum, s) => sum + s.fixed + valueOf(s));
-    final withMeals = slots.where((s) => s.fixed + valueOf(s) > 0).length;
-    final changesByType = {
-      for (final t in types) t.id: board.changes(_edits).where((c) => c.slot.mealTypeId == t.id).length,
-    };
+    final totals = [
+      for (final t in types)
+        '${mealTypeLabel(context, t)} ${formatQuantity(
+          board.forType(t.id).fold<double>(0, (sum, s) => sum + s.fixed + valueOf(s)),
+        )}',
+    ].join(' · ');
+    final withMeals = board.members.where((m) => rows[m.userId]!.any((s) => s.fixed + valueOf(s) > 0)).length;
 
     final header = <Widget>[
-      Padding(
-        padding: const EdgeInsets.fromLTRB(Space.page, Space.x2, Space.page, 0),
-        child: SegmentedButton<int>(
-          showSelectedIcon: false,
-          segments: [
-            for (final t in types)
-              ButtonSegment(
-                value: t.id,
-                label: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(child: Text(mealTypeLabel(context, t), overflow: TextOverflow.ellipsis)),
-                    if (changesByType[t.id]! > 0 && t.id != typeId) ...[
-                      const SizedBox(width: Space.x1),
-                      _CountBadge(formatCount(changesByType[t.id]!)),
-                    ],
-                  ],
-                ),
-              ),
-          ],
-          selected: {typeId},
-          onSelectionChanged: (s) => setState(() => _typeId = s.first),
-        ),
-      ),
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.page, Space.x2, Space.page, 0),
         child: TextField(
@@ -390,27 +367,37 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
         ),
       ),
       Padding(
-        padding: const EdgeInsets.fromLTRB(Space.page, Space.x3, Space.page, Space.x2),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
+        padding: const EdgeInsets.fromLTRB(Space.page, Space.x3, Space.page, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l.typeTotal(typeName, formatQuantity(total)),
-                    style: AppType.bodyStrong.tabular.copyWith(color: p.textPrimary),
-                  ),
-                  Text(
-                    l.membersWithMeals(formatCount(withMeals), formatCount(slots.length)),
-                    style: AppType.secondary.copyWith(color: p.textSecondary),
-                  ),
-                ],
-              ),
+            Text(totals, style: AppType.bodyStrong.tabular.copyWith(color: p.textPrimary)),
+            Text(
+              l.membersWithMeals(formatCount(withMeals), formatCount(board.members.length)),
+              style: AppType.secondary.copyWith(color: p.textSecondary),
             ),
-            const SizedBox(width: Space.x2),
-            Text(l.addedMealsColumn, style: AppType.caption.copyWith(color: p.textSecondary)),
+          ],
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(Space.page, Space.x3, Space.x3, Space.x2),
+        child: Row(
+          children: [
+            const Spacer(),
+            for (final t in types) ...[
+              const SizedBox(width: Space.x1),
+              SizedBox(
+                width: _boxWidth,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    mealTypeLabel(context, t),
+                    maxLines: 1,
+                    style: AppType.caption.copyWith(color: p.textSecondary, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
@@ -434,23 +421,42 @@ class _MealEntryScreenState extends ConsumerState<MealEntryScreen> {
               ),
             );
           }
-          final s = visible[i - header.length];
-          return _MealRow(
-            key: ValueKey(s.key),
-            slot: s,
-            typeName: typeName,
-            value: valueOf(s),
-            changed: isChanged(s),
-            error: _failed[s.key],
-            deciding: _deciding.contains(s.key),
+          final m = visible[i - header.length];
+          return _MemberRow(
+            key: ValueKey(m.userId),
+            slots: rows[m.userId]!,
+            types: types,
+            valueOf: valueOf,
+            isChanged: isChanged,
+            notEntered: notEntered(m.userId),
+            failed: _failed,
+            deciding: _deciding,
             enabled: !_saving,
-            onChanged: (v) => _setQuantity(s, v),
-            onApprove: () => _decide(s, approve: true),
-            onReject: () => _decide(s, approve: false),
+            onChanged: _setQuantity,
+            onOpenWaiting: _openWaiting,
           );
         },
       ),
     );
+  }
+
+  /// A member's own request: show it and let the admin approve or reject it.
+  Future<void> _openWaiting(MealSlot slot, String mealLabel) async {
+    if (_deciding.contains(slot.key) || _saving) return;
+    final approve = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l10n.pendingMealTitle(slot.member.name, mealLabel)),
+        content: _PendingBox(
+          slot: slot,
+          deciding: false,
+          onApprove: () => Navigator.of(ctx).pop(true),
+          onReject: () => Navigator.of(ctx).pop(false),
+        ),
+      ),
+    );
+    if (approve == null || !mounted) return;
+    await _decide(slot, approve: approve);
   }
 }
 
@@ -533,60 +539,52 @@ class _DateBar extends StatelessWidget {
   }
 }
 
-class _MealRow extends StatelessWidget {
-  const _MealRow({
+const double _boxWidth = 52;
+
+/// One member: name and ID, then a number box (or a waiting request) per meal.
+class _MemberRow extends StatelessWidget {
+  const _MemberRow({
     super.key,
-    required this.slot,
-    required this.typeName,
-    required this.value,
-    required this.changed,
-    required this.error,
+    required this.slots,
+    required this.types,
+    required this.valueOf,
+    required this.isChanged,
+    required this.notEntered,
+    required this.failed,
     required this.deciding,
     required this.enabled,
     required this.onChanged,
-    required this.onApprove,
-    required this.onReject,
+    required this.onOpenWaiting,
   });
 
-  final MealSlot slot;
-  final String typeName;
-  final double value;
-  final bool changed;
-  final String? error;
-  final bool deciding;
+  /// This member's slots, in the same order as [types].
+  final List<MealSlot> slots;
+  final List<LookupItem> types;
+  final double Function(MealSlot) valueOf;
+  final bool Function(MealSlot) isChanged;
+  final bool notEntered;
+  final Map<SlotKey, String> failed;
+  final Set<SlotKey> deciding;
   final bool enabled;
-  final ValueChanged<double> onChanged;
-  final VoidCallback onApprove;
-  final VoidCallback onReject;
+  final void Function(MealSlot slot, double value) onChanged;
+  final void Function(MealSlot slot, String mealLabel) onOpenWaiting;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final p = context.palette;
-    final s = slot;
-    final background = error != null
-        ? p.errorSoft
-        : changed
-        ? p.success.withValues(alpha: 0.09)
-        : s.isPending
-        ? p.pendingSoft.withValues(alpha: 0.5)
-        : null;
-
-    final tags = <Widget>[
-      if (s.fixed > 0) _Tag(l.slotFixed(formatQuantity(s.fixed)), color: p.primary, icon: Icons.push_pin_outlined),
-      if (changed) ...[
-        _Tag(l.slotChanged, color: p.success),
-        Text(
-          '${formatQuantity(s.added)} → ${formatQuantity(value)}',
-          style: AppType.caption.tabular.copyWith(color: p.success, fontWeight: FontWeight.w700),
-        ),
-      ] else if (s.request?.status == MealRequestStatus.approved)
-        _Tag(MealRequestStatus.approved.label, color: p.success)
-      else if (s.wasRejected)
-        _Tag(MealRequestStatus.rejected.label, color: p.error)
-      else if (!s.isPending && s.fixed == 0)
-        _Tag(l.slotNotEntered, color: p.textSecondary),
+    final member = slots.first.member;
+    final labels = [for (final t in types) mealTypeLabel(context, t)];
+    final errors = [
+      for (var i = 0; i < slots.length; i++)
+        if (failed[slots[i].key] != null) '${labels[i]}: ${failed[slots[i].key]}',
     ];
+    final anyChanged = slots.any(isChanged);
+    final background = errors.isNotEmpty
+        ? p.errorSoft
+        : anyChanged
+        ? p.success.withValues(alpha: 0.09)
+        : null;
 
     return Container(
       color: background,
@@ -595,55 +593,143 @@ class _MealRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      s.member.name,
-                      maxLines: 1,
+                      member.name,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppType.bodyStrong.copyWith(color: p.textPrimary, fontWeight: FontWeight.w700),
                     ),
                     Text(
-                      memberIdentity(context, s.member.userId, s.member.phone),
+                      memberIdentity(context, member.userId, member.phone),
                       style: AppType.secondary.tabular.copyWith(color: p.textSecondary),
                     ),
-                    if (tags.isNotEmpty) ...[
+                    if (notEntered) ...[
                       const SizedBox(height: Space.x1),
-                      Wrap(
-                        spacing: Space.x2,
-                        runSpacing: Space.x1,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: tags,
-                      ),
+                      _Tag(l.slotNotEntered, color: p.textSecondary),
                     ],
                   ],
                 ),
               ),
-              if (!s.isPending) ...[
-                const SizedBox(width: Space.x2),
-                _Stepper(
-                  value: value,
-                  changed: changed,
-                  enabled: enabled,
-                  name: s.member.name,
-                  typeName: typeName,
-                  onChanged: onChanged,
+              for (var i = 0; i < slots.length; i++) ...[
+                const SizedBox(width: Space.x1),
+                SizedBox(
+                  key: ValueKey('entry-${member.userId}-${slots[i].mealTypeId}'),
+                  width: _boxWidth,
+                  child: _slotBox(context, slots[i], labels[i]),
                 ),
               ],
             ],
           ),
-          if (s.isPending) ...[
-            const SizedBox(height: Space.x2),
-            _PendingBox(slot: s, deciding: deciding, onApprove: onApprove, onReject: onReject),
-          ],
-          if (error != null) ...[
+          for (final e in errors) ...[
             const SizedBox(height: Space.x1),
-            Text(error!, style: AppType.caption.copyWith(color: p.error)),
+            Text(e, style: AppType.caption.copyWith(color: p.error)),
           ],
         ],
+      ),
+    );
+  }
+
+  Widget _slotBox(BuildContext context, MealSlot s, String label) {
+    final l = context.l10n;
+    final p = context.palette;
+    if (s.isPending) {
+      return _WaitingBox(
+        slot: s,
+        deciding: deciding.contains(s.key),
+        onTap: enabled ? () => onOpenWaiting(s, label) : null,
+      );
+    }
+    return Column(
+      children: [
+        _QuantityField(
+          value: valueOf(s),
+          enabled: enabled,
+          highlight: failed.containsKey(s.key)
+              ? p.error
+              : isChanged(s)
+              ? p.success
+              : null,
+          semanticLabel: l.mealQuantityFor(s.member.name, label),
+          onChanged: (v) => onChanged(s, v),
+        ),
+        if (s.fixed > 0)
+          Tooltip(
+            message: l.slotFixed(formatQuantity(s.fixed)),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.push_pin_outlined, size: 12, color: p.primary),
+                  const SizedBox(width: 2),
+                  Flexible(
+                    child: Text(
+                      formatQuantity(s.fixed),
+                      maxLines: 1,
+                      style: AppType.caption.tabular.copyWith(color: p.primary, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A member's request waiting for the admin, in its meal's column. Tap to approve or reject.
+class _WaitingBox extends StatelessWidget {
+  const _WaitingBox({required this.slot, required this.deciding, required this.onTap});
+
+  final MealSlot slot;
+  final bool deciding;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Semantics(
+      button: true,
+      label: '${context.l10n.waitingShort}, ${context.l10n.requestedMeals(formatQuantity(slot.request!.quantity))}',
+      excludeSemantics: true,
+      child: Material(
+        color: p.pendingSoft,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.md),
+          side: BorderSide(color: p.pending.withValues(alpha: 0.5), width: 1.5),
+        ),
+        child: InkWell(
+          onTap: deciding ? null : onTap,
+          canRequestFocus: false,
+          borderRadius: BorderRadius.circular(Radii.md),
+          child: SizedBox(
+            height: kTouchTarget,
+            child: Center(
+              child: deciding
+                  ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.hourglass_top_rounded, size: 14, color: p.pending),
+                          Text(
+                            formatQuantity(slot.request!.quantity),
+                            style: AppType.bodyStrong.tabular.copyWith(color: p.pending, fontWeight: FontWeight.w800),
+                          ),
+                        ],
+                      ),
+                    ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -721,58 +807,6 @@ class _PendingBox extends StatelessWidget {
   }
 }
 
-/// − [quantity] +. Buttons move by whole meals; half meals are typed.
-class _Stepper extends StatelessWidget {
-  const _Stepper({
-    required this.value,
-    required this.changed,
-    required this.enabled,
-    required this.name,
-    required this.typeName,
-    required this.onChanged,
-  });
-
-  final double value;
-  final bool changed;
-  final bool enabled;
-  final String name;
-  final String typeName;
-  final ValueChanged<double> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final p = context.palette;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton.outlined(
-          onPressed: enabled && value > 0 ? () => onChanged(value >= 1 ? value - 1 : 0) : null,
-          tooltip: l.decreaseMealFor(name),
-          icon: const Icon(Icons.remove_rounded),
-        ),
-        const SizedBox(width: Space.x1),
-        SizedBox(
-          width: 56,
-          child: _QuantityField(
-            value: value,
-            enabled: enabled,
-            highlight: changed ? p.success : null,
-            semanticLabel: l.mealQuantityFor(name, typeName),
-            onChanged: onChanged,
-          ),
-        ),
-        const SizedBox(width: Space.x1),
-        IconButton.filledTonal(
-          onPressed: enabled && value + 1 <= maxMealQuantity ? () => onChanged(value + 1) : null,
-          tooltip: l.increaseMealFor(name),
-          icon: const Icon(Icons.add_rounded),
-        ),
-      ],
-    );
-  }
-}
-
 /// A small numeric field that shows [value] and reports what is typed. While it has focus the
 /// typed text is kept as is ("1." stays "1."); it is tidied when focus leaves.
 class _QuantityField extends StatefulWidget {
@@ -838,6 +872,7 @@ class _QuantityFieldState extends State<_QuantityField> {
         enabled: widget.enabled,
         textAlign: TextAlign.center,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        textInputAction: TextInputAction.next,
         inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9০-৯.]')), LengthLimitingTextInputFormatter(5)],
         style: AppType.heading.tabular.copyWith(color: p.textPrimary, fontWeight: FontWeight.w800),
         decoration: InputDecoration(
@@ -886,27 +921,6 @@ class _Tag extends StatelessWidget {
       ],
     ),
   );
-}
-
-class _CountBadge extends StatelessWidget {
-  const _CountBadge(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    return Container(
-      constraints: const BoxConstraints(minWidth: 18),
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-      decoration: BoxDecoration(color: p.success, borderRadius: BorderRadius.circular(9)),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: AppType.caption.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
-      ),
-    );
-  }
 }
 
 class _ActionBar extends StatelessWidget {

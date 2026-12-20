@@ -418,6 +418,8 @@
   "filterChanged": "পরিবর্তিত {count}",
   "memberIdPhone": "আইডি {id} · ••{phone}",
   "memberIdOnly": "আইডি {id}",
+  "waitingShort": "অপেক্ষায়",
+  "pendingMealTitle": "{name} · {meal}",
   "slotNotEntered": "এন্ট্রি হয়নি",
   "slotChanged": "পরিবর্তিত",
   "slotFixed": "নির্ধারিত {qty}",

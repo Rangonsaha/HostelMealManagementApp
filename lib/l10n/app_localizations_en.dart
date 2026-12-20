@@ -1555,6 +1555,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get waitingShort => 'Waiting';
+
+  @override
+  String pendingMealTitle(String name, String meal) {
+    return '$name · $meal';
+  }
+
+  @override
   String get slotNotEntered => 'Not entered';
 
   @override

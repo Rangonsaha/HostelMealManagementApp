@@ -1500,6 +1500,14 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get waitingShort => 'অপেক্ষায়';
+
+  @override
+  String pendingMealTitle(String name, String meal) {
+    return '$name · $meal';
+  }
+
+  @override
   String get slotNotEntered => 'এন্ট্রি হয়নি';
 
   @override
