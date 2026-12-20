@@ -33,7 +33,7 @@ class AdminSummary extends ConsumerWidget {
     final p = context.palette;
     final query = (hostelId: inbox.hostelId, from: day, to: day, userId: null);
     final daily = ref.watch(dailyMealsProvider(query));
-    final types = ref.watch(mealTypesProvider);
+    final types = ref.watch(hostelMealTypesProvider(inbox.hostelId));
     final isToday = day == today;
     void open(String path) => context.push('/h/${inbox.hostelId}/$path?date=${formatApiDate(day)}');
     DateTime shift(int delta) => DateTime(day.year, day.month, day.day + delta);

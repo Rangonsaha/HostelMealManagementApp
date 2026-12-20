@@ -82,7 +82,7 @@ class _RequestMealScreenState extends ConsumerState<RequestMealScreen> {
   @override
   Widget build(BuildContext context) {
     final isAdmin = ref.watch(isHostelAdminProvider(widget.hostelId));
-    final mealTypes = ref.watch(mealTypesProvider);
+    final mealTypes = ref.watch(hostelMealTypesProvider(widget.hostelId));
     final members = isAdmin ? ref.watch(activeMembersProvider(widget.hostelId)) : null;
     final me = ref.watch(currentUserIdProvider);
     final today = DhakaClock().today();
@@ -91,7 +91,7 @@ class _RequestMealScreenState extends ConsumerState<RequestMealScreen> {
       appBar: AppBar(title: Text(isAdmin ? context.l10n.requestMeal : context.l10n.askForMeal)),
       body: AsyncValueView(
         value: mealTypes,
-        onRetry: () => ref.invalidate(mealTypesProvider),
+        onRetry: () => ref.invalidate(hostelMealTypesProvider(widget.hostelId)),
         data: (types) {
           final active = types.where((t) => t.isActive).toList();
           _mealTypeId ??= active.isEmpty ? null : active.first.id;

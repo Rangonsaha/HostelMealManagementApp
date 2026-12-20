@@ -26,6 +26,7 @@ class HostelDetail {
     required this.fixedMealQuantity,
     required this.createdAt,
     required this.yourRole,
+    this.mealTypeIds = const [],
   });
 
   final int id;
@@ -36,6 +37,9 @@ class HostelDetail {
   final double fixedMealQuantity;
   final DateTime createdAt;
   final String yourRole;
+
+  /// Meal type ids the hostel serves, declared at creation. Empty (an older API) means every active meal type.
+  final List<int> mealTypeIds;
 
   bool get isAdmin => yourRole == 'admin';
 
@@ -48,6 +52,7 @@ class HostelDetail {
     fixedMealQuantity: readDouble(json['fixedMealQuantity']),
     createdAt: readTimestamp(json['createdAt']),
     yourRole: readString(json['yourRole']),
+    mealTypeIds: json['mealTypeIds'] is List ? [for (final v in json['mealTypeIds'] as List) readInt(v)] : const [],
   );
 }
 

@@ -142,7 +142,7 @@ class MemberMeals extends ConsumerWidget {
           pending: ref
               .watch(mealRequestsProvider(pending))
               .whenData((list) => list.where((r) => r.userId == inbox.userId && r.isPending).toList()),
-          mealTypes: ref.watch(mealTypesProvider),
+          mealTypes: ref.watch(hostelMealTypesProvider(inbox.hostelId)),
           onRetry: () {
             ref.invalidate(dailyMealsProvider(booked));
             ref.invalidate(mealRequestsProvider(pending));
@@ -186,7 +186,7 @@ class MealsAhead extends StatelessWidget {
     final waiting = pending.value ?? const <MealRequest>[];
     final tomorrow = DateTime(today.year, today.month, today.day + 1);
 
-    // Every active meal type, plus any type that appears in the data (e.g. a retired one).
+    // Every meal type the hostel serves, plus any type that appears in the data (e.g. a retired one).
     final types = <int, String>{
       for (final t in mealTypes.value ?? const <LookupItem>[])
         if (t.isActive) t.id: t.name,

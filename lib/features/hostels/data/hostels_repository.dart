@@ -17,10 +17,22 @@ class HostelsRepository {
   Future<HostelDetail> hostel(int hostelId) async =>
       HostelDetail.fromJson(await _api.get(ApiEndpoint.hostel(hostelId)) as Json);
 
-  Future<HostelDetail> create({required String name, String? address, String? phone}) async {
+  /// [mealTypeIds] are the meals the hostel serves; they cannot be changed after creation.
+  /// Null leaves the choice to the server (every active meal type).
+  Future<HostelDetail> create({
+    required String name,
+    String? address,
+    String? phone,
+    List<int>? mealTypeIds,
+  }) async {
     final data = await _api.post(
       ApiEndpoint.hostels,
-      body: {'name': name.trim(), 'address': _blankToNull(address), 'phone': _blankToNull(phone)},
+      body: {
+        'name': name.trim(),
+        'address': _blankToNull(address),
+        'phone': _blankToNull(phone),
+        if (mealTypeIds != null) 'mealTypeIds': mealTypeIds,
+      },
     );
     return HostelDetail.fromJson(data as Json);
   }

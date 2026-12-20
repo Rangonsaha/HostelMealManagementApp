@@ -20,12 +20,12 @@ import '../domain/meal_entry.dart';
 
 typedef MealEntryQuery = ({int hostelId, DateTime date});
 
-/// Everything the entry screen needs for one day: the members' slots and the active meal types.
+/// Everything the entry screen needs for one day: the members' slots and the meal types the hostel serves.
 final mealEntryBoardProvider = FutureProvider.autoDispose
     .family<({MealEntryBoard board, List<LookupItem> types}), MealEntryQuery>((ref, q) async {
       // Start every load before awaiting any, so they run together.
       final members = ref.watch(activeMembersProvider(q.hostelId).future);
-      final types = ref.watch(mealTypesProvider.future);
+      final types = ref.watch(hostelMealTypesProvider(q.hostelId).future);
       final requests = ref.watch(
         mealRequestsProvider((hostelId: q.hostelId, from: q.date, to: q.date, userId: null, status: null)).future,
       );

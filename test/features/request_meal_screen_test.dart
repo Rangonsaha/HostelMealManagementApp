@@ -20,7 +20,7 @@ void main() {
   setUpAll(() => registerFallbackValue(DateTime(2026)));
   setUp(() => repo = _MockMeals());
 
-  Future<void> pump(WidgetTester tester) async {
+  Future<void> pump(WidgetTester tester, {List<int> served = const []}) async {
     await tester.pumpWidget(
       ProviderScope(
         retry: (_, __) => null,
@@ -42,6 +42,7 @@ void main() {
               fixedMealQuantity: 0,
               createdAt: DateTime.utc(2026),
               yourRole: 'member',
+              mealTypeIds: served,
             ),
           ),
         ],
@@ -57,6 +58,12 @@ void main() {
     expect(find.text('Lunch'), findsOneWidget);
     expect(find.text('Old supper'), findsNothing);
     expect(find.text('For member'), findsNothing);
+  });
+
+  testWidgets('offers only the meals the hostel serves', (tester) async {
+    await pump(tester, served: [2]);
+    expect(find.text('Breakfast'), findsNothing);
+    expect(find.text('Lunch'), findsOneWidget);
   });
 
   testWidgets('invalid quantity is caught before calling the API', (tester) async {

@@ -4,6 +4,7 @@ import '../../../core/api/api_client.dart';
 import '../../../core/api/api_endpoint.dart';
 import '../../../core/json.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../hostels/data/hostels_repository.dart';
 
 /// A meal type or an expense category (global reference data, shared by all hostels).
 class LookupItem {
@@ -43,4 +44,16 @@ final mealTypesProvider = FutureProvider<List<LookupItem>>((ref) async {
 final expenseCategoriesProvider = FutureProvider<List<LookupItem>>((ref) async {
   ref.watch(currentUserIdProvider);
   return ref.watch(lookupsRepositoryProvider).expenseCategories();
+});
+
+/// The active meal types a hostel serves, in the order of [all].
+/// An empty [served] (an older API) means every active type.
+List<LookupItem> servedMealTypes(List<LookupItem> all, List<int> served) =>
+    all.where((t) => t.isActive && (served.isEmpty || served.contains(t.id))).toList();
+
+/// The meals a hostel offers when adding, entering or fixing meals. Use [mealTypesProvider] to label old records.
+final hostelMealTypesProvider = FutureProvider.autoDispose.family<List<LookupItem>, int>((ref, hostelId) async {
+  final all = ref.watch(mealTypesProvider.future);
+  final detail = ref.watch(hostelDetailProvider(hostelId).future);
+  return servedMealTypes(await all, (await detail).mealTypeIds);
 });

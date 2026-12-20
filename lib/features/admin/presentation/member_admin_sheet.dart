@@ -106,8 +106,10 @@ class _MemberAdminSheetState extends ConsumerState<_MemberAdminSheet> {
   Widget build(BuildContext context) {
     final p = context.palette;
     final m = widget.member;
-    final mealTypes = ref.watch(mealTypesProvider).value ?? const <LookupItem>[];
-    final options = mealTypes.where((t) => t.isActive || t.id == m.fixedMealTypeId).toList();
+    // The meals the hostel serves, plus the member's current fixed meal so it still has a label.
+    final served = ref.watch(hostelMealTypesProvider(widget.hostelId)).value ?? const <LookupItem>[];
+    final all = ref.watch(mealTypesProvider).value ?? const <LookupItem>[];
+    final options = all.where((t) => served.any((s) => s.id == t.id) || t.id == m.fixedMealTypeId).toList();
     final contact = [if (m.email != null) m.email!, if (m.phone != null) m.phone!].join(', ');
     return Padding(
       padding: EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.x5 + MediaQuery.of(context).viewInsets.bottom),
