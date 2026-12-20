@@ -1049,6 +1049,7 @@
       }
     }
   },
+  "otherAdminLocked": "Another admin's role and access can't be changed here.",
   "slotNotEntered": "Not entered",
   "slotChanged": "Changed",
   "slotFixed": "Fixed {qty}",

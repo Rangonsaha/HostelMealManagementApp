@@ -2627,6 +2627,12 @@ abstract class AppLocalizations {
   /// **'{name}, {meal}: one meal less'**
   String oneMealLess(String name, String meal);
 
+  /// No description provided for @otherAdminLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Another admin\'s role and access can\'t be changed here.'**
+  String get otherAdminLocked;
+
   /// No description provided for @slotNotEntered.
   ///
   /// In en, this message translates to:

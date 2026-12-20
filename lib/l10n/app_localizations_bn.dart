@@ -1518,6 +1518,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get otherAdminLocked =>
+      'অন্য অ্যাডমিনের ভূমিকা ও সক্রিয় অবস্থা এখান থেকে বদলানো যায় না।';
+
+  @override
   String get slotNotEntered => 'এন্ট্রি হয়নি';
 
   @override

@@ -422,6 +422,7 @@
   "pendingMealTitle": "{name} · {meal}",
   "oneMealMore": "{name}, {meal}: এক মিল বাড়ান",
   "oneMealLess": "{name}, {meal}: এক মিল কমান",
+  "otherAdminLocked": "অন্য অ্যাডমিনের ভূমিকা ও সক্রিয় অবস্থা এখান থেকে বদলানো যায় না।",
   "slotNotEntered": "এন্ট্রি হয়নি",
   "slotChanged": "পরিবর্তিত",
   "slotFixed": "নির্ধারিত {qty}",

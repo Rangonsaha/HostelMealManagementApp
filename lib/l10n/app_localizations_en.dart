@@ -1573,6 +1573,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get otherAdminLocked =>
+      'Another admin\'s role and access can\'t be changed here.';
+
+  @override
   String get slotNotEntered => 'Not entered';
 
   @override

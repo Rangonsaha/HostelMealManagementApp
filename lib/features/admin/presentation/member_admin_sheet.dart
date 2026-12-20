@@ -111,6 +111,8 @@ class _MemberAdminSheetState extends ConsumerState<_MemberAdminSheet> {
     final all = ref.watch(mealTypesProvider).value ?? const <LookupItem>[];
     final options = all.where((t) => served.any((s) => s.id == t.id) || t.id == m.fixedMealTypeId).toList();
     final contact = [if (m.email != null) m.email!, if (m.phone != null) m.phone!].join(', ');
+    // One admin can't demote or deactivate another; your own access and members' stay editable.
+    final locked = m.isAdmin && m.userId != ref.watch(currentUserIdProvider);
     return Padding(
       padding: EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.x5 + MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
@@ -151,15 +153,20 @@ class _MemberAdminSheetState extends ConsumerState<_MemberAdminSheet> {
                   ButtonSegment(value: 'admin', label: Text(context.l10n.admin)),
                 ],
                 selected: {_role},
-                onSelectionChanged: (s) => setState(() => _role = s.first),
+                onSelectionChanged: locked ? null : (s) => setState(() => _role = s.first),
               ),
               const SizedBox(height: Space.x2),
               SwitchRow(
                 title: context.l10n.activeMember,
                 subtitle: _active ? context.l10n.canUseHostel : context.l10n.formerCanOnlySee,
                 value: _active,
-                onChanged: (v) => setState(() => _active = v),
+                onChanged: locked ? null : (v) => setState(() => _active = v),
               ),
+              if (locked)
+                Padding(
+                  padding: const EdgeInsets.only(top: Space.x1),
+                  child: Text(context.l10n.otherAdminLocked, style: AppType.secondary.copyWith(color: p.textSecondary)),
+                ),
               const Divider(),
               const SizedBox(height: Space.x4),
               FieldLabel(context.l10n.fixedMeal),
