@@ -90,6 +90,9 @@ class MealEntryBoard {
     for (final m in members) _slots[(userId: m.userId, mealTypeId: mealTypeId)]!,
   ];
 
+  /// One member's slots, one per meal type, in meal type order.
+  List<MealSlot> forMember(int userId) => [for (final t in mealTypeIds) _slots[(userId: userId, mealTypeId: t)]!];
+
   /// Members' own requests still waiting, on this day, across all meal types.
   int get pendingCount => _slots.values.where((s) => s.isPending).length;
 
