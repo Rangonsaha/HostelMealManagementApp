@@ -1,12 +1,10 @@
 import 'dart:async';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
-
-import 'app_localizations_bn.dart';
-import 'app_localizations_en.dart';
+import 'package:hostel_meal/l10n/app_localizations_bn.dart';
+import 'package:hostel_meal/l10n/app_localizations_en.dart';
 
 // ignore_for_file: type=lint
 
@@ -508,6 +506,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Don\'t have an account? Register'**
   String get noAccountRegister;
+
+  /// No description provided for @noAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get noAccountPrompt;
+
+  /// No description provided for @registerLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get registerLink;
 
   /// No description provided for @createAccount.
   ///

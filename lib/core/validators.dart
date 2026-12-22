@@ -1,8 +1,6 @@
 /// Form validation that mirrors the API's rules, so most mistakes are caught before a request.
 library;
-
-import 'l10n.dart';
-
+import 'package:hostel_meal/core/l10n.dart';
 final RegExp _decimal2 = RegExp(r'^\d+(\.\d{1,2})?$');
 
 /// Parses a user-typed decimal ("1,250.5" → 1250.5). Returns null when invalid.

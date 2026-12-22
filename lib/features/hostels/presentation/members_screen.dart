@@ -1,21 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/format.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/forms.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/widgets/rows.dart';
-import '../../../core/year_month.dart';
-import '../../admin/presentation/member_admin_sheet.dart';
-import '../../reports/data/reports_repository.dart';
-import '../../reports/domain/report_models.dart';
-import '../../reports/presentation/reports_screen.dart' show balanceColor, balanceLabel;
-import '../data/hostels_repository.dart';
-import '../domain/hostel_models.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/forms.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/widgets/rows.dart';
+import 'package:hostel_meal/core/year_month.dart';
+import 'package:hostel_meal/features/admin/presentation/member_admin_sheet.dart';
+import 'package:hostel_meal/features/reports/data/reports_repository.dart';
+import 'package:hostel_meal/features/reports/domain/report_models.dart';
+import 'package:hostel_meal/features/reports/presentation/reports_screen.dart' show balanceColor, balanceLabel;
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/hostels/domain/hostel_models.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 /// Hostel members. Admins also see each member's meals and balance for this month,
 /// with the amount still to collect at the top.

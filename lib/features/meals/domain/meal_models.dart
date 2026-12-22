@@ -1,5 +1,5 @@
-import '../../../core/enums.dart';
-import '../../../core/json.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/json.dart';
 
 class MealRequest {
   const MealRequest({

@@ -1,9 +1,8 @@
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/l10n.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../design/tokens.dart';
-import '../design/typography.dart';
-import 'amount.dart';
-import '../l10n.dart';
+import 'package:hostel_meal/core/widgets/amount.dart';
 
 /// One money movement: direction icon, title, supporting line, right-aligned amount.
 /// Money in (payments) is signed and green; money out (expenses) is plain.

@@ -1,14 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/brand.dart';
+import 'package:hostel_meal/core/widgets/forms.dart';
+import 'package:hostel_meal/core/widgets/primary_button.dart';
+import 'package:hostel_meal/features/auth/data/auth_repository.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/api/api_exception.dart';
-import '../../../core/design/tokens.dart';
-import '../../../core/l10n.dart';
-import '../../../core/widgets/brand.dart';
-import '../../../core/widgets/forms.dart';
-import '../../../core/widgets/primary_button.dart';
-import '../data/auth_repository.dart';
 
 final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 

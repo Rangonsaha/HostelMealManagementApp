@@ -1,9 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../auth/token_storage.dart';
-import '../config.dart';
-import 'api_exception.dart';
+import 'package:hostel_meal/core/auth/token_storage.dart';
+import 'package:hostel_meal/core/config.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
 
 /// Called when an authenticated request comes back 401 (token expired or revoked).
 typedef UnauthorizedHandler = void Function();

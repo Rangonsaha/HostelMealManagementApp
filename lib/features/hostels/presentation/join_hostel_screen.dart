@@ -3,16 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/api/api_exception.dart';
-import '../../../core/enums.dart';
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/brand.dart';
-import '../../../core/widgets/forms.dart';
-import '../../../core/widgets/primary_button.dart';
-import '../data/hostels_repository.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/brand.dart';
+import 'package:hostel_meal/core/widgets/forms.dart';
+import 'package:hostel_meal/core/widgets/primary_button.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 /// Normalises what the user typed: case, dashes and spaces are ignored by the API.
 String normalizeJoinCode(String input) => input.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');

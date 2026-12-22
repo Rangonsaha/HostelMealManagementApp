@@ -1,19 +1,18 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/api/api_exception.dart';
-import '../../../core/enums.dart';
-import '../../../core/format.dart';
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/widgets/primary_button.dart';
-import '../../../core/widgets/rows.dart';
-import '../../hostels/data/hostels_repository.dart';
-import '../../hostels/domain/hostel_models.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/widgets/primary_button.dart';
+import 'package:hostel_meal/core/widgets/rows.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/hostels/domain/hostel_models.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 /// Admin: issue, list and revoke joining codes. A new code is shown exactly once.
 class JoinCodesScreen extends ConsumerWidget {

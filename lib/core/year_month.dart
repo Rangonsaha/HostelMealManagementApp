@@ -1,5 +1,5 @@
-import 'dhaka_clock.dart';
-import 'format.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/format.dart';
 
 /// A calendar month, used for month pickers and monthly reports.
 class YearMonth {

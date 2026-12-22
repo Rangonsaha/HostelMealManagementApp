@@ -1,14 +1,12 @@
 import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../../core/api/api_client.dart';
-import '../../../core/api/api_exception.dart';
-import '../../../core/auth/token_storage.dart';
-import '../../../core/enums.dart';
-import '../data/auth_repository.dart';
-import '../domain/auth_models.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/core/api/api_client.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/auth/token_storage.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/features/auth/data/auth_repository.dart';
+import 'package:hostel_meal/features/auth/domain/auth_models.dart';
 
 sealed class AuthState {
   const AuthState();

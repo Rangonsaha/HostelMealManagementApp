@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/api/api_client.dart';
-import '../../../core/api/api_endpoint.dart';
-import '../../../core/enums.dart';
-import '../../../core/json.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../domain/meal_models.dart';
+import 'package:hostel_meal/core/api/api_client.dart';
+import 'package:hostel_meal/core/api/api_endpoint.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/json.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
 
 class MealsRepository {
   MealsRepository(this._api);

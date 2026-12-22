@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../design/tokens.dart';
-import '../design/typography.dart';
-import '../format.dart';
-import '../validators.dart';
-import '../l10n.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/validators.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 /// Scrollable, keyboard-safe body for form screens, capped to a readable width.
 class FormBody extends StatelessWidget {

@@ -1,21 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/date_field.dart';
+import 'package:hostel_meal/core/widgets/forms.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/widgets/primary_button.dart';
+import 'package:hostel_meal/features/common/refresh.dart';
+import 'package:hostel_meal/features/meals/data/meals_repository.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/api/api_exception.dart';
-import '../../../core/dhaka_clock.dart';
-import '../../../core/enums.dart';
-import '../../../core/format.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/widgets/date_field.dart';
-import '../../../core/widgets/forms.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/widgets/primary_button.dart';
-import '../../common/refresh.dart';
-import '../../meals/data/meals_repository.dart';
-import '../../meals/domain/meal_models.dart';
-import '../../../core/l10n.dart';
 
 /// Admin: book fixed meals for one day (within ±7 days of today). Never automatic.
 class FixedMealsScreen extends ConsumerStatefulWidget {

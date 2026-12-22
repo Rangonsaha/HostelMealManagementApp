@@ -2,22 +2,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/format.dart';
-import '../../../core/l10n.dart';
-import '../../../core/widgets/amount.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/widgets/rows.dart';
-import '../../../core/year_month.dart';
-import '../../lookups/data/lookups_repository.dart';
-import '../../meals/data/meal_notifications.dart';
-import '../../meals/data/meals_repository.dart';
-import '../../meals/domain/meal_models.dart';
-import '../../money/data/money_repository.dart';
-import '../../money/domain/money_models.dart';
-import '../../reports/data/reports_repository.dart';
-import 'home_summary.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/amount.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/widgets/rows.dart';
+import 'package:hostel_meal/core/year_month.dart';
+import 'package:hostel_meal/features/lookups/data/lookups_repository.dart';
+import 'package:hostel_meal/features/meals/data/meal_notifications.dart';
+import 'package:hostel_meal/features/meals/data/meals_repository.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
+import 'package:hostel_meal/features/money/data/money_repository.dart';
+import 'package:hostel_meal/features/money/domain/money_models.dart';
+import 'package:hostel_meal/features/reports/data/reports_repository.dart';
+import 'package:hostel_meal/features/home/presentation/home_summary.dart';
 
 MoneyQuery _moneyQuery(int hostelId, YearMonth month) => (hostelId: hostelId, from: month.first, to: month.last);
 

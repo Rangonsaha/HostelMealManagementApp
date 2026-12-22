@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../api/api_exception.dart';
-import '../design/tokens.dart';
-import '../design/typography.dart';
-import '../enums.dart';
-import 'async_views.dart' show errorMessage;
-import '../l10n.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart' show errorMessage;
+import 'package:hostel_meal/core/l10n.dart';
 
 /// Building blocks for the "ledger" layout: a page is a few headed sections of
 /// hairline-divided rows. Only the most important block on a screen sits on a [Panel].

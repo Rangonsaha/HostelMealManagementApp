@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-
-import 'l10n.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 enum ApiErrorKind {
   validation, // 400

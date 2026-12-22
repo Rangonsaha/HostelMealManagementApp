@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-
-import 'design/tokens.dart';
-import 'design/typography.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
 
 /// The app theme, built from [AppPalette] and [AppType]. Component defaults live
 /// here so screens don't restyle buttons, inputs or lists one by one.

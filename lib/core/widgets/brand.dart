@@ -1,8 +1,7 @@
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/l10n.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../design/tokens.dart';
-import '../design/typography.dart';
-import '../l10n.dart';
 
 /// The Meal Khata mark: a khata (ledger) page with a margin rule, a bowl of rice and two entries.
 ///

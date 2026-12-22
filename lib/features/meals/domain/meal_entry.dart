@@ -1,9 +1,9 @@
-import '../../../core/api/api_exception.dart';
-import '../../../core/enums.dart';
-import '../../../core/l10n.dart';
-import '../../hostels/domain/hostel_models.dart';
-import '../data/meals_repository.dart';
-import 'meal_models.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/features/hostels/domain/hostel_models.dart';
+import 'package:hostel_meal/features/meals/data/meals_repository.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
 
 /// One member's meal of one type on the day being entered.
 typedef SlotKey = ({int userId, int mealTypeId});

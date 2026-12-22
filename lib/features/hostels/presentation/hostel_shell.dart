@@ -2,14 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/api/api_exception.dart';
-import '../../../core/enums.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../meals/data/meal_notifications.dart';
-import '../../meals/presentation/meal_notifications.dart';
-import '../data/hostels_repository.dart';
-import 'hostel_drawer.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/features/meals/data/meal_notifications.dart';
+import 'package:hostel_meal/features/meals/presentation/meal_notifications.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/hostels/presentation/hostel_drawer.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 /// Wraps every tab of one hostel. If the caller is no longer a member (404/403)
 /// it offers a way back to the hostel list.

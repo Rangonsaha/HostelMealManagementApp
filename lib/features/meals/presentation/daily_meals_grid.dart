@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/dhaka_clock.dart';
-import '../../../core/format.dart';
-import '../../../core/l10n.dart';
-import '../../../core/widgets/rows.dart';
-import '../../lookups/data/lookups_repository.dart';
-import '../domain/meal_models.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/rows.dart';
+import 'package:hostel_meal/features/lookups/data/lookups_repository.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
 
 /// The meals the hostel serves, plus any meal that was eaten this month, so nothing counted is hidden.
 List<LookupItem> dailyMealColumns(List<LookupItem> served, List<DailyMeal> meals) {

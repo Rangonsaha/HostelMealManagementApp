@@ -1,11 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/brand.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/widgets/brand.dart';
-import 'auth_controller.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
 
 /// Shown while the saved session is checked, or when the server can't be reached to check it.
 class SplashScreen extends ConsumerWidget {

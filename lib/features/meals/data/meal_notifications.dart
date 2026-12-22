@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import '../../../core/dhaka_clock.dart';
-import '../../../core/enums.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../../hostels/data/hostels_repository.dart';
-import '../domain/meal_models.dart';
-import 'meals_repository.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
+import 'package:hostel_meal/features/meals/data/meals_repository.dart';
 
 final todayProvider = Provider.autoDispose((ref) => DhakaClock().today());
 

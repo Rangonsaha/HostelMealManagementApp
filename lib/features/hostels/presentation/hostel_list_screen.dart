@@ -1,15 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/brand.dart';
+import 'package:hostel_meal/core/widgets/primary_button.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/hostels/domain/hostel_models.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/design/tokens.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/brand.dart';
-import '../../../core/widgets/primary_button.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../data/hostels_repository.dart';
-import '../domain/hostel_models.dart';
-import '../../../core/l10n.dart';
 
 /// A user belongs to one hostel. If they have it, it opens directly;
 /// otherwise they can join one with a code or create one.

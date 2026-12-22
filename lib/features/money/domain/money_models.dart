@@ -1,4 +1,4 @@
-import '../../../core/json.dart';
+import 'package:hostel_meal/core/json.dart';
 
 class Expense {
   const Expense({

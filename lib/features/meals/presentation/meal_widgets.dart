@@ -1,23 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/api/api_exception.dart';
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/dhaka_clock.dart';
-import '../../../core/enums.dart';
-import '../../../core/format.dart';
-import '../../../core/validators.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/forms.dart';
-import '../../../core/widgets/rows.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../../hostels/data/hostels_repository.dart';
-import '../../common/refresh.dart';
-import '../data/meals_repository.dart';
-import '../domain/meal_models.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/validators.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/forms.dart';
+import 'package:hostel_meal/core/widgets/rows.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/common/refresh.dart';
+import 'package:hostel_meal/features/meals/data/meals_repository.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 Color statusColor(BuildContext context, MealRequestStatus s) {
   final p = context.palette;

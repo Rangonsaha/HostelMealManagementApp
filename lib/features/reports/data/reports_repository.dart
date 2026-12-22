@@ -1,11 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../../core/api/api_client.dart';
-import '../../../core/api/api_endpoint.dart';
-import '../../../core/json.dart';
-import '../../../core/year_month.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../domain/report_models.dart';
+import 'package:hostel_meal/core/api/api_client.dart';
+import 'package:hostel_meal/core/api/api_endpoint.dart';
+import 'package:hostel_meal/core/json.dart';
+import 'package:hostel_meal/core/year_month.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/features/reports/domain/report_models.dart';
 
 class ReportsRepository {
   ReportsRepository(this._api);

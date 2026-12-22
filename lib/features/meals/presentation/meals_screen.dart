@@ -1,26 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/dhaka_clock.dart';
-import '../../../core/format.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/widgets/month_selector.dart';
-import '../../../core/widgets/rows.dart';
-import '../../../core/year_month.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../../hostels/data/hostels_repository.dart';
-import '../data/meal_notifications.dart';
-import '../data/meals_repository.dart';
-import '../domain/meal_models.dart';
-import '../../lookups/data/lookups_repository.dart';
-import 'daily_meals_grid.dart';
-import 'meal_widgets.dart';
-import '../../../core/l10n.dart';
-import '../../hostels/presentation/hostel_menu_button.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/widgets/month_selector.dart';
+import 'package:hostel_meal/core/widgets/rows.dart';
+import 'package:hostel_meal/core/year_month.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/meals/data/meal_notifications.dart';
+import 'package:hostel_meal/features/meals/data/meals_repository.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
+import 'package:hostel_meal/features/lookups/data/lookups_repository.dart';
+import 'package:hostel_meal/features/meals/presentation/daily_meals_grid.dart';
+import 'package:hostel_meal/features/meals/presentation/meal_widgets.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/features/hostels/presentation/hostel_menu_button.dart';
 
 class MealsScreen extends ConsumerStatefulWidget {
   const MealsScreen({super.key, required this.hostelId, this.openApprovals = false, this.initialMonth});

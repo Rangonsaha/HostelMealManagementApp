@@ -1,8 +1,7 @@
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/format.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../design/tokens.dart';
-import '../design/typography.dart';
-import '../format.dart';
 
 /// A money amount in tabular figures, right-aligned by default.
 class Amount extends StatelessWidget {

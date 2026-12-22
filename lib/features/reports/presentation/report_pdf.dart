@@ -1,14 +1,13 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-
 import 'package:flutter/painting.dart';
+import 'package:hostel_meal/l10n/app_localizations.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-
-import '../../../core/design/typography.dart';
-import '../../../core/format.dart';
-import '../../../core/l10n.dart';
-import '../domain/report_models.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/features/reports/domain/report_models.dart';
 
 typedef ReportSection = ({String heading, List<String> columns, List<List<String>> rows});
 

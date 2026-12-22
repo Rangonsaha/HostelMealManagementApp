@@ -94,6 +94,8 @@
   "hidePassword": "Hide password",
   "enterPassword": "Enter your password",
   "noAccountRegister": "Don't have an account? Register",
+  "noAccountPrompt": "Don't have an account?",
+  "registerLink": "Register",
   "createAccount": "Create account",
   "registerIntro": "You can join or create your hostel after registering.",
   "fullName": "Full name",

@@ -1,21 +1,19 @@
 import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/dhaka_clock.dart';
-import '../../../core/format.dart';
-import '../../../core/json.dart';
-import '../../../core/l10n.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/year_month.dart';
-import '../../reports/data/reports_repository.dart';
-import '../data/meal_notifications.dart';
-import '../data/meals_repository.dart';
-import '../domain/meal_models.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/json.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/year_month.dart';
+import 'package:hostel_meal/features/reports/data/reports_repository.dart';
+import 'package:hostel_meal/features/meals/data/meal_notifications.dart';
+import 'package:hostel_meal/features/meals/data/meals_repository.dart';
+import 'package:hostel_meal/features/meals/domain/meal_models.dart';
 
 String _details(BuildContext context, MealRequest r) =>
     '${mealName(context, r.mealType)} × ${formatQuantity(r.quantity)}  ·  ${formatDate(r.mealDate)}';

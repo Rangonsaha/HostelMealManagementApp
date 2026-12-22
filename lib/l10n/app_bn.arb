@@ -69,6 +69,8 @@
   "hidePassword": "পাসওয়ার্ড লুকান",
   "enterPassword": "পাসওয়ার্ড লিখুন",
   "noAccountRegister": "অ্যাকাউন্ট নেই? নিবন্ধন করুন",
+  "noAccountPrompt": "অ্যাকাউন্ট নেই?",
+  "registerLink": "নিবন্ধন করুন",
   "createAccount": "অ্যাকাউন্ট খুলুন",
   "registerIntro": "নিবন্ধনের পর আপনার হোস্টেলে যোগ দিতে বা নতুন হোস্টেল খুলতে পারবেন।",
   "fullName": "পুরো নাম",

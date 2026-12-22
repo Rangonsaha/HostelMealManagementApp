@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/api/api_client.dart';
-import '../../../core/api/api_endpoint.dart';
-import '../../../core/json.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../../hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/core/api/api_client.dart';
+import 'package:hostel_meal/core/api/api_endpoint.dart';
+import 'package:hostel_meal/core/json.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
 
 /// A meal type or an expense category (global reference data, shared by all hostels).
 class LookupItem {

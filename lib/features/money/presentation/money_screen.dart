@@ -1,22 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/dhaka_clock.dart';
-import '../../../core/format.dart';
-import '../../../core/widgets/amount.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/widgets/month_selector.dart';
-import '../../../core/widgets/rows.dart';
-import '../../../core/year_month.dart';
-import '../../hostels/data/hostels_repository.dart';
-import '../data/money_repository.dart';
-import '../domain/money_models.dart';
-import '../../../core/l10n.dart';
-import '../../hostels/presentation/hostel_menu_button.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/format.dart';
+import 'package:hostel_meal/core/widgets/amount.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/widgets/month_selector.dart';
+import 'package:hostel_meal/core/widgets/rows.dart';
+import 'package:hostel_meal/core/year_month.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/money/data/money_repository.dart';
+import 'package:hostel_meal/features/money/domain/money_models.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/features/hostels/presentation/hostel_menu_button.dart';
 
 class MoneyScreen extends ConsumerStatefulWidget {
   const MoneyScreen({super.key, required this.hostelId, this.initialMonth, this.openPayments = false});

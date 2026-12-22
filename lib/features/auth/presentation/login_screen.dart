@@ -1,15 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/api/api_exception.dart';
-import '../../../core/design/tokens.dart';
-import '../../../core/widgets/brand.dart';
-import '../../../core/widgets/forms.dart';
-import '../../../core/widgets/language_picker.dart';
-import '../../../core/widgets/primary_button.dart';
-import 'auth_controller.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/widgets/brand.dart';
+import 'package:hostel_meal/core/widgets/forms.dart';
+import 'package:hostel_meal/core/widgets/language_picker.dart';
+import 'package:hostel_meal/core/widgets/primary_button.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -118,9 +117,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         onPressed: _submit,
                       ),
                       const SizedBox(height: Space.x3),
-                      TextButton(
-                        onPressed: _busy ? null : () => context.go('/register'),
-                        child: Text(context.l10n.noAccountRegister),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(context.l10n.noAccountPrompt),
+                          TextButton(
+                            onPressed: _busy ? null : () => context.go('/register'),
+                            child: Text(context.l10n.registerLink),
+                          ),
+                        ],
                       ),
                     ],
                   ),

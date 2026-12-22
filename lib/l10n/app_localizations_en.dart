@@ -1,6 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-import 'app_localizations.dart';
+import 'package:hostel_meal/l10n/app_localizations.dart';
 
 // ignore_for_file: type=lint
 
@@ -229,6 +229,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noAccountRegister => 'Don\'t have an account? Register';
+
+  @override
+  String get noAccountPrompt => 'Don\'t have an account?';
+
+  @override
+  String get registerLink => 'Register';
 
   @override
   String get createAccount => 'Create account';

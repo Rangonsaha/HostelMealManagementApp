@@ -1,5 +1,5 @@
-import '../../../core/json.dart';
-import '../../../core/l10n.dart';
+import 'package:hostel_meal/core/json.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 /// `GET /api/hostels` row: a hostel where the caller is an active member.
 class HostelSummary {

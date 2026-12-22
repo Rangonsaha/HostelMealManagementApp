@@ -1,23 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/json.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/year_month.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
+import 'package:hostel_meal/features/hostels/presentation/hostel_menu_button.dart';
+import 'package:hostel_meal/features/lookups/data/lookups_repository.dart';
+import 'package:hostel_meal/features/meals/data/meal_notifications.dart';
+import 'package:hostel_meal/features/meals/data/meals_repository.dart';
+import 'package:hostel_meal/features/meals/presentation/meal_notifications.dart';
+import 'package:hostel_meal/features/money/data/money_repository.dart';
+import 'package:hostel_meal/features/reports/data/reports_repository.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/design/tokens.dart';
-import '../../../core/json.dart';
-import '../../../core/l10n.dart';
-import '../../hostels/presentation/hostel_menu_button.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/year_month.dart';
-import '../../hostels/data/hostels_repository.dart';
-import '../../lookups/data/lookups_repository.dart';
-import '../../meals/data/meal_notifications.dart';
-import '../../meals/data/meals_repository.dart';
-import '../../meals/presentation/meal_notifications.dart';
-import '../../money/data/money_repository.dart';
-import '../../reports/data/reports_repository.dart';
-import 'home_sections.dart';
-import 'home_summary.dart';
+import 'package:hostel_meal/features/home/presentation/home_sections.dart';
+import 'package:hostel_meal/features/home/presentation/home_summary.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key, required this.hostelId});

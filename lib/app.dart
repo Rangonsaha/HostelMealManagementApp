@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hostel_meal/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'core/l10n.dart';
-import 'core/language.dart';
-import 'core/theme.dart';
-import 'router.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/language.dart';
+import 'package:hostel_meal/core/theme.dart';
+import 'package:hostel_meal/router.dart';
 
 class HostelMealApp extends ConsumerWidget {
   const HostelMealApp({super.key});

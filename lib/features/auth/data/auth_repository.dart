@@ -1,9 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../../core/api/api_client.dart';
-import '../../../core/api/api_endpoint.dart';
-import '../../../core/json.dart';
-import '../domain/auth_models.dart';
+import 'package:hostel_meal/core/api/api_client.dart';
+import 'package:hostel_meal/core/api/api_endpoint.dart';
+import 'package:hostel_meal/core/json.dart';
+import 'package:hostel_meal/features/auth/domain/auth_models.dart';
 
 class AuthRepository {
   AuthRepository(this._api);

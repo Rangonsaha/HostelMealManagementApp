@@ -1,18 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/design/typography.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/language.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/language_picker.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/core/widgets/rows.dart';
+import 'package:hostel_meal/features/auth/presentation/auth_controller.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/api/api_exception.dart';
-import '../../../core/design/tokens.dart';
-import '../../../core/design/typography.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/language.dart';
-import '../../../core/widgets/language_picker.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../../core/widgets/rows.dart';
-import '../../auth/presentation/auth_controller.dart';
-import '../data/hostels_repository.dart';
-import '../../../core/l10n.dart';
 
 class HostelDrawer extends ConsumerWidget {
   const HostelDrawer({super.key, required this.hostelId});

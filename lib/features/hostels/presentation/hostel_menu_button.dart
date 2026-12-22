@@ -1,6 +1,5 @@
+import 'package:hostel_meal/core/design/tokens.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/design/tokens.dart';
 
 // Use the tab's context above its inner Scaffold to open the shell drawer.
 Widget hostelMenuButton(BuildContext context) {

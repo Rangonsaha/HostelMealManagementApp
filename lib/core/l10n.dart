@@ -1,9 +1,6 @@
 import 'package:flutter/widgets.dart';
+import 'package:hostel_meal/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
-
-import '../l10n/app_localizations.dart';
-
-export '../l10n/app_localizations.dart';
 
 /// The languages the app is translated into, in the order the language picker lists them.
 const supportedAppLocales = [Locale('en'), Locale('bn')];

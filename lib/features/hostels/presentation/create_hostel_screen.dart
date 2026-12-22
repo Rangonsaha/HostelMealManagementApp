@@ -1,17 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hostel_meal/core/widgets/ledger.dart';
+import 'package:hostel_meal/features/lookups/data/lookups_repository.dart';
+import 'package:hostel_meal/core/api/api_exception.dart';
+import 'package:hostel_meal/core/design/tokens.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/core/widgets/async_views.dart';
+import 'package:hostel_meal/core/widgets/brand.dart';
+import 'package:hostel_meal/core/widgets/forms.dart';
+import 'package:hostel_meal/core/widgets/primary_button.dart';
+import 'package:hostel_meal/features/hostels/data/hostels_repository.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../../core/api/api_exception.dart';
-import '../../../core/design/tokens.dart';
-import '../../../core/widgets/async_views.dart';
-import '../../../core/widgets/brand.dart';
-import '../../../core/widgets/forms.dart';
-import '../../../core/widgets/primary_button.dart';
-import '../data/hostels_repository.dart';
-import '../../../core/l10n.dart';
-import '../../../core/widgets/ledger.dart';
-import '../../lookups/data/lookups_repository.dart';
 
 class CreateHostelScreen extends ConsumerStatefulWidget {
   const CreateHostelScreen({super.key});

@@ -1,7 +1,6 @@
 import 'package:intl/intl.dart';
-
-import 'dhaka_clock.dart';
-import 'l10n.dart';
+import 'package:hostel_meal/core/dhaka_clock.dart';
+import 'package:hostel_meal/core/l10n.dart';
 
 // Formatters follow the language on screen: Bangla shows Bangla digits and month names.
 // They are cached per language because building one is not free.

@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-
-import '../enums.dart';
-import '../l10n.dart';
+import 'package:hostel_meal/core/enums.dart';
+import 'package:hostel_meal/core/l10n.dart';
+import 'package:hostel_meal/l10n/app_localizations.dart';
 
 /// One error type for every failed API call, built from RFC 7807 problem+json.
 class ApiException implements Exception {
