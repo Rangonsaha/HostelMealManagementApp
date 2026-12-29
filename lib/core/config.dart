@@ -1,7 +1,6 @@
-/// App configuration. Nothing secret lives here.
-///
-/// Pass the API address at build time:
-///   flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5076
+import 'package:flutter/foundation.dart';
+
+/// Pass the API address at build time using --dart-define=API_BASE_URL=...
 class AppConfig {
   const AppConfig._();
 
@@ -10,8 +9,14 @@ class AppConfig {
   /// Base URL of the HostelMealManagement API, without a trailing slash.
   static String get apiBaseUrl {
     if (_fromDefine.isNotEmpty) return _stripSlash(_fromDefine);
-    return 'https://hostelmeal-api.onrender.com';
+    if (kReleaseMode) {
+      throw StateError('API_BASE_URL must be provided for release builds.');
+    }
+    return !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+        ? 'http://10.0.2.2:5076'
+        : 'http://localhost:5076';
   }
 
-  static String _stripSlash(String url) => url.endsWith('/') ? url.substring(0, url.length - 1) : url;
+  static String _stripSlash(String url) =>
+      url.endsWith('/') ? url.substring(0, url.length - 1) : url;
 }
